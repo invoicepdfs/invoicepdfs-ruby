@@ -3,7 +3,7 @@
 =begin
 #InvoicePDFs
 
-#InvoicePDFs turns a JSON document into a polished PDF — invoices, credit notes, quotes, receipts, proformas, purchase orders and delivery notes. The API validates your data, computes totals correctly (tax, discounts, shipping), and returns a downloadable, professional PDF.  This package is the official client for the InvoicePDFs API, generated from the OpenAPI specification.  Documentation: https://invoicepdfs.com
+#Invoices, quotes, receipts, purchase orders and other commercial documents as PDFs and e-invoices. Two deterministic steps, with no AI compute in either: your JSON becomes a correct document (totals, tax and discounts in Decimal, never floats), and that document is rendered as a PDF or an EN 16931 e-invoice (Factur-X, Peppol, XRechnung). Same JSON in, same totals and same document out, every time, without spending model tokens.  This package is the official client for the InvoicePDFs API, generated from the OpenAPI specification.  Documentation: https://invoicepdfs.com
 
 The version of the OpenAPI document: 0.3.0
 
@@ -23,7 +23,7 @@ Gem::Specification.new do |s|
   s.email       = [""]
   s.homepage    = "https://openapi-generator.tech"
   s.summary     = "InvoicePDFs Ruby Gem"
-  s.description = "InvoicePDFs turns a JSON document into a polished PDF — invoices, credit notes, quotes, receipts, proformas, purchase orders and delivery notes. The API validates your data, computes totals correctly (tax, discounts, shipping), and returns a downloadable, professional PDF.  This package is the official client for the InvoicePDFs API, generated from the OpenAPI specification.  Documentation: https://invoicepdfs.com"
+  s.description = "Invoices, quotes, receipts, purchase orders and other commercial documents as PDFs and e-invoices. Two deterministic steps, with no AI compute in either: your JSON becomes a correct document (totals, tax and discounts in Decimal, never floats), and that document is rendered as a PDF or an EN 16931 e-invoice (Factur-X, Peppol, XRechnung). Same JSON in, same totals and same document out, every time, without spending model tokens.  This package is the official client for the InvoicePDFs API, generated from the OpenAPI specification.  Documentation: https://invoicepdfs.com"
   s.license     = "Unlicense"
   s.required_ruby_version = ">= 2.7"
   s.metadata    = {}
