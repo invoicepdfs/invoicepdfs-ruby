@@ -21,7 +21,7 @@ module InvoicePDFs
     end
     # Create Document Payment
     # Record a payment received against an invoice.  The currency is taken from the invoice rather than from the request, so a payment can never disagree with what was billed.  Refused with 409 while the invoice is still a draft. Recording a payment does not move the invoice to `paid` — use `mark_paid` for that.
-    # @param document_id [String] 
+    # @param document_id [String] The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param payment_create_request [PaymentCreateRequest] 
     # @param [Hash] opts the optional parameters
     # @return [PaymentResponse]
@@ -32,7 +32,7 @@ module InvoicePDFs
 
     # Create Document Payment
     # Record a payment received against an invoice.  The currency is taken from the invoice rather than from the request, so a payment can never disagree with what was billed.  Refused with 409 while the invoice is still a draft. Recording a payment does not move the invoice to &#x60;paid&#x60; — use &#x60;mark_paid&#x60; for that.
-    # @param document_id [String] 
+    # @param document_id [String] The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param payment_create_request [PaymentCreateRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(PaymentResponse, Integer, Hash)>] PaymentResponse data, response status code and response headers
@@ -95,7 +95,7 @@ module InvoicePDFs
 
     # Delete Payment
     # Remove a recorded payment.  The payment is deleted outright rather than reversed, and the invoice's status is left alone. The deletion is kept in the audit log.
-    # @param payment_id [String] 
+    # @param payment_id [String] The payment&#39;s &#x60;id&#x60;, as returned when it was recorded.
     # @param [Hash] opts the optional parameters
     # @return [SimpleBoolResponse]
     def delete_payment(payment_id, opts = {})
@@ -105,7 +105,7 @@ module InvoicePDFs
 
     # Delete Payment
     # Remove a recorded payment.  The payment is deleted outright rather than reversed, and the invoice&#39;s status is left alone. The deletion is kept in the audit log.
-    # @param payment_id [String] 
+    # @param payment_id [String] The payment&#39;s &#x60;id&#x60;, as returned when it was recorded.
     # @param [Hash] opts the optional parameters
     # @return [Array<(SimpleBoolResponse, Integer, Hash)>] SimpleBoolResponse data, response status code and response headers
     def delete_payment_with_http_info(payment_id, opts = {})
@@ -158,7 +158,7 @@ module InvoicePDFs
 
     # Get Payment
     # One recorded payment by id.
-    # @param payment_id [String] 
+    # @param payment_id [String] The payment&#39;s &#x60;id&#x60;, as returned when it was recorded.
     # @param [Hash] opts the optional parameters
     # @return [PaymentResponse]
     def get_payment(payment_id, opts = {})
@@ -168,7 +168,7 @@ module InvoicePDFs
 
     # Get Payment
     # One recorded payment by id.
-    # @param payment_id [String] 
+    # @param payment_id [String] The payment&#39;s &#x60;id&#x60;, as returned when it was recorded.
     # @param [Hash] opts the optional parameters
     # @return [Array<(PaymentResponse, Integer, Hash)>] PaymentResponse data, response status code and response headers
     def get_payment_with_http_info(payment_id, opts = {})
@@ -221,10 +221,10 @@ module InvoicePDFs
 
     # List Document Payments
     # Payments recorded against one document, newest first.
-    # @param document_id [String] 
+    # @param document_id [String] The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
-    # @option opts [Integer] :limit  (default to 50)
-    # @option opts [String] :cursor 
+    # @option opts [Integer] :limit How many items to return in this page. Fewer come back on the last page. (default to 50)
+    # @option opts [String] :cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
     # @return [PaymentsListResponse]
     def list_document_payments(document_id, opts = {})
       data, _status_code, _headers = list_document_payments_with_http_info(document_id, opts)
@@ -233,10 +233,10 @@ module InvoicePDFs
 
     # List Document Payments
     # Payments recorded against one document, newest first.
-    # @param document_id [String] 
+    # @param document_id [String] The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
-    # @option opts [Integer] :limit  (default to 50)
-    # @option opts [String] :cursor 
+    # @option opts [Integer] :limit How many items to return in this page. Fewer come back on the last page. (default to 50)
+    # @option opts [String] :cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
     # @return [Array<(PaymentsListResponse, Integer, Hash)>] PaymentsListResponse data, response status code and response headers
     def list_document_payments_with_http_info(document_id, opts = {})
       if @api_client.config.debugging
@@ -298,7 +298,7 @@ module InvoicePDFs
 
     # Update Payment
     # Correct a payment that was already recorded.  Only the fields you send are changed. The invoice's status and totals are left alone.
-    # @param payment_id [String] 
+    # @param payment_id [String] The payment&#39;s &#x60;id&#x60;, as returned when it was recorded.
     # @param payment_patch_request [PaymentPatchRequest] 
     # @param [Hash] opts the optional parameters
     # @return [PaymentResponse]
@@ -309,7 +309,7 @@ module InvoicePDFs
 
     # Update Payment
     # Correct a payment that was already recorded.  Only the fields you send are changed. The invoice&#39;s status and totals are left alone.
-    # @param payment_id [String] 
+    # @param payment_id [String] The payment&#39;s &#x60;id&#x60;, as returned when it was recorded.
     # @param payment_patch_request [PaymentPatchRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(PaymentResponse, Integer, Hash)>] PaymentResponse data, response status code and response headers

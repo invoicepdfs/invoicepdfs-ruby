@@ -29,7 +29,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::DocumentAttachmentsApi.new
-document_id = 'document_id_example' # String | 
+document_id = 'document_id_example' # String | The document's `id`, as returned when it was created or listed.
 invoice_attachment_create_request = InvoicePDFs::InvoiceAttachmentCreateRequest.new({file_id: 'fil_01ABC'}) # InvoiceAttachmentCreateRequest | 
 
 begin
@@ -63,7 +63,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **document_id** | **String** |  |  |
+| **document_id** | **String** | The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. |  |
 | **invoice_attachment_create_request** | [**InvoiceAttachmentCreateRequest**](InvoiceAttachmentCreateRequest.md) |  |  |
 
 ### Return type
@@ -100,8 +100,8 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::DocumentAttachmentsApi.new
-document_id = 'document_id_example' # String | 
-attachment_id = 'attachment_id_example' # String | 
+document_id = 'document_id_example' # String | The document's `id`, as returned when it was created or listed.
+attachment_id = 'attachment_id_example' # String | The attachment's `id`, from the document's attachment list.
 
 begin
   # Delete Document Attachment
@@ -134,8 +134,8 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **document_id** | **String** |  |  |
-| **attachment_id** | **String** |  |  |
+| **document_id** | **String** | The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. |  |
+| **attachment_id** | **String** | The attachment&#39;s &#x60;id&#x60;, from the document&#39;s attachment list. |  |
 
 ### Return type
 
@@ -171,7 +171,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::DocumentAttachmentsApi.new
-document_id = 'document_id_example' # String | 
+document_id = 'document_id_example' # String | The document's `id`, as returned when it was created or listed.
 
 begin
   # List Document Attachments
@@ -204,7 +204,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **document_id** | **String** |  |  |
+| **document_id** | **String** | The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. |  |
 
 ### Return type
 

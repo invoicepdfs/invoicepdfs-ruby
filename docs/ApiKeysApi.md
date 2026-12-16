@@ -101,7 +101,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::ApiKeysApi.new
-api_key_id = 'api_key_id_example' # String | 
+api_key_id = 'api_key_id_example' # String | The API key's `id` — not the secret key itself — as returned when it was created or listed.
 
 begin
   # Get Api Key
@@ -134,7 +134,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **api_key_id** | **String** |  |  |
+| **api_key_id** | **String** | The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed. |  |
 
 ### Return type
 
@@ -236,7 +236,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::ApiKeysApi.new
-api_key_id = 'api_key_id_example' # String | 
+api_key_id = 'api_key_id_example' # String | The API key's `id` — not the secret key itself — as returned when it was created or listed.
 
 begin
   # Revoke Api Key
@@ -269,7 +269,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **api_key_id** | **String** |  |  |
+| **api_key_id** | **String** | The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed. |  |
 
 ### Return type
 
@@ -305,7 +305,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::ApiKeysApi.new
-api_key_id = 'api_key_id_example' # String | 
+api_key_id = 'api_key_id_example' # String | The API key's `id` — not the secret key itself — as returned when it was created or listed.
 
 begin
   # Rotate Api Key
@@ -338,7 +338,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **api_key_id** | **String** |  |  |
+| **api_key_id** | **String** | The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed. |  |
 
 ### Return type
 
@@ -374,7 +374,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::ApiKeysApi.new
-api_key_id = 'api_key_id_example' # String | 
+api_key_id = 'api_key_id_example' # String | The API key's `id` — not the secret key itself — as returned when it was created or listed.
 api_key_patch_request = InvoicePDFs::ApiKeyPatchRequest.new({name: 'name_example'}) # ApiKeyPatchRequest | 
 
 begin
@@ -408,7 +408,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **api_key_id** | **String** |  |  |
+| **api_key_id** | **String** | The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed. |  |
 | **api_key_patch_request** | [**ApiKeyPatchRequest**](ApiKeyPatchRequest.md) |  |  |
 
 ### Return type

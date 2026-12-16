@@ -35,7 +35,7 @@ describe 'DeliveriesApi' do
   # unit tests for get_delivery
   # Get Delivery
   # One email delivery by id — an email sent to a customer.  Not to be confused with &#x60;get_webhook_delivery&#x60;, which is an HTTP POST to one of your webhook endpoints.
-  # @param delivery_id 
+  # @param delivery_id The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.
   # @param [Hash] opts the optional parameters
   # @return [DeliveryResponse]
   describe 'get_delivery test' do
@@ -47,7 +47,7 @@ describe 'DeliveriesApi' do
   # unit tests for retry_delivery
   # Retry Delivery
   # Queue a fresh delivery copying a failed one.  Returns 202 with the new delivery in &#x60;queued&#x60;. Transient failures are already retried automatically; this is for after those are exhausted.
-  # @param delivery_id 
+  # @param delivery_id The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.
   # @param [Hash] opts the optional parameters
   # @return [DeliveryResponse]
   describe 'retry_delivery test' do

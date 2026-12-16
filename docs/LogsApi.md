@@ -28,8 +28,8 @@ end
 
 api_instance = InvoicePDFs::LogsApi.new
 opts = {
-  status: 'status_example', # String | 
-  limit: 56 # Integer | 
+  status: 'status_example', # String | `success` for requests answered below 400, `error` for 400 and above. Omit it for both.
+  limit: 56 # Integer | How many items to return in this page. Fewer come back on the last page.
 }
 
 begin
@@ -63,8 +63,8 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **status** | **String** |  | [optional][default to &#39;&#39;] |
-| **limit** | **Integer** |  | [optional][default to 100] |
+| **status** | **String** | &#x60;success&#x60; for requests answered below 400, &#x60;error&#x60; for 400 and above. Omit it for both. | [optional][default to &#39;&#39;] |
+| **limit** | **Integer** | How many items to return in this page. Fewer come back on the last page. | [optional][default to 100] |
 
 ### Return type
 

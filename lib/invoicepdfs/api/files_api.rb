@@ -21,7 +21,7 @@ module InvoicePDFs
     end
     # Delete File
     # Remove a stored file.  `409` if a branding profile or a document attachment still references it.
-    # @param file_id [String] 
+    # @param file_id [String] The file&#39;s &#x60;id&#x60;, as returned when it was uploaded.
     # @param [Hash] opts the optional parameters
     # @return [SimpleBoolResponse]
     def delete_file(file_id, opts = {})
@@ -31,7 +31,7 @@ module InvoicePDFs
 
     # Delete File
     # Remove a stored file.  &#x60;409&#x60; if a branding profile or a document attachment still references it.
-    # @param file_id [String] 
+    # @param file_id [String] The file&#39;s &#x60;id&#x60;, as returned when it was uploaded.
     # @param [Hash] opts the optional parameters
     # @return [Array<(SimpleBoolResponse, Integer, Hash)>] SimpleBoolResponse data, response status code and response headers
     def delete_file_with_http_info(file_id, opts = {})
@@ -84,7 +84,7 @@ module InvoicePDFs
 
     # Get File
     # A stored file's metadata — name, type and size.
-    # @param file_id [String] 
+    # @param file_id [String] The file&#39;s &#x60;id&#x60;, as returned when it was uploaded.
     # @param [Hash] opts the optional parameters
     # @return [FileResponse]
     def get_file(file_id, opts = {})
@@ -94,7 +94,7 @@ module InvoicePDFs
 
     # Get File
     # A stored file&#39;s metadata — name, type and size.
-    # @param file_id [String] 
+    # @param file_id [String] The file&#39;s &#x60;id&#x60;, as returned when it was uploaded.
     # @param [Hash] opts the optional parameters
     # @return [Array<(FileResponse, Integer, Hash)>] FileResponse data, response status code and response headers
     def get_file_with_http_info(file_id, opts = {})
@@ -149,7 +149,7 @@ module InvoicePDFs
     # Store a file and get an id for it.  Where logos and document attachments come from: upload once, then reference the returned `file_id` from a branding profile or an attachment.
     # @param file [File] 
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :idempotency_key 
+    # @option opts [String] :idempotency_key Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
     # @return [FileResponse]
     def upload_file(file, opts = {})
       data, _status_code, _headers = upload_file_with_http_info(file, opts)
@@ -160,7 +160,7 @@ module InvoicePDFs
     # Store a file and get an id for it.  Where logos and document attachments come from: upload once, then reference the returned &#x60;file_id&#x60; from a branding profile or an attachment.
     # @param file [File] 
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :idempotency_key 
+    # @option opts [String] :idempotency_key Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
     # @return [Array<(FileResponse, Integer, Hash)>] FileResponse data, response status code and response headers
     def upload_file_with_http_info(file, opts = {})
       if @api_client.config.debugging

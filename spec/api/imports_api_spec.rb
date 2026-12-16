@@ -35,7 +35,7 @@ describe 'ImportsApi' do
   # unit tests for cancel_import
   # Cancel Import
   # Discard an import without creating anything. Only while it is &#x60;pending&#x60; or &#x60;processing&#x60;.
-  # @param import_id 
+  # @param import_id The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded.
   # @param [Hash] opts the optional parameters
   # @return [ImportResponse]
   describe 'cancel_import test' do
@@ -47,7 +47,7 @@ describe 'ImportsApi' do
   # unit tests for confirm_import
   # Confirm Import
   # Commit a reviewed import, creating its documents.  Only from &#x60;pending&#x60; — an import already confirmed or cancelled returns &#x60;409&#x60;.
-  # @param import_id 
+  # @param import_id The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded.
   # @param [Hash] opts the optional parameters
   # @return [ImportResponse]
   describe 'confirm_import test' do
@@ -71,7 +71,7 @@ describe 'ImportsApi' do
   # unit tests for get_import
   # Get Import
   # An import&#39;s status and how many rows it holds.
-  # @param import_id 
+  # @param import_id The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded.
   # @param [Hash] opts the optional parameters
   # @return [ImportResponse]
   describe 'get_import test' do

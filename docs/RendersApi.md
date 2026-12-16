@@ -28,7 +28,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::RendersApi.new
-render_id = 'render_id_example' # String | 
+render_id = 'render_id_example' # String | The render's `id`, as returned when the render was requested.
 opts = {
   token: 'token_example' # String | The signature from this render's `download_url`. Present it and no API key is needed — that is what makes the URL a link. Omit it and the request authenticates normally.
 }
@@ -64,7 +64,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **render_id** | **String** |  |  |
+| **render_id** | **String** | The render&#39;s &#x60;id&#x60;, as returned when the render was requested. |  |
 | **token** | **String** | The signature from this render&#39;s &#x60;download_url&#x60;. Present it and no API key is needed — that is what makes the URL a link. Omit it and the request authenticates normally. | [optional] |
 
 ### Return type
@@ -87,7 +87,7 @@ end
 
 Get Render
 
-One render: its status, its totals, and how to download it.  `download_url` and `expires_at` are `null` until the render is `completed`, and a `failed` render carries a `failure` explaining why. Poll this after an asynchronous render.
+Fetch one render by its id: its status, totals, and how to download it.  Use it to follow a render that was started asynchronously, or to get a fresh look at one made earlier. The `id` is the one returned when the render was requested. Poll every second or two until `status` is `completed` or `failed`.  Returns `data`, the render: `status`, `document_type`, `template_id`, `format`, the `calculation` it printed, and — once `completed` — a signed `download_url` that needs no API key, valid until `expires_at`. Both are `null` before then, and a `failed` render carries a `failure` saying why. An unknown id is a 404.
 
 ### Examples
 
@@ -101,7 +101,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::RendersApi.new
-render_id = 'render_id_example' # String | 
+render_id = 'render_id_example' # String | The render's `id`, as returned when the render was requested.
 
 begin
   # Get Render
@@ -134,7 +134,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **render_id** | **String** |  |  |
+| **render_id** | **String** | The render&#39;s &#x60;id&#x60;, as returned when the render was requested. |  |
 
 ### Return type
 

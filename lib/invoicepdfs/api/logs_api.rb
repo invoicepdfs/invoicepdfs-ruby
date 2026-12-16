@@ -22,8 +22,8 @@ module InvoicePDFs
     # List Logs
     # Recent API requests made with your keys, newest first.  Method, path, status, duration and the request and response bodies, so you can see what an integration actually sent rather than what it meant to.  Filter to `success` or `error` with `status`. How long these are kept depends on the plan — `get_usage_limits` reports the retention.
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :status  (default to '')
-    # @option opts [Integer] :limit  (default to 100)
+    # @option opts [String] :status &#x60;success&#x60; for requests answered below 400, &#x60;error&#x60; for 400 and above. Omit it for both. (default to '')
+    # @option opts [Integer] :limit How many items to return in this page. Fewer come back on the last page. (default to 100)
     # @return [ApiRequestLogsListResponse]
     def list_logs(opts = {})
       data, _status_code, _headers = list_logs_with_http_info(opts)
@@ -33,8 +33,8 @@ module InvoicePDFs
     # List Logs
     # Recent API requests made with your keys, newest first.  Method, path, status, duration and the request and response bodies, so you can see what an integration actually sent rather than what it meant to.  Filter to &#x60;success&#x60; or &#x60;error&#x60; with &#x60;status&#x60;. How long these are kept depends on the plan — &#x60;get_usage_limits&#x60; reports the retention.
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :status  (default to '')
-    # @option opts [Integer] :limit  (default to 100)
+    # @option opts [String] :status &#x60;success&#x60; for requests answered below 400, &#x60;error&#x60; for 400 and above. Omit it for both. (default to '')
+    # @option opts [Integer] :limit How many items to return in this page. Fewer come back on the last page. (default to 100)
     # @return [Array<(ApiRequestLogsListResponse, Integer, Hash)>] ApiRequestLogsListResponse data, response status code and response headers
     def list_logs_with_http_info(opts = {})
       if @api_client.config.debugging

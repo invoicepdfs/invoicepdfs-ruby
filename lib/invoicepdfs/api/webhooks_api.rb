@@ -89,7 +89,7 @@ module InvoicePDFs
 
     # Delete Webhook Endpoint
     # Remove an endpoint and its delivery history.  The endpoint's delivery records are deleted with it, including any still waiting to be retried. To stop deliveries without losing the history, set `is_active` to false instead.
-    # @param endpoint_id [String] 
+    # @param endpoint_id [String] The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [SimpleBoolResponse]
     def delete_webhook_endpoint(endpoint_id, opts = {})
@@ -99,7 +99,7 @@ module InvoicePDFs
 
     # Delete Webhook Endpoint
     # Remove an endpoint and its delivery history.  The endpoint&#39;s delivery records are deleted with it, including any still waiting to be retried. To stop deliveries without losing the history, set &#x60;is_active&#x60; to false instead.
-    # @param endpoint_id [String] 
+    # @param endpoint_id [String] The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [Array<(SimpleBoolResponse, Integer, Hash)>] SimpleBoolResponse data, response status code and response headers
     def delete_webhook_endpoint_with_http_info(endpoint_id, opts = {})
@@ -152,7 +152,7 @@ module InvoicePDFs
 
     # Get Webhook Delivery
     # One webhook delivery by id — an HTTP POST to one of your endpoints.  Not to be confused with `get_delivery`, which is an email sent to a customer.
-    # @param delivery_id [String] 
+    # @param delivery_id [String] The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.
     # @param [Hash] opts the optional parameters
     # @return [WebhookDeliveryResponse]
     def get_webhook_delivery(delivery_id, opts = {})
@@ -162,7 +162,7 @@ module InvoicePDFs
 
     # Get Webhook Delivery
     # One webhook delivery by id — an HTTP POST to one of your endpoints.  Not to be confused with &#x60;get_delivery&#x60;, which is an email sent to a customer.
-    # @param delivery_id [String] 
+    # @param delivery_id [String] The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.
     # @param [Hash] opts the optional parameters
     # @return [Array<(WebhookDeliveryResponse, Integer, Hash)>] WebhookDeliveryResponse data, response status code and response headers
     def get_webhook_delivery_with_http_info(delivery_id, opts = {})
@@ -215,7 +215,7 @@ module InvoicePDFs
 
     # Get Webhook Endpoint
     # One webhook endpoint by id.
-    # @param endpoint_id [String] 
+    # @param endpoint_id [String] The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [WebhookEndpointResponse]
     def get_webhook_endpoint(endpoint_id, opts = {})
@@ -225,7 +225,7 @@ module InvoicePDFs
 
     # Get Webhook Endpoint
     # One webhook endpoint by id.
-    # @param endpoint_id [String] 
+    # @param endpoint_id [String] The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [Array<(WebhookEndpointResponse, Integer, Hash)>] WebhookEndpointResponse data, response status code and response headers
     def get_webhook_endpoint_with_http_info(endpoint_id, opts = {})
@@ -279,8 +279,8 @@ module InvoicePDFs
     # List Webhook Deliveries
     # Every webhook delivery attempt on the account, newest first.  One row per attempt to POST an event to one of your endpoints, with the HTTP status and attempt count. For emails sent to your customers, see `get_delivery`.
     # @param [Hash] opts the optional parameters
-    # @option opts [Integer] :limit  (default to 50)
-    # @option opts [String] :cursor 
+    # @option opts [Integer] :limit How many items to return in this page. Fewer come back on the last page. (default to 50)
+    # @option opts [String] :cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
     # @return [WebhookDeliveriesListResponse]
     def list_webhook_deliveries(opts = {})
       data, _status_code, _headers = list_webhook_deliveries_with_http_info(opts)
@@ -290,8 +290,8 @@ module InvoicePDFs
     # List Webhook Deliveries
     # Every webhook delivery attempt on the account, newest first.  One row per attempt to POST an event to one of your endpoints, with the HTTP status and attempt count. For emails sent to your customers, see &#x60;get_delivery&#x60;.
     # @param [Hash] opts the optional parameters
-    # @option opts [Integer] :limit  (default to 50)
-    # @option opts [String] :cursor 
+    # @option opts [Integer] :limit How many items to return in this page. Fewer come back on the last page. (default to 50)
+    # @option opts [String] :cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
     # @return [Array<(WebhookDeliveriesListResponse, Integer, Hash)>] WebhookDeliveriesListResponse data, response status code and response headers
     def list_webhook_deliveries_with_http_info(opts = {})
       if @api_client.config.debugging
@@ -350,8 +350,8 @@ module InvoicePDFs
     # List Webhook Endpoints
     # Every webhook endpoint registered on the account, newest first.
     # @param [Hash] opts the optional parameters
-    # @option opts [Integer] :limit  (default to 50)
-    # @option opts [String] :cursor 
+    # @option opts [Integer] :limit How many items to return in this page. Fewer come back on the last page. (default to 50)
+    # @option opts [String] :cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
     # @return [WebhookEndpointsListResponse]
     def list_webhook_endpoints(opts = {})
       data, _status_code, _headers = list_webhook_endpoints_with_http_info(opts)
@@ -361,8 +361,8 @@ module InvoicePDFs
     # List Webhook Endpoints
     # Every webhook endpoint registered on the account, newest first.
     # @param [Hash] opts the optional parameters
-    # @option opts [Integer] :limit  (default to 50)
-    # @option opts [String] :cursor 
+    # @option opts [Integer] :limit How many items to return in this page. Fewer come back on the last page. (default to 50)
+    # @option opts [String] :cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
     # @return [Array<(WebhookEndpointsListResponse, Integer, Hash)>] WebhookEndpointsListResponse data, response status code and response headers
     def list_webhook_endpoints_with_http_info(opts = {})
       if @api_client.config.debugging
@@ -420,7 +420,7 @@ module InvoicePDFs
 
     # Retry Webhook Delivery
     # Send a failed or pending webhook delivery again, immediately.  Resets the attempt counter on the same delivery and dispatches it without waiting for the retry schedule. Failed deliveries are already retried automatically with backoff, so this is for after those are exhausted — or to send a delivery created by `test_webhook_endpoint`.  Refused with 409 in any other status. To re-send an email, use `retry_delivery`.
-    # @param delivery_id [String] 
+    # @param delivery_id [String] The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.
     # @param [Hash] opts the optional parameters
     # @return [WebhookDeliveryResponse]
     def retry_webhook_delivery(delivery_id, opts = {})
@@ -430,7 +430,7 @@ module InvoicePDFs
 
     # Retry Webhook Delivery
     # Send a failed or pending webhook delivery again, immediately.  Resets the attempt counter on the same delivery and dispatches it without waiting for the retry schedule. Failed deliveries are already retried automatically with backoff, so this is for after those are exhausted — or to send a delivery created by &#x60;test_webhook_endpoint&#x60;.  Refused with 409 in any other status. To re-send an email, use &#x60;retry_delivery&#x60;.
-    # @param delivery_id [String] 
+    # @param delivery_id [String] The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.
     # @param [Hash] opts the optional parameters
     # @return [Array<(WebhookDeliveryResponse, Integer, Hash)>] WebhookDeliveryResponse data, response status code and response headers
     def retry_webhook_delivery_with_http_info(delivery_id, opts = {})
@@ -483,7 +483,7 @@ module InvoicePDFs
 
     # Rotate Webhook Secret
     # Issue a new signing secret and return it.  This is the only response that contains the secret, so it is also how you obtain the first one after creating an endpoint. The previous secret stops being accepted immediately: signatures computed with it will not verify.
-    # @param endpoint_id [String] 
+    # @param endpoint_id [String] The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [WebhookSecretResponse]
     def rotate_webhook_secret(endpoint_id, opts = {})
@@ -493,7 +493,7 @@ module InvoicePDFs
 
     # Rotate Webhook Secret
     # Issue a new signing secret and return it.  This is the only response that contains the secret, so it is also how you obtain the first one after creating an endpoint. The previous secret stops being accepted immediately: signatures computed with it will not verify.
-    # @param endpoint_id [String] 
+    # @param endpoint_id [String] The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [Array<(WebhookSecretResponse, Integer, Hash)>] WebhookSecretResponse data, response status code and response headers
     def rotate_webhook_secret_with_http_info(endpoint_id, opts = {})
@@ -546,7 +546,7 @@ module InvoicePDFs
 
     # Test Webhook Endpoint
     # Send a test event to this endpoint.  Delivers a `test` event immediately, so you can confirm the URL is reachable and your signature check works before real events depend on it.  Returns straight away with the delivery in `pending`; follow it with `get_webhook_delivery` to see whether it arrived.
-    # @param endpoint_id [String] 
+    # @param endpoint_id [String] The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [WebhookDeliveryResponse]
     def test_webhook_endpoint(endpoint_id, opts = {})
@@ -556,7 +556,7 @@ module InvoicePDFs
 
     # Test Webhook Endpoint
     # Send a test event to this endpoint.  Delivers a &#x60;test&#x60; event immediately, so you can confirm the URL is reachable and your signature check works before real events depend on it.  Returns straight away with the delivery in &#x60;pending&#x60;; follow it with &#x60;get_webhook_delivery&#x60; to see whether it arrived.
-    # @param endpoint_id [String] 
+    # @param endpoint_id [String] The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [Array<(WebhookDeliveryResponse, Integer, Hash)>] WebhookDeliveryResponse data, response status code and response headers
     def test_webhook_endpoint_with_http_info(endpoint_id, opts = {})
@@ -609,7 +609,7 @@ module InvoicePDFs
 
     # Update Webhook Endpoint
     # Change an endpoint's URL, description, event list or active flag.  Only the fields you send are changed. Setting `is_active` to false stops new deliveries while keeping the endpoint and its history, which is the reversible alternative to deleting it.
-    # @param endpoint_id [String] 
+    # @param endpoint_id [String] The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param webhook_endpoint_patch_request [WebhookEndpointPatchRequest] 
     # @param [Hash] opts the optional parameters
     # @return [WebhookEndpointResponse]
@@ -620,7 +620,7 @@ module InvoicePDFs
 
     # Update Webhook Endpoint
     # Change an endpoint&#39;s URL, description, event list or active flag.  Only the fields you send are changed. Setting &#x60;is_active&#x60; to false stops new deliveries while keeping the endpoint and its history, which is the reversible alternative to deleting it.
-    # @param endpoint_id [String] 
+    # @param endpoint_id [String] The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param webhook_endpoint_patch_request [WebhookEndpointPatchRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(WebhookEndpointResponse, Integer, Hash)>] WebhookEndpointResponse data, response status code and response headers

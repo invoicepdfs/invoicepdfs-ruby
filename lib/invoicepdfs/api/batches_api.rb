@@ -21,7 +21,7 @@ module InvoicePDFs
     end
     # Cancel Batch
     # Stop a batch that has not finished.  Items not yet started are cancelled. An item already rendering completes — the work is done and cancelling it would waste it.
-    # @param batch_id [String] 
+    # @param batch_id [String] The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted.
     # @param [Hash] opts the optional parameters
     # @return [BatchResponse]
     def cancel_batch(batch_id, opts = {})
@@ -31,7 +31,7 @@ module InvoicePDFs
 
     # Cancel Batch
     # Stop a batch that has not finished.  Items not yet started are cancelled. An item already rendering completes — the work is done and cancelling it would waste it.
-    # @param batch_id [String] 
+    # @param batch_id [String] The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted.
     # @param [Hash] opts the optional parameters
     # @return [Array<(BatchResponse, Integer, Hash)>] BatchResponse data, response status code and response headers
     def cancel_batch_with_http_info(batch_id, opts = {})
@@ -152,7 +152,7 @@ module InvoicePDFs
 
     # Download Batch
     # Every completed render in the batch, as a ZIP.  `409` until the batch is `completed`. Items that failed are simply absent, so check `failed_items` rather than counting files.
-    # @param batch_id [String] 
+    # @param batch_id [String] The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted.
     # @param [Hash] opts the optional parameters
     # @return [File]
     def download_batch(batch_id, opts = {})
@@ -162,7 +162,7 @@ module InvoicePDFs
 
     # Download Batch
     # Every completed render in the batch, as a ZIP.  &#x60;409&#x60; until the batch is &#x60;completed&#x60;. Items that failed are simply absent, so check &#x60;failed_items&#x60; rather than counting files.
-    # @param batch_id [String] 
+    # @param batch_id [String] The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted.
     # @param [Hash] opts the optional parameters
     # @return [Array<(File, Integer, Hash)>] File data, response status code and response headers
     def download_batch_with_http_info(batch_id, opts = {})
@@ -215,7 +215,7 @@ module InvoicePDFs
 
     # Get Batch
     # A batch's status and its per-item counts.  The poll surface: `total_items`, `completed_items` and `failed_items` say how far it has got without listing every item.
-    # @param batch_id [String] 
+    # @param batch_id [String] The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted.
     # @param [Hash] opts the optional parameters
     # @return [BatchResponse]
     def get_batch(batch_id, opts = {})
@@ -225,7 +225,7 @@ module InvoicePDFs
 
     # Get Batch
     # A batch&#39;s status and its per-item counts.  The poll surface: &#x60;total_items&#x60;, &#x60;completed_items&#x60; and &#x60;failed_items&#x60; say how far it has got without listing every item.
-    # @param batch_id [String] 
+    # @param batch_id [String] The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted.
     # @param [Hash] opts the optional parameters
     # @return [Array<(BatchResponse, Integer, Hash)>] BatchResponse data, response status code and response headers
     def get_batch_with_http_info(batch_id, opts = {})
@@ -278,10 +278,10 @@ module InvoicePDFs
 
     # List Batch Items
     # Every item in a batch with its own status, newest first.  Where to look when `failed_items` is not zero: each row carries its error and, once rendered, its `render_id`.
-    # @param batch_id [String] 
+    # @param batch_id [String] The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted.
     # @param [Hash] opts the optional parameters
-    # @option opts [Integer] :limit  (default to 50)
-    # @option opts [String] :cursor 
+    # @option opts [Integer] :limit How many items to return in this page. Fewer come back on the last page. (default to 50)
+    # @option opts [String] :cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
     # @return [BatchItemsListResponse]
     def list_batch_items(batch_id, opts = {})
       data, _status_code, _headers = list_batch_items_with_http_info(batch_id, opts)
@@ -290,10 +290,10 @@ module InvoicePDFs
 
     # List Batch Items
     # Every item in a batch with its own status, newest first.  Where to look when &#x60;failed_items&#x60; is not zero: each row carries its error and, once rendered, its &#x60;render_id&#x60;.
-    # @param batch_id [String] 
+    # @param batch_id [String] The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted.
     # @param [Hash] opts the optional parameters
-    # @option opts [Integer] :limit  (default to 50)
-    # @option opts [String] :cursor 
+    # @option opts [Integer] :limit How many items to return in this page. Fewer come back on the last page. (default to 50)
+    # @option opts [String] :cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
     # @return [Array<(BatchItemsListResponse, Integer, Hash)>] BatchItemsListResponse data, response status code and response headers
     def list_batch_items_with_http_info(batch_id, opts = {})
       if @api_client.config.debugging
@@ -356,8 +356,8 @@ module InvoicePDFs
     # List Batches
     # Batch jobs on this account, newest first.
     # @param [Hash] opts the optional parameters
-    # @option opts [Integer] :limit  (default to 50)
-    # @option opts [String] :cursor 
+    # @option opts [Integer] :limit How many items to return in this page. Fewer come back on the last page. (default to 50)
+    # @option opts [String] :cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
     # @return [BatchesListResponse]
     def list_batches(opts = {})
       data, _status_code, _headers = list_batches_with_http_info(opts)
@@ -367,8 +367,8 @@ module InvoicePDFs
     # List Batches
     # Batch jobs on this account, newest first.
     # @param [Hash] opts the optional parameters
-    # @option opts [Integer] :limit  (default to 50)
-    # @option opts [String] :cursor 
+    # @option opts [Integer] :limit How many items to return in this page. Fewer come back on the last page. (default to 50)
+    # @option opts [String] :cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
     # @return [Array<(BatchesListResponse, Integer, Hash)>] BatchesListResponse data, response status code and response headers
     def list_batches_with_http_info(opts = {})
       if @api_client.config.debugging

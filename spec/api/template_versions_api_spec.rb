@@ -35,7 +35,7 @@ describe 'TemplateVersionsApi' do
   # unit tests for create_template_version
   # Create Template Version
   # Snapshot a template&#39;s current configuration as a new version.  A document can pin a version, so a render months later reproduces the design that was live when it was issued rather than today&#39;s.
-  # @param template_id 
+  # @param template_id The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.
   # @param template_version_create_request 
   # @param [Hash] opts the optional parameters
   # @return [TemplateVersionResponse]
@@ -48,8 +48,8 @@ describe 'TemplateVersionsApi' do
   # unit tests for get_template_version
   # Get Template Version
   # One version&#39;s stored configuration.
-  # @param template_id 
-  # @param version 
+  # @param template_id The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.
+  # @param version The template version&#39;s number, from the template&#39;s version list.
   # @param [Hash] opts the optional parameters
   # @return [TemplateVersionResponse]
   describe 'get_template_version test' do
@@ -61,7 +61,7 @@ describe 'TemplateVersionsApi' do
   # unit tests for list_template_versions
   # List Template Versions
   # Every published version of a custom template, newest first.
-  # @param template_id 
+  # @param template_id The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.
   # @param [Hash] opts the optional parameters
   # @return [TemplateVersionsListResponse]
   describe 'list_template_versions test' do
@@ -73,8 +73,8 @@ describe 'TemplateVersionsApi' do
   # unit tests for restore_template_version
   # Restore Template Version
   # Put a template back to the config a version recorded.  The template moves; the version does not. Restoring v1 over v3&#39;s config does not delete v3 or renumber anything — the next snapshot is v4, and the history stays a record of what happened rather than a record of the last decision. Take a version first if the config being replaced is worth keeping.
-  # @param template_id 
-  # @param version 
+  # @param template_id The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.
+  # @param version The template version&#39;s number, from the template&#39;s version list.
   # @param [Hash] opts the optional parameters
   # @return [TemplateVersionResponse]
   describe 'restore_template_version test' do

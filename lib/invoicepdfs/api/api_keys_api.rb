@@ -89,7 +89,7 @@ module InvoicePDFs
 
     # Get Api Key
     # One API key's details by id, without the key itself.
-    # @param api_key_id [String] 
+    # @param api_key_id [String] The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [ApiKeyDetailResponse]
     def get_api_key(api_key_id, opts = {})
@@ -99,7 +99,7 @@ module InvoicePDFs
 
     # Get Api Key
     # One API key&#39;s details by id, without the key itself.
-    # @param api_key_id [String] 
+    # @param api_key_id [String] The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [Array<(ApiKeyDetailResponse, Integer, Hash)>] ApiKeyDetailResponse data, response status code and response headers
     def get_api_key_with_http_info(api_key_id, opts = {})
@@ -209,7 +209,7 @@ module InvoicePDFs
 
     # Revoke Api Key
     # Stop an API key working, permanently.  Takes effect immediately and cannot be undone — issue a new key with `create_api_key` instead. The record is kept, so the key still appears in `list_api_keys` with a revoked date and the audit log stays readable.  Revoking an already-revoked key succeeds and changes nothing.
-    # @param api_key_id [String] 
+    # @param api_key_id [String] The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [ApiKeyRevokeResponse]
     def revoke_api_key(api_key_id, opts = {})
@@ -219,7 +219,7 @@ module InvoicePDFs
 
     # Revoke Api Key
     # Stop an API key working, permanently.  Takes effect immediately and cannot be undone — issue a new key with &#x60;create_api_key&#x60; instead. The record is kept, so the key still appears in &#x60;list_api_keys&#x60; with a revoked date and the audit log stays readable.  Revoking an already-revoked key succeeds and changes nothing.
-    # @param api_key_id [String] 
+    # @param api_key_id [String] The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [Array<(ApiKeyRevokeResponse, Integer, Hash)>] ApiKeyRevokeResponse data, response status code and response headers
     def revoke_api_key_with_http_info(api_key_id, opts = {})
@@ -272,7 +272,7 @@ module InvoicePDFs
 
     # Rotate Api Key
     # Revoke the existing key and create a new one with the same name.
-    # @param api_key_id [String] 
+    # @param api_key_id [String] The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [ApiKeyRotateResponse]
     def rotate_api_key(api_key_id, opts = {})
@@ -282,7 +282,7 @@ module InvoicePDFs
 
     # Rotate Api Key
     # Revoke the existing key and create a new one with the same name.
-    # @param api_key_id [String] 
+    # @param api_key_id [String] The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [Array<(ApiKeyRotateResponse, Integer, Hash)>] ApiKeyRotateResponse data, response status code and response headers
     def rotate_api_key_with_http_info(api_key_id, opts = {})
@@ -335,7 +335,7 @@ module InvoicePDFs
 
     # Update Api Key
     # Rename an API key.  The key itself is unchanged and keeps working. To replace the secret while keeping the record, use `rotate_api_key`.
-    # @param api_key_id [String] 
+    # @param api_key_id [String] The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed.
     # @param api_key_patch_request [ApiKeyPatchRequest] 
     # @param [Hash] opts the optional parameters
     # @return [ApiKeyDetailResponse]
@@ -346,7 +346,7 @@ module InvoicePDFs
 
     # Update Api Key
     # Rename an API key.  The key itself is unchanged and keeps working. To replace the secret while keeping the record, use &#x60;rotate_api_key&#x60;.
-    # @param api_key_id [String] 
+    # @param api_key_id [String] The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed.
     # @param api_key_patch_request [ApiKeyPatchRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(ApiKeyDetailResponse, Integer, Hash)>] ApiKeyDetailResponse data, response status code and response headers

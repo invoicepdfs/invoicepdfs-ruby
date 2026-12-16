@@ -34,10 +34,10 @@ describe 'BusinessProfilesApi' do
 
   # unit tests for create_business_profile
   # Create Business Profile
-  # Create an identity to issue documents as: the seller side.  &#x60;legal_name&#x60;, &#x60;tax_id&#x60;, address and bank details are what appears as the issuer, and what an e-invoicing ruleset checks. Distinct from a branding profile, which sets colours and a logo and says nothing about who you are.
+  # Create an identity to issue documents as — the seller — and return it with its &#x60;id&#x60;.  Do this once, before the first stored document: creating a document or a recurring schedule needs a &#x60;business_profile_id&#x60;. Check &#x60;list_business_profiles&#x60; first; every call creates a new profile. Stateless rendering does not need one — it takes the seller inline.  Only &#x60;legal_name&#x60; is required. &#x60;legal_name&#x60;, &#x60;tax_id&#x60;, address and bank details are what prints as the issuer and what an e-invoicing ruleset checks. Every field can be changed later with &#x60;update_business_profile&#x60;. Send an &#x60;Idempotency-Key&#x60; to make a retry safe.  Returns &#x60;data&#x60;, the stored profile, whose &#x60;id&#x60; (starts &#x60;biz_&#x60;) is the &#x60;business_profile_id&#x60; to pass on.
   # @param business_profile_create 
   # @param [Hash] opts the optional parameters
-  # @option opts [String] :idempotency_key 
+  # @option opts [String] :idempotency_key Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
   # @return [BusinessProfileResponse]
   describe 'create_business_profile test' do
     it 'should work' do
@@ -48,7 +48,7 @@ describe 'BusinessProfilesApi' do
   # unit tests for delete_business_profile
   # Delete Business Profile
   # Remove a business profile.  &#x60;409&#x60; if any document was issued under it, naming what still points at it.
-  # @param business_profile_id 
+  # @param business_profile_id The business profile&#39;s &#x60;id&#x60; (starts &#x60;biz_&#x60;), as returned when it was created or listed.
   # @param [Hash] opts the optional parameters
   # @return [SimpleBoolResponse]
   describe 'delete_business_profile test' do
@@ -60,7 +60,7 @@ describe 'BusinessProfilesApi' do
   # unit tests for get_business_profile
   # Get Business Profile
   # One business profile.
-  # @param business_profile_id 
+  # @param business_profile_id The business profile&#39;s &#x60;id&#x60; (starts &#x60;biz_&#x60;), as returned when it was created or listed.
   # @param [Hash] opts the optional parameters
   # @return [BusinessProfileResponse]
   describe 'get_business_profile test' do
@@ -71,10 +71,10 @@ describe 'BusinessProfilesApi' do
 
   # unit tests for list_business_profiles
   # List Business Profiles
-  # The identities you issue documents *as*, newest first.  One per entity you bill from — a business with two trading names or two tax registrations needs two. For how documents *look* rather than who issues them, see the branding profiles.
+  # List the identities you issue documents as — the seller side — newest first.  Use it to find the &#x60;business_profile_id&#x60; that creating a document or a recurring schedule needs; create one with &#x60;create_business_profile&#x60; if the list is empty. One profile per entity you bill from: two trading names or two tax registrations need two. How documents look is a branding profile, not this.  Returns &#x60;data&#x60;, a page of full profiles (legal name, tax id, address, bank account, electronic address), and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
   # @param [Hash] opts the optional parameters
-  # @option opts [Integer] :limit 
-  # @option opts [String] :cursor 
+  # @option opts [Integer] :limit How many items to return in this page. Fewer come back on the last page.
+  # @option opts [String] :cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
   # @return [BusinessProfilesListResponse]
   describe 'list_business_profiles test' do
     it 'should work' do
@@ -85,10 +85,10 @@ describe 'BusinessProfilesApi' do
   # unit tests for update_business_profile
   # Update Business Profile
   # Change a business profile.  Only the fields you send are changed. Documents already issued keep the issuer details they carried at the time.
-  # @param business_profile_id 
+  # @param business_profile_id The business profile&#39;s &#x60;id&#x60; (starts &#x60;biz_&#x60;), as returned when it was created or listed.
   # @param business_profile_patch 
   # @param [Hash] opts the optional parameters
-  # @option opts [String] :idempotency_key 
+  # @option opts [String] :idempotency_key Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
   # @return [BusinessProfileResponse]
   describe 'update_business_profile test' do
     it 'should work' do

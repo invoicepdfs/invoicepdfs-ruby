@@ -103,7 +103,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::BrandingProfilesApi.new
-profile_id = 'profile_id_example' # String | 
+profile_id = 'profile_id_example' # String | The branding profile's `id`, as returned when it was created or listed.
 
 begin
   # Delete Branding Logo
@@ -136,7 +136,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **profile_id** | **String** |  |  |
+| **profile_id** | **String** | The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. |  |
 
 ### Return type
 
@@ -172,7 +172,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::BrandingProfilesApi.new
-profile_id = 'profile_id_example' # String | 
+profile_id = 'profile_id_example' # String | The branding profile's `id`, as returned when it was created or listed.
 
 begin
   # Delete Branding Profile
@@ -205,7 +205,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **profile_id** | **String** |  |  |
+| **profile_id** | **String** | The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. |  |
 
 ### Return type
 
@@ -241,7 +241,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::BrandingProfilesApi.new
-profile_id = 'profile_id_example' # String | 
+profile_id = 'profile_id_example' # String | The branding profile's `id`, as returned when it was created or listed.
 
 begin
   # Get Branding Profile
@@ -274,7 +274,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **profile_id** | **String** |  |  |
+| **profile_id** | **String** | The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. |  |
 
 ### Return type
 
@@ -376,7 +376,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::BrandingProfilesApi.new
-profile_id = 'profile_id_example' # String | 
+profile_id = 'profile_id_example' # String | The branding profile's `id`, as returned when it was created or listed.
 
 begin
   # Set Default Branding Profile
@@ -409,7 +409,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **profile_id** | **String** |  |  |
+| **profile_id** | **String** | The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. |  |
 
 ### Return type
 
@@ -445,7 +445,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::BrandingProfilesApi.new
-profile_id = 'profile_id_example' # String | 
+profile_id = 'profile_id_example' # String | The branding profile's `id`, as returned when it was created or listed.
 branding_profile_patch_request = InvoicePDFs::BrandingProfilePatchRequest.new # BrandingProfilePatchRequest | 
 
 begin
@@ -479,7 +479,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **profile_id** | **String** |  |  |
+| **profile_id** | **String** | The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. |  |
 | **branding_profile_patch_request** | [**BrandingProfilePatchRequest**](BrandingProfilePatchRequest.md) |  |  |
 
 ### Return type
@@ -516,7 +516,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::BrandingProfilesApi.new
-profile_id = 'profile_id_example' # String | 
+profile_id = 'profile_id_example' # String | The branding profile's `id`, as returned when it was created or listed.
 file = File.new('/path/to/some/file') # File | 
 
 begin
@@ -550,7 +550,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **profile_id** | **String** |  |  |
+| **profile_id** | **String** | The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. |  |
 | **file** | **File** |  |  |
 
 ### Return type

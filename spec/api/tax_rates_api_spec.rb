@@ -47,7 +47,7 @@ describe 'TaxRatesApi' do
   # unit tests for delete_tax_rate
   # Delete Tax Rate
   # Remove a stored tax rate. Documents already issued are unaffected.
-  # @param tax_rate_id 
+  # @param tax_rate_id The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed.
   # @param [Hash] opts the optional parameters
   # @return [SimpleBoolResponse]
   describe 'delete_tax_rate test' do
@@ -59,7 +59,7 @@ describe 'TaxRatesApi' do
   # unit tests for get_tax_rate
   # Get Tax Rate
   # One stored tax rate.
-  # @param tax_rate_id 
+  # @param tax_rate_id The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed.
   # @param [Hash] opts the optional parameters
   # @return [TaxRateResponse]
   describe 'get_tax_rate test' do
@@ -72,8 +72,8 @@ describe 'TaxRatesApi' do
   # List Tax Rates
   # Named tax rates you can apply by reference, newest first.  A convenience, not a requirement: a line item can state its rate inline instead. Storing one means a rate change is made in a single place.
   # @param [Hash] opts the optional parameters
-  # @option opts [Integer] :limit 
-  # @option opts [String] :cursor 
+  # @option opts [Integer] :limit How many items to return in this page. Fewer come back on the last page.
+  # @option opts [String] :cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
   # @return [TaxRatesListResponse]
   describe 'list_tax_rates test' do
     it 'should work' do
@@ -84,7 +84,7 @@ describe 'TaxRatesApi' do
   # unit tests for update_tax_rate
   # Update Tax Rate
   # Change a stored tax rate.  Documents already issued keep the rate they were calculated with. This affects future documents only.
-  # @param tax_rate_id 
+  # @param tax_rate_id The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed.
   # @param tax_rate_patch_request 
   # @param [Hash] opts the optional parameters
   # @return [TaxRateResponse]

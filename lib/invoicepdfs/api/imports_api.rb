@@ -21,7 +21,7 @@ module InvoicePDFs
     end
     # Cancel Import
     # Discard an import without creating anything. Only while it is `pending` or `processing`.
-    # @param import_id [String] 
+    # @param import_id [String] The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded.
     # @param [Hash] opts the optional parameters
     # @return [ImportResponse]
     def cancel_import(import_id, opts = {})
@@ -31,7 +31,7 @@ module InvoicePDFs
 
     # Cancel Import
     # Discard an import without creating anything. Only while it is &#x60;pending&#x60; or &#x60;processing&#x60;.
-    # @param import_id [String] 
+    # @param import_id [String] The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded.
     # @param [Hash] opts the optional parameters
     # @return [Array<(ImportResponse, Integer, Hash)>] ImportResponse data, response status code and response headers
     def cancel_import_with_http_info(import_id, opts = {})
@@ -84,7 +84,7 @@ module InvoicePDFs
 
     # Confirm Import
     # Commit a reviewed import, creating its documents.  Only from `pending` — an import already confirmed or cancelled returns `409`.
-    # @param import_id [String] 
+    # @param import_id [String] The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded.
     # @param [Hash] opts the optional parameters
     # @return [ImportResponse]
     def confirm_import(import_id, opts = {})
@@ -94,7 +94,7 @@ module InvoicePDFs
 
     # Confirm Import
     # Commit a reviewed import, creating its documents.  Only from &#x60;pending&#x60; — an import already confirmed or cancelled returns &#x60;409&#x60;.
-    # @param import_id [String] 
+    # @param import_id [String] The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded.
     # @param [Hash] opts the optional parameters
     # @return [Array<(ImportResponse, Integer, Hash)>] ImportResponse data, response status code and response headers
     def confirm_import_with_http_info(import_id, opts = {})
@@ -215,7 +215,7 @@ module InvoicePDFs
 
     # Get Import
     # An import's status and how many rows it holds.
-    # @param import_id [String] 
+    # @param import_id [String] The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded.
     # @param [Hash] opts the optional parameters
     # @return [ImportResponse]
     def get_import(import_id, opts = {})
@@ -225,7 +225,7 @@ module InvoicePDFs
 
     # Get Import
     # An import&#39;s status and how many rows it holds.
-    # @param import_id [String] 
+    # @param import_id [String] The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded.
     # @param [Hash] opts the optional parameters
     # @return [Array<(ImportResponse, Integer, Hash)>] ImportResponse data, response status code and response headers
     def get_import_with_http_info(import_id, opts = {})

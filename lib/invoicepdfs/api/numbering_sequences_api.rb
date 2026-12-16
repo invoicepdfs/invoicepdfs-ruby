@@ -21,7 +21,7 @@ module InvoicePDFs
     end
     # Consume Sequence Number
     # Consume and return the next number, incrementing the counter.
-    # @param sequence_id [String] 
+    # @param sequence_id [String] The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [NumberingNextResponse]
     def consume_sequence_number(sequence_id, opts = {})
@@ -31,7 +31,7 @@ module InvoicePDFs
 
     # Consume Sequence Number
     # Consume and return the next number, incrementing the counter.
-    # @param sequence_id [String] 
+    # @param sequence_id [String] The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [Array<(NumberingNextResponse, Integer, Hash)>] NumberingNextResponse data, response status code and response headers
     def consume_sequence_number_with_http_info(sequence_id, opts = {})
@@ -152,7 +152,7 @@ module InvoicePDFs
 
     # Delete Sequence
     # Remove a numbering scheme.  Documents of that type then need their number supplied explicitly.
-    # @param sequence_id [String] 
+    # @param sequence_id [String] The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [SimpleBoolResponse]
     def delete_sequence(sequence_id, opts = {})
@@ -162,7 +162,7 @@ module InvoicePDFs
 
     # Delete Sequence
     # Remove a numbering scheme.  Documents of that type then need their number supplied explicitly.
-    # @param sequence_id [String] 
+    # @param sequence_id [String] The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [Array<(SimpleBoolResponse, Integer, Hash)>] SimpleBoolResponse data, response status code and response headers
     def delete_sequence_with_http_info(sequence_id, opts = {})
@@ -215,7 +215,7 @@ module InvoicePDFs
 
     # Get Sequence
     # One numbering sequence, including the number it will issue next.
-    # @param sequence_id [String] 
+    # @param sequence_id [String] The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [NumberingSequenceResponse]
     def get_sequence(sequence_id, opts = {})
@@ -225,7 +225,7 @@ module InvoicePDFs
 
     # Get Sequence
     # One numbering sequence, including the number it will issue next.
-    # @param sequence_id [String] 
+    # @param sequence_id [String] The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [Array<(NumberingSequenceResponse, Integer, Hash)>] NumberingSequenceResponse data, response status code and response headers
     def get_sequence_with_http_info(sequence_id, opts = {})
@@ -279,8 +279,8 @@ module InvoicePDFs
     # List Sequences
     # The numbering schemes that produce document numbers, newest first.  Each names the document type it numbers, so invoices and credit notes can run on separate counters.
     # @param [Hash] opts the optional parameters
-    # @option opts [Integer] :limit  (default to 50)
-    # @option opts [String] :cursor 
+    # @option opts [Integer] :limit How many items to return in this page. Fewer come back on the last page. (default to 50)
+    # @option opts [String] :cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
     # @return [NumberingSequencesListResponse]
     def list_sequences(opts = {})
       data, _status_code, _headers = list_sequences_with_http_info(opts)
@@ -290,8 +290,8 @@ module InvoicePDFs
     # List Sequences
     # The numbering schemes that produce document numbers, newest first.  Each names the document type it numbers, so invoices and credit notes can run on separate counters.
     # @param [Hash] opts the optional parameters
-    # @option opts [Integer] :limit  (default to 50)
-    # @option opts [String] :cursor 
+    # @option opts [Integer] :limit How many items to return in this page. Fewer come back on the last page. (default to 50)
+    # @option opts [String] :cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
     # @return [Array<(NumberingSequencesListResponse, Integer, Hash)>] NumberingSequencesListResponse data, response status code and response headers
     def list_sequences_with_http_info(opts = {})
       if @api_client.config.debugging
@@ -349,7 +349,7 @@ module InvoicePDFs
 
     # Preview Sequence
     # Show the next number **without consuming it**.  Nothing is claimed, so calling this twice returns the same number and the number stays available. Use `consume_sequence_number` to take it.
-    # @param sequence_id [String] 
+    # @param sequence_id [String] The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [NumberingSequencePreviewResponse]
     def preview_sequence(sequence_id, opts = {})
@@ -359,7 +359,7 @@ module InvoicePDFs
 
     # Preview Sequence
     # Show the next number **without consuming it**.  Nothing is claimed, so calling this twice returns the same number and the number stays available. Use &#x60;consume_sequence_number&#x60; to take it.
-    # @param sequence_id [String] 
+    # @param sequence_id [String] The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [Array<(NumberingSequencePreviewResponse, Integer, Hash)>] NumberingSequencePreviewResponse data, response status code and response headers
     def preview_sequence_with_http_info(sequence_id, opts = {})
@@ -412,7 +412,7 @@ module InvoicePDFs
 
     # Update Sequence
     # Change a numbering scheme.  Numbers already issued are not rewritten, so a change takes effect from the next document. Moving the counter backwards can collide with a number already used.
-    # @param sequence_id [String] 
+    # @param sequence_id [String] The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param numbering_sequence_patch_request [NumberingSequencePatchRequest] 
     # @param [Hash] opts the optional parameters
     # @return [NumberingSequenceResponse]
@@ -423,7 +423,7 @@ module InvoicePDFs
 
     # Update Sequence
     # Change a numbering scheme.  Numbers already issued are not rewritten, so a change takes effect from the next document. Moving the counter backwards can collide with a number already used.
-    # @param sequence_id [String] 
+    # @param sequence_id [String] The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param numbering_sequence_patch_request [NumberingSequencePatchRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(NumberingSequenceResponse, Integer, Hash)>] NumberingSequenceResponse data, response status code and response headers

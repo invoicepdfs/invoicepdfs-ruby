@@ -30,7 +30,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::JobsApi.new
-job_id = 'job_id_example' # String | 
+job_id = 'job_id_example' # String | The job's `id`, as returned when the job was started.
 
 begin
   # Cancel Job
@@ -63,7 +63,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **job_id** | **String** |  |  |
+| **job_id** | **String** | The job&#39;s &#x60;id&#x60;, as returned when the job was started. |  |
 
 ### Return type
 
@@ -99,7 +99,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::JobsApi.new
-job_id = 'job_id_example' # String | 
+job_id = 'job_id_example' # String | The job's `id`, as returned when the job was started.
 
 begin
   # Get Job
@@ -132,7 +132,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **job_id** | **String** |  |  |
+| **job_id** | **String** | The job&#39;s &#x60;id&#x60;, as returned when the job was started. |  |
 
 ### Return type
 
@@ -169,8 +169,8 @@ end
 
 api_instance = InvoicePDFs::JobsApi.new
 opts = {
-  limit: 56, # Integer | 
-  cursor: 'cursor_example' # String | 
+  limit: 56, # Integer | How many items to return in this page. Fewer come back on the last page.
+  cursor: 'cursor_example' # String | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
 }
 
 begin
@@ -204,8 +204,8 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **limit** | **Integer** |  | [optional][default to 50] |
-| **cursor** | **String** |  | [optional] |
+| **limit** | **Integer** | How many items to return in this page. Fewer come back on the last page. | [optional][default to 50] |
+| **cursor** | **String** | Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | [optional] |
 
 ### Return type
 
@@ -241,7 +241,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::JobsApi.new
-job_id = 'job_id_example' # String | 
+job_id = 'job_id_example' # String | The job's `id`, as returned when the job was started.
 
 begin
   # Retry Job
@@ -274,7 +274,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **job_id** | **String** |  |  |
+| **job_id** | **String** | The job&#39;s &#x60;id&#x60;, as returned when the job was started. |  |
 
 ### Return type
 

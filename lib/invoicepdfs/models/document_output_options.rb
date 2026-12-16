@@ -15,8 +15,10 @@ require 'time'
 
 module InvoicePDFs
   class DocumentOutputOptions
+    # `pdf` for a plain PDF. `facturx_pdf` embeds the EN 16931 CII XML in a PDF/A-3 (Factur-X / ZUGFeRD); only invoices and credit notes can be hybrid, and the document must pass the e-invoicing rules.
     attr_accessor :format
 
+    # `url` answers with JSON carrying a signed `download_url`. `binary` answers with the PDF bytes themselves; it cannot be combined with `async` mode.
     attr_accessor :delivery
 
     # `sync` renders inside the request and answers with the finished document. `async` returns `202` with a `queued` render a worker picks up; follow it with `GET /renders/{id}`. Use it for bursts — rendering is CPU-bound, so a hundred at once queue behind each other whichever mode you ask for, and only one of the two holds a connection open while they do.

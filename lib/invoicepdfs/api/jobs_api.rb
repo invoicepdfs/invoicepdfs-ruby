@@ -21,7 +21,7 @@ module InvoicePDFs
     end
     # Cancel Job
     # Stop a job that has not finished.
-    # @param job_id [String] 
+    # @param job_id [String] The job&#39;s &#x60;id&#x60;, as returned when the job was started.
     # @param [Hash] opts the optional parameters
     # @return [JobResponse]
     def cancel_job(job_id, opts = {})
@@ -31,7 +31,7 @@ module InvoicePDFs
 
     # Cancel Job
     # Stop a job that has not finished.
-    # @param job_id [String] 
+    # @param job_id [String] The job&#39;s &#x60;id&#x60;, as returned when the job was started.
     # @param [Hash] opts the optional parameters
     # @return [Array<(JobResponse, Integer, Hash)>] JobResponse data, response status code and response headers
     def cancel_job_with_http_info(job_id, opts = {})
@@ -84,7 +84,7 @@ module InvoicePDFs
 
     # Get Job
     # One job's status and progress.
-    # @param job_id [String] 
+    # @param job_id [String] The job&#39;s &#x60;id&#x60;, as returned when the job was started.
     # @param [Hash] opts the optional parameters
     # @return [JobResponse]
     def get_job(job_id, opts = {})
@@ -94,7 +94,7 @@ module InvoicePDFs
 
     # Get Job
     # One job&#39;s status and progress.
-    # @param job_id [String] 
+    # @param job_id [String] The job&#39;s &#x60;id&#x60;, as returned when the job was started.
     # @param [Hash] opts the optional parameters
     # @return [Array<(JobResponse, Integer, Hash)>] JobResponse data, response status code and response headers
     def get_job_with_http_info(job_id, opts = {})
@@ -148,8 +148,8 @@ module InvoicePDFs
     # List Jobs
     # This account's jobs, newest first.  Without it the other three routes here were unreachable: a job id was never returned by anything, so there was no way to arrive at one.
     # @param [Hash] opts the optional parameters
-    # @option opts [Integer] :limit  (default to 50)
-    # @option opts [String] :cursor 
+    # @option opts [Integer] :limit How many items to return in this page. Fewer come back on the last page. (default to 50)
+    # @option opts [String] :cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
     # @return [JobsListResponse]
     def list_jobs(opts = {})
       data, _status_code, _headers = list_jobs_with_http_info(opts)
@@ -159,8 +159,8 @@ module InvoicePDFs
     # List Jobs
     # This account&#39;s jobs, newest first.  Without it the other three routes here were unreachable: a job id was never returned by anything, so there was no way to arrive at one.
     # @param [Hash] opts the optional parameters
-    # @option opts [Integer] :limit  (default to 50)
-    # @option opts [String] :cursor 
+    # @option opts [Integer] :limit How many items to return in this page. Fewer come back on the last page. (default to 50)
+    # @option opts [String] :cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
     # @return [Array<(JobsListResponse, Integer, Hash)>] JobsListResponse data, response status code and response headers
     def list_jobs_with_http_info(opts = {})
       if @api_client.config.debugging
@@ -218,7 +218,7 @@ module InvoicePDFs
 
     # Retry Job
     # Return a `failed` or `cancelled` job to `queued`, clearing its progress and error.  `409` from any other status.
-    # @param job_id [String] 
+    # @param job_id [String] The job&#39;s &#x60;id&#x60;, as returned when the job was started.
     # @param [Hash] opts the optional parameters
     # @return [JobResponse]
     def retry_job(job_id, opts = {})
@@ -228,7 +228,7 @@ module InvoicePDFs
 
     # Retry Job
     # Return a &#x60;failed&#x60; or &#x60;cancelled&#x60; job to &#x60;queued&#x60;, clearing its progress and error.  &#x60;409&#x60; from any other status.
-    # @param job_id [String] 
+    # @param job_id [String] The job&#39;s &#x60;id&#x60;, as returned when the job was started.
     # @param [Hash] opts the optional parameters
     # @return [Array<(JobResponse, Integer, Hash)>] JobResponse data, response status code and response headers
     def retry_job_with_http_info(job_id, opts = {})

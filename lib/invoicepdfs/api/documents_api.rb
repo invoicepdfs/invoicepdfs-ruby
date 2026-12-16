@@ -21,7 +21,7 @@ module InvoicePDFs
     end
     # Archive Document
     # Move a document out of the active list.  Archiving hides a document from the default listing without destroying it; `restore_document` brings it back. Drafts are deleted rather than archived.
-    # @param document_id [String] 
+    # @param document_id [String] The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [DocumentResponse]
     def archive_document(document_id, opts = {})
@@ -31,7 +31,7 @@ module InvoicePDFs
 
     # Archive Document
     # Move a document out of the active list.  Archiving hides a document from the default listing without destroying it; &#x60;restore_document&#x60; brings it back. Drafts are deleted rather than archived.
-    # @param document_id [String] 
+    # @param document_id [String] The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [Array<(DocumentResponse, Integer, Hash)>] DocumentResponse data, response status code and response headers
     def archive_document_with_http_info(document_id, opts = {})
@@ -83,7 +83,7 @@ module InvoicePDFs
     end
 
     # Calculate Document
-    # Compute the totals for a document without storing or rendering it.  Returns the same breakdown — subtotal, discounts, tax, shipping, total — that a render would print, so a checkout page can show a figure before committing to one.
+    # Compute a document's totals without storing or rendering it.  Use it to show or check a figure before committing to a document — a checkout total, or a sanity check of tax and discounts. It costs no render and stores nothing. Takes the same body as `render_document`, minus the template and output options.  Returns `data.calculation`: `subtotal`, `discount_total`, `document_discount_total`, `tax_total`, `shipping_total` and `total`, each with its currency — the same figures a render prints. Invalid input is a 422 naming the field.
     # @param document_calculate_request [DocumentCalculateRequest] 
     # @param [Hash] opts the optional parameters
     # @return [DocumentCalculateResponse]
@@ -93,7 +93,7 @@ module InvoicePDFs
     end
 
     # Calculate Document
-    # Compute the totals for a document without storing or rendering it.  Returns the same breakdown — subtotal, discounts, tax, shipping, total — that a render would print, so a checkout page can show a figure before committing to one.
+    # Compute a document&#39;s totals without storing or rendering it.  Use it to show or check a figure before committing to a document — a checkout total, or a sanity check of tax and discounts. It costs no render and stores nothing. Takes the same body as &#x60;render_document&#x60;, minus the template and output options.  Returns &#x60;data.calculation&#x60;: &#x60;subtotal&#x60;, &#x60;discount_total&#x60;, &#x60;document_discount_total&#x60;, &#x60;tax_total&#x60;, &#x60;shipping_total&#x60; and &#x60;total&#x60;, each with its currency — the same figures a render prints. Invalid input is a 422 naming the field.
     # @param document_calculate_request [DocumentCalculateRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(DocumentCalculateResponse, Integer, Hash)>] DocumentCalculateResponse data, response status code and response headers
@@ -151,10 +151,10 @@ module InvoicePDFs
     end
 
     # Create Document
-    # Create a document in `draft`.  Totals are computed and stored at creation, so the figures you read back are the ones that were issued rather than a recalculation. Nothing is rendered — use `create_document_render` once the document is final.
+    # Create a stored document — an invoice, quote, credit note or other type — as a `draft`.  Use it when the document should live here: be numbered, finalized, sent, marked paid and listed later. It needs a `business_profile_id` (the seller) and a `customer_id` (the buyer), so create those first. To get a PDF for a document you keep yourself, `render_document` needs neither. To copy an existing document, use `duplicate_document`.  Required: `number`, `issue_date`, `currency`, `business_profile_id`, `customer_id` and `line_items`. Send prices and quantities only — the totals are computed here and stored, so the figures read back later are the ones issued. A `number` already used is a 409; an unknown profile or customer is a 404. Nothing is rendered: once it is final, finalize it with `finalize_document` and render with `create_document_render`. Send an `Idempotency-Key` to make a retry safe.  Returns `data`, the stored document with its `id` and computed `totals`.
     # @param document_create_request [DocumentCreateRequest] 
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :idempotency_key 
+    # @option opts [String] :idempotency_key Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
     # @return [DocumentResponse]
     def create_document(document_create_request, opts = {})
       data, _status_code, _headers = create_document_with_http_info(document_create_request, opts)
@@ -162,10 +162,10 @@ module InvoicePDFs
     end
 
     # Create Document
-    # Create a document in &#x60;draft&#x60;.  Totals are computed and stored at creation, so the figures you read back are the ones that were issued rather than a recalculation. Nothing is rendered — use &#x60;create_document_render&#x60; once the document is final.
+    # Create a stored document — an invoice, quote, credit note or other type — as a &#x60;draft&#x60;.  Use it when the document should live here: be numbered, finalized, sent, marked paid and listed later. It needs a &#x60;business_profile_id&#x60; (the seller) and a &#x60;customer_id&#x60; (the buyer), so create those first. To get a PDF for a document you keep yourself, &#x60;render_document&#x60; needs neither. To copy an existing document, use &#x60;duplicate_document&#x60;.  Required: &#x60;number&#x60;, &#x60;issue_date&#x60;, &#x60;currency&#x60;, &#x60;business_profile_id&#x60;, &#x60;customer_id&#x60; and &#x60;line_items&#x60;. Send prices and quantities only — the totals are computed here and stored, so the figures read back later are the ones issued. A &#x60;number&#x60; already used is a 409; an unknown profile or customer is a 404. Nothing is rendered: once it is final, finalize it with &#x60;finalize_document&#x60; and render with &#x60;create_document_render&#x60;. Send an &#x60;Idempotency-Key&#x60; to make a retry safe.  Returns &#x60;data&#x60;, the stored document with its &#x60;id&#x60; and computed &#x60;totals&#x60;.
     # @param document_create_request [DocumentCreateRequest] 
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :idempotency_key 
+    # @option opts [String] :idempotency_key Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
     # @return [Array<(DocumentResponse, Integer, Hash)>] DocumentResponse data, response status code and response headers
     def create_document_with_http_info(document_create_request, opts = {})
       if @api_client.config.debugging
@@ -222,11 +222,11 @@ module InvoicePDFs
     end
 
     # Create Document Render
-    # Render a stored document to a PDF.  Use this when the document lives here. To render one you hold yourself, without storing it, use `render_document`.  The response carries a signed `download_url` that needs no API key, valid until `expires_at`.
-    # @param document_id [String] 
+    # Render a stored document to a PDF, and return a link to download it.  Use it for a document that lives here (created with `create_document`); to render one you hold yourself, without storing it, use `render_document`. A render is also what `send_document` attaches. Each call produces a new PDF and counts one render against the monthly quota; at the limit it is refused with 429 `quota_exceeded`. `format: facturx_pdf` makes a Factur-X / ZUGFeRD invoice, which must pass the e-invoicing rules first.  Returns `data`, the render: its `id`, `status`, `download_url` — signed, so it needs no API key — and `expires_at`, after which the link stops working (`expires_in`, default one hour). An unknown document id is a 404.
+    # @param document_id [String] The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param document_render_options [DocumentRenderOptions] 
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :idempotency_key 
+    # @option opts [String] :idempotency_key Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
     # @return [RenderResponse]
     def create_document_render(document_id, document_render_options, opts = {})
       data, _status_code, _headers = create_document_render_with_http_info(document_id, document_render_options, opts)
@@ -234,11 +234,11 @@ module InvoicePDFs
     end
 
     # Create Document Render
-    # Render a stored document to a PDF.  Use this when the document lives here. To render one you hold yourself, without storing it, use &#x60;render_document&#x60;.  The response carries a signed &#x60;download_url&#x60; that needs no API key, valid until &#x60;expires_at&#x60;.
-    # @param document_id [String] 
+    # Render a stored document to a PDF, and return a link to download it.  Use it for a document that lives here (created with &#x60;create_document&#x60;); to render one you hold yourself, without storing it, use &#x60;render_document&#x60;. A render is also what &#x60;send_document&#x60; attaches. Each call produces a new PDF and counts one render against the monthly quota; at the limit it is refused with 429 &#x60;quota_exceeded&#x60;. &#x60;format: facturx_pdf&#x60; makes a Factur-X / ZUGFeRD invoice, which must pass the e-invoicing rules first.  Returns &#x60;data&#x60;, the render: its &#x60;id&#x60;, &#x60;status&#x60;, &#x60;download_url&#x60; — signed, so it needs no API key — and &#x60;expires_at&#x60;, after which the link stops working (&#x60;expires_in&#x60;, default one hour). An unknown document id is a 404.
+    # @param document_id [String] The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param document_render_options [DocumentRenderOptions] 
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :idempotency_key 
+    # @option opts [String] :idempotency_key Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
     # @return [Array<(RenderResponse, Integer, Hash)>] RenderResponse data, response status code and response headers
     def create_document_render_with_http_info(document_id, document_render_options, opts = {})
       if @api_client.config.debugging
@@ -300,7 +300,7 @@ module InvoicePDFs
 
     # Delete Document
     # Permanently remove a `draft`.  `409` if anything still points at it — a render, a delivery or a payment — naming what does. Finalized documents are voided or archived, not deleted.
-    # @param document_id [String] 
+    # @param document_id [String] The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [SimpleBoolResponse]
     def delete_document(document_id, opts = {})
@@ -310,7 +310,7 @@ module InvoicePDFs
 
     # Delete Document
     # Permanently remove a &#x60;draft&#x60;.  &#x60;409&#x60; if anything still points at it — a render, a delivery or a payment — naming what does. Finalized documents are voided or archived, not deleted.
-    # @param document_id [String] 
+    # @param document_id [String] The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [Array<(SimpleBoolResponse, Integer, Hash)>] SimpleBoolResponse data, response status code and response headers
     def delete_document_with_http_info(document_id, opts = {})
@@ -362,8 +362,8 @@ module InvoicePDFs
     end
 
     # Duplicate Document
-    # Copy a document into a new `draft`.  The copy gets the next available number rather than the original's, so it can be finalized without colliding with the document it came from.
-    # @param document_id [String] 
+    # Copy a stored document into a new `draft`, and return the copy.  Use it to bill the same thing again, or to start from an existing document rather than typing it out. The original is not changed. The copy has its own `id`, the same type, parties, line items and currency, recalculated totals, and the next free number derived from the original's (`INV-001-COPY`, then `INV-001-COPY-2`), so it never collides with the document it came from. Edit it with `update_document` before finalizing. Any status can be copied.  Returns `data`, the new draft document. An unknown id is a 404.
+    # @param document_id [String] The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [DocumentResponse]
     def duplicate_document(document_id, opts = {})
@@ -372,8 +372,8 @@ module InvoicePDFs
     end
 
     # Duplicate Document
-    # Copy a document into a new &#x60;draft&#x60;.  The copy gets the next available number rather than the original&#39;s, so it can be finalized without colliding with the document it came from.
-    # @param document_id [String] 
+    # Copy a stored document into a new &#x60;draft&#x60;, and return the copy.  Use it to bill the same thing again, or to start from an existing document rather than typing it out. The original is not changed. The copy has its own &#x60;id&#x60;, the same type, parties, line items and currency, recalculated totals, and the next free number derived from the original&#39;s (&#x60;INV-001-COPY&#x60;, then &#x60;INV-001-COPY-2&#x60;), so it never collides with the document it came from. Edit it with &#x60;update_document&#x60; before finalizing. Any status can be copied.  Returns &#x60;data&#x60;, the new draft document. An unknown id is a 404.
+    # @param document_id [String] The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [Array<(DocumentResponse, Integer, Hash)>] DocumentResponse data, response status code and response headers
     def duplicate_document_with_http_info(document_id, opts = {})
@@ -426,7 +426,7 @@ module InvoicePDFs
 
     # Finalize Document
     # Issue a `draft`: fix its number and totals.  From here the document is a record. It can be sent, marked paid, voided or archived, but not edited — `update_document` returns `409` afterwards.
-    # @param document_id [String] 
+    # @param document_id [String] The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [DocumentResponse]
     def finalize_document(document_id, opts = {})
@@ -436,7 +436,7 @@ module InvoicePDFs
 
     # Finalize Document
     # Issue a &#x60;draft&#x60;: fix its number and totals.  From here the document is a record. It can be sent, marked paid, voided or archived, but not edited — &#x60;update_document&#x60; returns &#x60;409&#x60; afterwards.
-    # @param document_id [String] 
+    # @param document_id [String] The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [Array<(DocumentResponse, Integer, Hash)>] DocumentResponse data, response status code and response headers
     def finalize_document_with_http_info(document_id, opts = {})
@@ -488,8 +488,8 @@ module InvoicePDFs
     end
 
     # Get Document
-    # One document, with the totals stored when it was created.
-    # @param document_id [String] 
+    # Fetch one stored document by its id — its data, state and totals, not a PDF.  Use it to read a document's status or figures, or to check it before updating, finalizing or sending. To find an id, use `list_documents`; for the PDF, use `create_document_render`.  Returns `data`: the document's `document_type`, `number`, `status`, dates, `currency`, the `business_profile_id` and `customer_id` it uses, the full `data` it was created with (parties, line items, notes) and `totals`. The totals are the figures as stored — what was issued — and `totals_drift` is set only if today's calculation rules would give a different total. An id that does not exist, or belongs to another account, is a 404 `not_found`.
+    # @param document_id [String] The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [DocumentResponse]
     def get_document(document_id, opts = {})
@@ -498,8 +498,8 @@ module InvoicePDFs
     end
 
     # Get Document
-    # One document, with the totals stored when it was created.
-    # @param document_id [String] 
+    # Fetch one stored document by its id — its data, state and totals, not a PDF.  Use it to read a document&#39;s status or figures, or to check it before updating, finalizing or sending. To find an id, use &#x60;list_documents&#x60;; for the PDF, use &#x60;create_document_render&#x60;.  Returns &#x60;data&#x60;: the document&#39;s &#x60;document_type&#x60;, &#x60;number&#x60;, &#x60;status&#x60;, dates, &#x60;currency&#x60;, the &#x60;business_profile_id&#x60; and &#x60;customer_id&#x60; it uses, the full &#x60;data&#x60; it was created with (parties, line items, notes) and &#x60;totals&#x60;. The totals are the figures as stored — what was issued — and &#x60;totals_drift&#x60; is set only if today&#39;s calculation rules would give a different total. An id that does not exist, or belongs to another account, is a 404 &#x60;not_found&#x60;.
+    # @param document_id [String] The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [Array<(DocumentResponse, Integer, Hash)>] DocumentResponse data, response status code and response headers
     def get_document_with_http_info(document_id, opts = {})
@@ -552,10 +552,10 @@ module InvoicePDFs
 
     # List Document Deliveries
     # Every email delivery attempted for this document.  One row per attempt, newest first, including the ones that failed — which is where to look when a customer says the invoice never arrived.
-    # @param document_id [String] 
+    # @param document_id [String] The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
-    # @option opts [Integer] :limit  (default to 50)
-    # @option opts [String] :cursor 
+    # @option opts [Integer] :limit How many items to return in this page. Fewer come back on the last page. (default to 50)
+    # @option opts [String] :cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
     # @return [DeliveriesListResponse]
     def list_document_deliveries(document_id, opts = {})
       data, _status_code, _headers = list_document_deliveries_with_http_info(document_id, opts)
@@ -564,10 +564,10 @@ module InvoicePDFs
 
     # List Document Deliveries
     # Every email delivery attempted for this document.  One row per attempt, newest first, including the ones that failed — which is where to look when a customer says the invoice never arrived.
-    # @param document_id [String] 
+    # @param document_id [String] The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
-    # @option opts [Integer] :limit  (default to 50)
-    # @option opts [String] :cursor 
+    # @option opts [Integer] :limit How many items to return in this page. Fewer come back on the last page. (default to 50)
+    # @option opts [String] :cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
     # @return [Array<(DeliveriesListResponse, Integer, Hash)>] DeliveriesListResponse data, response status code and response headers
     def list_document_deliveries_with_http_info(document_id, opts = {})
       if @api_client.config.debugging
@@ -628,12 +628,12 @@ module InvoicePDFs
     end
 
     # List Documents
-    # Every document on the account, newest first.  Cursor-paginated: pass the `next_cursor` from a response to fetch the page after it. Filter by `document_type` or `status` to narrow the list.
+    # List the stored documents on this account, newest first.  Use it to find a document's `id`, or to answer questions like \"which invoices are unpaid\" by filtering on `status` (`draft`, `finalized`, `sent`, `paid`, `void`, `archived`) and `document_type`. Every status is included unless you filter. For one document whose id you know, use `get_document`.  Returns `data`, a page of full document records — the same shape `get_document` returns, totals included — and `pagination`; while `pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for the next page.
     # @param [Hash] opts the optional parameters
-    # @option opts [Integer] :limit  (default to 50)
-    # @option opts [String] :cursor 
-    # @option opts [String] :document_type 
-    # @option opts [String] :status 
+    # @option opts [Integer] :limit How many items to return in this page. Fewer come back on the last page. (default to 50)
+    # @option opts [String] :cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
+    # @option opts [String] :document_type Only documents of this type: &#x60;invoice&#x60;, &#x60;credit_note&#x60;, &#x60;debit_note&#x60;, &#x60;quote&#x60;, &#x60;receipt&#x60;, &#x60;proforma&#x60;, &#x60;purchase_order&#x60; or &#x60;delivery_note&#x60;.
+    # @option opts [String] :status Only documents in this state: &#x60;draft&#x60;, &#x60;finalized&#x60;, &#x60;sent&#x60;, &#x60;paid&#x60;, &#x60;void&#x60; or &#x60;archived&#x60;.
     # @return [DocumentsListResponse]
     def list_documents(opts = {})
       data, _status_code, _headers = list_documents_with_http_info(opts)
@@ -641,12 +641,12 @@ module InvoicePDFs
     end
 
     # List Documents
-    # Every document on the account, newest first.  Cursor-paginated: pass the &#x60;next_cursor&#x60; from a response to fetch the page after it. Filter by &#x60;document_type&#x60; or &#x60;status&#x60; to narrow the list.
+    # List the stored documents on this account, newest first.  Use it to find a document&#39;s &#x60;id&#x60;, or to answer questions like \&quot;which invoices are unpaid\&quot; by filtering on &#x60;status&#x60; (&#x60;draft&#x60;, &#x60;finalized&#x60;, &#x60;sent&#x60;, &#x60;paid&#x60;, &#x60;void&#x60;, &#x60;archived&#x60;) and &#x60;document_type&#x60;. Every status is included unless you filter. For one document whose id you know, use &#x60;get_document&#x60;.  Returns &#x60;data&#x60;, a page of full document records — the same shape &#x60;get_document&#x60; returns, totals included — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
     # @param [Hash] opts the optional parameters
-    # @option opts [Integer] :limit  (default to 50)
-    # @option opts [String] :cursor 
-    # @option opts [String] :document_type 
-    # @option opts [String] :status 
+    # @option opts [Integer] :limit How many items to return in this page. Fewer come back on the last page. (default to 50)
+    # @option opts [String] :cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
+    # @option opts [String] :document_type Only documents of this type: &#x60;invoice&#x60;, &#x60;credit_note&#x60;, &#x60;debit_note&#x60;, &#x60;quote&#x60;, &#x60;receipt&#x60;, &#x60;proforma&#x60;, &#x60;purchase_order&#x60; or &#x60;delivery_note&#x60;.
+    # @option opts [String] :status Only documents in this state: &#x60;draft&#x60;, &#x60;finalized&#x60;, &#x60;sent&#x60;, &#x60;paid&#x60;, &#x60;void&#x60; or &#x60;archived&#x60;.
     # @return [Array<(DocumentsListResponse, Integer, Hash)>] DocumentsListResponse data, response status code and response headers
     def list_documents_with_http_info(opts = {})
       if @api_client.config.debugging
@@ -706,7 +706,7 @@ module InvoicePDFs
 
     # Mark Paid
     # Record that the document was paid in full.
-    # @param document_id [String] 
+    # @param document_id [String] The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [DocumentResponse]
     def mark_paid(document_id, opts = {})
@@ -716,7 +716,7 @@ module InvoicePDFs
 
     # Mark Paid
     # Record that the document was paid in full.
-    # @param document_id [String] 
+    # @param document_id [String] The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [Array<(DocumentResponse, Integer, Hash)>] DocumentResponse data, response status code and response headers
     def mark_paid_with_http_info(document_id, opts = {})
@@ -769,7 +769,7 @@ module InvoicePDFs
 
     # Mark Sent
     # Record that the document reached the customer.  **This does not send anything** — it only moves the status, for when the document was delivered by some means of your own. Use `send_document` to have us email it.
-    # @param document_id [String] 
+    # @param document_id [String] The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [DocumentResponse]
     def mark_sent(document_id, opts = {})
@@ -779,7 +779,7 @@ module InvoicePDFs
 
     # Mark Sent
     # Record that the document reached the customer.  **This does not send anything** — it only moves the status, for when the document was delivered by some means of your own. Use &#x60;send_document&#x60; to have us email it.
-    # @param document_id [String] 
+    # @param document_id [String] The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [Array<(DocumentResponse, Integer, Hash)>] DocumentResponse data, response status code and response headers
     def mark_sent_with_http_info(document_id, opts = {})
@@ -832,7 +832,7 @@ module InvoicePDFs
 
     # Mark Unpaid
     # Undo `mark_paid`, returning the document to `sent`.  For a payment that was recorded in error or later reversed.
-    # @param document_id [String] 
+    # @param document_id [String] The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [DocumentResponse]
     def mark_unpaid(document_id, opts = {})
@@ -842,7 +842,7 @@ module InvoicePDFs
 
     # Mark Unpaid
     # Undo &#x60;mark_paid&#x60;, returning the document to &#x60;sent&#x60;.  For a payment that was recorded in error or later reversed.
-    # @param document_id [String] 
+    # @param document_id [String] The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [Array<(DocumentResponse, Integer, Hash)>] DocumentResponse data, response status code and response headers
     def mark_unpaid_with_http_info(document_id, opts = {})
@@ -894,10 +894,10 @@ module InvoicePDFs
     end
 
     # Render Document
-    # Render a document supplied inline, storing nothing but the PDF.  The stateless path: pass the whole document in the body and get a PDF back, with no customer, business profile or stored document required. To render a document that already lives here, use `create_document_render`.  Returns JSON with a signed `download_url` by default. Ask for the bytes directly with `output.delivery: \"binary\"` or `Accept: application/pdf`.
+    # Render a document supplied inline to a PDF, storing nothing but the PDF.  Use it when you hold the document yourself: pass the whole document — seller, buyer, line items — in `data` and the design in `template`, with no customer, business profile or stored document needed. To render a document stored here, use `create_document_render`. Each call counts one render against the monthly quota; at the limit it is refused with 429 `quota_exceeded`. Check a body first with `validate_document` or `calculate_document`, which cost nothing.  Returns JSON with the render's `id`, `status`, `download_url` — signed, so it needs no API key — and `expires_at`. Ask for the PDF bytes instead with `output.delivery: \"binary\"` or `Accept: application/pdf`. Invalid input is a 422 naming the field.
     # @param document_render_request [DocumentRenderRequest] 
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :idempotency_key 
+    # @option opts [String] :idempotency_key Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
     # @return [RenderResponse]
     def render_document(document_render_request, opts = {})
       data, _status_code, _headers = render_document_with_http_info(document_render_request, opts)
@@ -905,10 +905,10 @@ module InvoicePDFs
     end
 
     # Render Document
-    # Render a document supplied inline, storing nothing but the PDF.  The stateless path: pass the whole document in the body and get a PDF back, with no customer, business profile or stored document required. To render a document that already lives here, use &#x60;create_document_render&#x60;.  Returns JSON with a signed &#x60;download_url&#x60; by default. Ask for the bytes directly with &#x60;output.delivery: \&quot;binary\&quot;&#x60; or &#x60;Accept: application/pdf&#x60;.
+    # Render a document supplied inline to a PDF, storing nothing but the PDF.  Use it when you hold the document yourself: pass the whole document — seller, buyer, line items — in &#x60;data&#x60; and the design in &#x60;template&#x60;, with no customer, business profile or stored document needed. To render a document stored here, use &#x60;create_document_render&#x60;. Each call counts one render against the monthly quota; at the limit it is refused with 429 &#x60;quota_exceeded&#x60;. Check a body first with &#x60;validate_document&#x60; or &#x60;calculate_document&#x60;, which cost nothing.  Returns JSON with the render&#39;s &#x60;id&#x60;, &#x60;status&#x60;, &#x60;download_url&#x60; — signed, so it needs no API key — and &#x60;expires_at&#x60;. Ask for the PDF bytes instead with &#x60;output.delivery: \&quot;binary\&quot;&#x60; or &#x60;Accept: application/pdf&#x60;. Invalid input is a 422 naming the field.
     # @param document_render_request [DocumentRenderRequest] 
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :idempotency_key 
+    # @option opts [String] :idempotency_key Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
     # @return [Array<(RenderResponse, Integer, Hash)>] RenderResponse data, response status code and response headers
     def render_document_with_http_info(document_render_request, opts = {})
       if @api_client.config.debugging
@@ -966,7 +966,7 @@ module InvoicePDFs
 
     # Restore Document
     # Bring an archived document back to `finalized`.
-    # @param document_id [String] 
+    # @param document_id [String] The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [DocumentResponse]
     def restore_document(document_id, opts = {})
@@ -976,7 +976,7 @@ module InvoicePDFs
 
     # Restore Document
     # Bring an archived document back to &#x60;finalized&#x60;.
-    # @param document_id [String] 
+    # @param document_id [String] The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [Array<(DocumentResponse, Integer, Hash)>] DocumentResponse data, response status code and response headers
     def restore_document_with_http_info(document_id, opts = {})
@@ -1028,8 +1028,8 @@ module InvoicePDFs
     end
 
     # Send Document
-    # Queue the document to be emailed, with its PDF attached.  The document must be finalized; sending a draft is a 409. `attach_pdf` defaults to true, and on that path a render must already exist — the email attaches an existing render rather than making one — so the natural sequence is create, finalize, render, send, and sending straight after finalizing is refused with `No render exists for this document`. Send with `attach_pdf: false` and no render is needed, because none is attached.  Returns 202 with the delivery in `queued`. The mail is sent in the background and retried on transient failure; poll `GET /deliveries/{id}` for the outcome.
-    # @param document_id [String] 
+    # Email a finalized document to its recipients, with its PDF attached.  Use it once a document is finalized and rendered: the sequence is create, finalize (`finalize_document`), render (`create_document_render`), send. A `draft` is refused with 409. With `attach_pdf` true (the default) the most recent render is attached, and with no render yet the call is refused with 409 `No render exists for this document`; send `attach_pdf: false` to email without one. Recipients are the `to` addresses you pass, not looked up from the customer. This emails a real person and cannot be recalled.  Returns 202 with `data`, the delivery in `queued`: the mail goes out in the background and is retried on a transient failure. Check the outcome later with `get_delivery`.
+    # @param document_id [String] The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param delivery_send_request [DeliverySendRequest] 
     # @param [Hash] opts the optional parameters
     # @return [DeliveryResponse]
@@ -1039,8 +1039,8 @@ module InvoicePDFs
     end
 
     # Send Document
-    # Queue the document to be emailed, with its PDF attached.  The document must be finalized; sending a draft is a 409. &#x60;attach_pdf&#x60; defaults to true, and on that path a render must already exist — the email attaches an existing render rather than making one — so the natural sequence is create, finalize, render, send, and sending straight after finalizing is refused with &#x60;No render exists for this document&#x60;. Send with &#x60;attach_pdf: false&#x60; and no render is needed, because none is attached.  Returns 202 with the delivery in &#x60;queued&#x60;. The mail is sent in the background and retried on transient failure; poll &#x60;GET /deliveries/{id}&#x60; for the outcome.
-    # @param document_id [String] 
+    # Email a finalized document to its recipients, with its PDF attached.  Use it once a document is finalized and rendered: the sequence is create, finalize (&#x60;finalize_document&#x60;), render (&#x60;create_document_render&#x60;), send. A &#x60;draft&#x60; is refused with 409. With &#x60;attach_pdf&#x60; true (the default) the most recent render is attached, and with no render yet the call is refused with 409 &#x60;No render exists for this document&#x60;; send &#x60;attach_pdf: false&#x60; to email without one. Recipients are the &#x60;to&#x60; addresses you pass, not looked up from the customer. This emails a real person and cannot be recalled.  Returns 202 with &#x60;data&#x60;, the delivery in &#x60;queued&#x60;: the mail goes out in the background and is retried on a transient failure. Check the outcome later with &#x60;get_delivery&#x60;.
+    # @param document_id [String] The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param delivery_send_request [DeliverySendRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(DeliveryResponse, Integer, Hash)>] DeliveryResponse data, response status code and response headers
@@ -1102,8 +1102,8 @@ module InvoicePDFs
     end
 
     # Update Document
-    # Change a document that is still a `draft`.  A finalized document is a record of what was issued and cannot be edited; `409` if it has moved past `draft`. Only the fields you send are changed — omit one to leave it alone, and send `null` to clear it.
-    # @param document_id [String] 
+    # Change a stored document while it is still a `draft`.  Use it to fix a draft before finalizing it. A document that has moved past `draft` is a record of what was issued and is refused with 409: to correct an issued invoice, issue a credit note instead. Only the fields you send change — omit one to leave it alone, send `null` to clear it — and a list you send, such as `line_items`, replaces the stored list whole. Totals are recomputed from the result.  Returns `data`, the document as it now stands, with its new `totals`. An unknown id is a 404.
+    # @param document_id [String] The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param document_patch_request [DocumentPatchRequest] 
     # @param [Hash] opts the optional parameters
     # @return [DocumentResponse]
@@ -1113,8 +1113,8 @@ module InvoicePDFs
     end
 
     # Update Document
-    # Change a document that is still a &#x60;draft&#x60;.  A finalized document is a record of what was issued and cannot be edited; &#x60;409&#x60; if it has moved past &#x60;draft&#x60;. Only the fields you send are changed — omit one to leave it alone, and send &#x60;null&#x60; to clear it.
-    # @param document_id [String] 
+    # Change a stored document while it is still a &#x60;draft&#x60;.  Use it to fix a draft before finalizing it. A document that has moved past &#x60;draft&#x60; is a record of what was issued and is refused with 409: to correct an issued invoice, issue a credit note instead. Only the fields you send change — omit one to leave it alone, send &#x60;null&#x60; to clear it — and a list you send, such as &#x60;line_items&#x60;, replaces the stored list whole. Totals are recomputed from the result.  Returns &#x60;data&#x60;, the document as it now stands, with its new &#x60;totals&#x60;. An unknown id is a 404.
+    # @param document_id [String] The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param document_patch_request [DocumentPatchRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(DocumentResponse, Integer, Hash)>] DocumentResponse data, response status code and response headers
@@ -1176,7 +1176,7 @@ module InvoicePDFs
     end
 
     # Validate Document
-    # Check that a document body is well-formed, without pricing it.  The cheapest of the three stateless operations: no totals are computed and no PDF is produced. Use `calculate_document` for the money and `render_document` for the document.
+    # Check that a document body is well-formed, without pricing, storing or rendering it.  Use it to test a payload before `render_document` — it is the cheapest of the three stateless operations and costs no render. It checks structure and arithmetic inputs: required fields, decimal strings, non-negative quantities. It does not check e-invoicing rules; use `validate_compliance` for those. For the totals, use `calculate_document`.  Returns `data: {\"valid\": true}` when the body is well-formed. When it is not, the answer is a 422 error naming the field and what is wrong with it.
     # @param document_validate_request [DocumentValidateRequest] 
     # @param [Hash] opts the optional parameters
     # @return [DocumentValidateResponse]
@@ -1186,7 +1186,7 @@ module InvoicePDFs
     end
 
     # Validate Document
-    # Check that a document body is well-formed, without pricing it.  The cheapest of the three stateless operations: no totals are computed and no PDF is produced. Use &#x60;calculate_document&#x60; for the money and &#x60;render_document&#x60; for the document.
+    # Check that a document body is well-formed, without pricing, storing or rendering it.  Use it to test a payload before &#x60;render_document&#x60; — it is the cheapest of the three stateless operations and costs no render. It checks structure and arithmetic inputs: required fields, decimal strings, non-negative quantities. It does not check e-invoicing rules; use &#x60;validate_compliance&#x60; for those. For the totals, use &#x60;calculate_document&#x60;.  Returns &#x60;data: {\&quot;valid\&quot;: true}&#x60; when the body is well-formed. When it is not, the answer is a 422 error naming the field and what is wrong with it.
     # @param document_validate_request [DocumentValidateRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(DocumentValidateResponse, Integer, Hash)>] DocumentValidateResponse data, response status code and response headers
@@ -1245,7 +1245,7 @@ module InvoicePDFs
 
     # Void Document
     # Cancel a document that was issued.  Voiding is how a finalized document is withdrawn, since it cannot be deleted. The PDF renders with a `VOID` mark from then on, so a copy already sent is distinguishable from the live one.
-    # @param document_id [String] 
+    # @param document_id [String] The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [DocumentResponse]
     def void_document(document_id, opts = {})
@@ -1255,7 +1255,7 @@ module InvoicePDFs
 
     # Void Document
     # Cancel a document that was issued.  Voiding is how a finalized document is withdrawn, since it cannot be deleted. The PDF renders with a &#x60;VOID&#x60; mark from then on, so a copy already sent is distinguishable from the live one.
-    # @param document_id [String] 
+    # @param document_id [String] The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [Array<(DocumentResponse, Integer, Hash)>] DocumentResponse data, response status code and response headers
     def void_document_with_http_info(document_id, opts = {})

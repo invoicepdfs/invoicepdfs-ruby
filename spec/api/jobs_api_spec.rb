@@ -35,7 +35,7 @@ describe 'JobsApi' do
   # unit tests for cancel_job
   # Cancel Job
   # Stop a job that has not finished.
-  # @param job_id 
+  # @param job_id The job&#39;s &#x60;id&#x60;, as returned when the job was started.
   # @param [Hash] opts the optional parameters
   # @return [JobResponse]
   describe 'cancel_job test' do
@@ -47,7 +47,7 @@ describe 'JobsApi' do
   # unit tests for get_job
   # Get Job
   # One job&#39;s status and progress.
-  # @param job_id 
+  # @param job_id The job&#39;s &#x60;id&#x60;, as returned when the job was started.
   # @param [Hash] opts the optional parameters
   # @return [JobResponse]
   describe 'get_job test' do
@@ -60,8 +60,8 @@ describe 'JobsApi' do
   # List Jobs
   # This account&#39;s jobs, newest first.  Without it the other three routes here were unreachable: a job id was never returned by anything, so there was no way to arrive at one.
   # @param [Hash] opts the optional parameters
-  # @option opts [Integer] :limit 
-  # @option opts [String] :cursor 
+  # @option opts [Integer] :limit How many items to return in this page. Fewer come back on the last page.
+  # @option opts [String] :cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
   # @return [JobsListResponse]
   describe 'list_jobs test' do
     it 'should work' do
@@ -72,7 +72,7 @@ describe 'JobsApi' do
   # unit tests for retry_job
   # Retry Job
   # Return a &#x60;failed&#x60; or &#x60;cancelled&#x60; job to &#x60;queued&#x60;, clearing its progress and error.  &#x60;409&#x60; from any other status.
-  # @param job_id 
+  # @param job_id The job&#39;s &#x60;id&#x60;, as returned when the job was started.
   # @param [Hash] opts the optional parameters
   # @return [JobResponse]
   describe 'retry_job test' do

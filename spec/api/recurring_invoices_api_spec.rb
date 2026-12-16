@@ -35,7 +35,7 @@ describe 'RecurringInvoicesApi' do
   # unit tests for cancel_recurring_invoice
   # Cancel Recurring Invoice
   # End a schedule permanently.  Terminal: it cannot be resumed or edited afterwards, and cancelling twice is refused with 409. To stop issuing temporarily, use &#x60;pause_recurring_invoice&#x60; instead.  Invoices already issued are left alone.
-  # @param recurring_id 
+  # @param recurring_id The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed.
   # @param [Hash] opts the optional parameters
   # @return [RecurringInvoiceResponse]
   describe 'cancel_recurring_invoice test' do
@@ -46,7 +46,7 @@ describe 'RecurringInvoicesApi' do
 
   # unit tests for create_recurring_invoice
   # Create Recurring Invoice
-  # Set up a schedule that issues invoices on its own.  Starts &#x60;active&#x60;, so the first invoice is issued when the schedule next falls due. The invoices it produces are ordinary documents — read them with &#x60;list_generated_invoices&#x60;.
+  # Set up a schedule that issues an invoice on its own every period.  Use it for repeat billing — a monthly retainer, a yearly licence. It needs a &#x60;business_profile_id&#x60; and &#x60;customer_id&#x60;, and an &#x60;invoice_template&#x60; that every issued invoice copies. The schedule starts &#x60;active&#x60;: the first invoice is issued on &#x60;start_date&#x60; and then every &#x60;interval&#x60; periods of &#x60;frequency&#x60;, until &#x60;end_date&#x60; or &#x60;max_occurrences&#x60;. With &#x60;auto_finalize&#x60; each one is finalized as it is issued; otherwise it waits as a &#x60;draft&#x60;. Pause, resume or cancel it with &#x60;recurring_transition&#x60;.  Returns &#x60;data&#x60;, the schedule with its &#x60;id&#x60; (starts &#x60;rinv_&#x60;) and &#x60;next_occurrence_date&#x60;. The invoices it issues are ordinary documents; read them with &#x60;list_generated_invoices&#x60;. An unknown profile or customer is a 404.
   # @param recurring_invoice_create_request 
   # @param [Hash] opts the optional parameters
   # @return [RecurringInvoiceResponse]
@@ -59,7 +59,7 @@ describe 'RecurringInvoicesApi' do
   # unit tests for get_recurring_invoice
   # Get Recurring Invoice
   # One recurring schedule by id.
-  # @param recurring_id 
+  # @param recurring_id The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed.
   # @param [Hash] opts the optional parameters
   # @return [RecurringInvoiceResponse]
   describe 'get_recurring_invoice test' do
@@ -70,11 +70,11 @@ describe 'RecurringInvoicesApi' do
 
   # unit tests for list_generated_invoices
   # List Generated Invoices
-  # The invoices one schedule has actually issued, newest first.  The documents produced by this schedule, as opposed to &#x60;list_recurring_invoices&#x60;, which lists the schedules themselves.
-  # @param recurring_id 
+  # List the invoices one schedule has actually issued, newest first.  Use it to see what a schedule has billed so far. These are the documents it produced; &#x60;list_recurring_invoices&#x60; lists the schedules themselves. Each item is a full document record, the same shape &#x60;get_document&#x60; returns — number, status, dates and totals — so there is no need to fetch them one by one.  Returns &#x60;data&#x60;, a page of documents, and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page. An unknown schedule id is a 404.
+  # @param recurring_id The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed.
   # @param [Hash] opts the optional parameters
-  # @option opts [Integer] :limit 
-  # @option opts [String] :cursor 
+  # @option opts [Integer] :limit How many items to return in this page. Fewer come back on the last page.
+  # @option opts [String] :cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
   # @return [InvoicesListResponse]
   describe 'list_generated_invoices test' do
     it 'should work' do
@@ -84,11 +84,11 @@ describe 'RecurringInvoicesApi' do
 
   # unit tests for list_recurring_invoices
   # List Recurring Invoices
-  # The schedules on this account, newest first.  These are the recurring definitions, not the invoices they produce; for those, use &#x60;list_generated_invoices&#x60;. Narrow with &#x60;status&#x60;.
+  # List the recurring schedules on this account, newest first.  Use it to find a schedule&#39;s &#x60;id&#x60;, or to see which are &#x60;active&#x60;, &#x60;paused&#x60;, &#x60;cancelled&#x60; or &#x60;completed&#x60; (filter with &#x60;status&#x60;). These are the schedules, not the invoices they produce; for those, use &#x60;list_generated_invoices&#x60;.  Returns &#x60;data&#x60;, a page of schedules — each with its &#x60;frequency&#x60;, &#x60;next_occurrence_date&#x60;, &#x60;occurrences_created&#x60; and status — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
   # @param [Hash] opts the optional parameters
-  # @option opts [Integer] :limit 
-  # @option opts [String] :cursor 
-  # @option opts [String] :status 
+  # @option opts [Integer] :limit How many items to return in this page. Fewer come back on the last page.
+  # @option opts [String] :cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
+  # @option opts [String] :status Only schedules in this state: &#x60;active&#x60;, &#x60;paused&#x60;, &#x60;cancelled&#x60; or &#x60;completed&#x60;.
   # @return [RecurringInvoicesListResponse]
   describe 'list_recurring_invoices test' do
     it 'should work' do
@@ -99,7 +99,7 @@ describe 'RecurringInvoicesApi' do
   # unit tests for pause_recurring_invoice
   # Pause Recurring Invoice
   # Stop a schedule issuing invoices, for now.  Only an &#x60;active&#x60; schedule can be paused; anything else is refused with 409. Nothing already issued changes. Restart it with &#x60;resume_recurring_invoice&#x60;.
-  # @param recurring_id 
+  # @param recurring_id The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed.
   # @param [Hash] opts the optional parameters
   # @return [RecurringInvoiceResponse]
   describe 'pause_recurring_invoice test' do
@@ -111,7 +111,7 @@ describe 'RecurringInvoicesApi' do
   # unit tests for resume_recurring_invoice
   # Resume Recurring Invoice
   # Start a paused schedule issuing again.  Only a &#x60;paused&#x60; schedule can be resumed; anything else is refused with 409. A cancelled schedule cannot be brought back — create a new one.
-  # @param recurring_id 
+  # @param recurring_id The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed.
   # @param [Hash] opts the optional parameters
   # @return [RecurringInvoiceResponse]
   describe 'resume_recurring_invoice test' do
@@ -123,7 +123,7 @@ describe 'RecurringInvoicesApi' do
   # unit tests for update_recurring_invoice
   # Update Recurring Invoice
   # Change a recurring schedule.  Only the fields you send are changed. Refused with 409 once the schedule is cancelled, which is terminal. Invoices already issued are not revisited.
-  # @param recurring_id 
+  # @param recurring_id The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed.
   # @param recurring_invoice_patch_request 
   # @param [Hash] opts the optional parameters
   # @return [RecurringInvoiceResponse]

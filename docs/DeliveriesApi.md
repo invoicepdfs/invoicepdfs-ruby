@@ -28,7 +28,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::DeliveriesApi.new
-delivery_id = 'delivery_id_example' # String | 
+delivery_id = 'delivery_id_example' # String | The delivery's `id`, from the list of deliveries.
 
 begin
   # Get Delivery
@@ -61,7 +61,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **delivery_id** | **String** |  |  |
+| **delivery_id** | **String** | The delivery&#39;s &#x60;id&#x60;, from the list of deliveries. |  |
 
 ### Return type
 
@@ -97,7 +97,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::DeliveriesApi.new
-delivery_id = 'delivery_id_example' # String | 
+delivery_id = 'delivery_id_example' # String | The delivery's `id`, from the list of deliveries.
 
 begin
   # Retry Delivery
@@ -130,7 +130,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **delivery_id** | **String** |  |  |
+| **delivery_id** | **String** | The delivery&#39;s &#x60;id&#x60;, from the list of deliveries. |  |
 
 ### Return type
 

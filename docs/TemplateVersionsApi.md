@@ -30,7 +30,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::TemplateVersionsApi.new
-template_id = 'template_id_example' # String | 
+template_id = 'template_id_example' # String | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
 template_version_create_request = InvoicePDFs::TemplateVersionCreateRequest.new # TemplateVersionCreateRequest | 
 
 begin
@@ -64,7 +64,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **template_id** | **String** |  |  |
+| **template_id** | **String** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. |  |
 | **template_version_create_request** | [**TemplateVersionCreateRequest**](TemplateVersionCreateRequest.md) |  |  |
 
 ### Return type
@@ -101,8 +101,8 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::TemplateVersionsApi.new
-template_id = 'template_id_example' # String | 
-version = 56 # Integer | 
+template_id = 'template_id_example' # String | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
+version = 56 # Integer | The template version's number, from the template's version list.
 
 begin
   # Get Template Version
@@ -135,8 +135,8 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **template_id** | **String** |  |  |
-| **version** | **Integer** |  |  |
+| **template_id** | **String** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. |  |
+| **version** | **Integer** | The template version&#39;s number, from the template&#39;s version list. |  |
 
 ### Return type
 
@@ -172,7 +172,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::TemplateVersionsApi.new
-template_id = 'template_id_example' # String | 
+template_id = 'template_id_example' # String | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
 
 begin
   # List Template Versions
@@ -205,7 +205,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **template_id** | **String** |  |  |
+| **template_id** | **String** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. |  |
 
 ### Return type
 
@@ -241,8 +241,8 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::TemplateVersionsApi.new
-template_id = 'template_id_example' # String | 
-version = 56 # Integer | 
+template_id = 'template_id_example' # String | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
+version = 56 # Integer | The template version's number, from the template's version list.
 
 begin
   # Restore Template Version
@@ -275,8 +275,8 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **template_id** | **String** |  |  |
-| **version** | **Integer** |  |  |
+| **template_id** | **String** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. |  |
+| **version** | **Integer** | The template version&#39;s number, from the template&#39;s version list. |  |
 
 ### Return type
 

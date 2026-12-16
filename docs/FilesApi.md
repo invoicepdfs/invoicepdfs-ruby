@@ -29,7 +29,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::FilesApi.new
-file_id = 'file_id_example' # String | 
+file_id = 'file_id_example' # String | The file's `id`, as returned when it was uploaded.
 
 begin
   # Delete File
@@ -62,7 +62,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **file_id** | **String** |  |  |
+| **file_id** | **String** | The file&#39;s &#x60;id&#x60;, as returned when it was uploaded. |  |
 
 ### Return type
 
@@ -98,7 +98,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::FilesApi.new
-file_id = 'file_id_example' # String | 
+file_id = 'file_id_example' # String | The file's `id`, as returned when it was uploaded.
 
 begin
   # Get File
@@ -131,7 +131,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **file_id** | **String** |  |  |
+| **file_id** | **String** | The file&#39;s &#x60;id&#x60;, as returned when it was uploaded. |  |
 
 ### Return type
 
@@ -169,7 +169,7 @@ end
 api_instance = InvoicePDFs::FilesApi.new
 file = File.new('/path/to/some/file') # File | 
 opts = {
-  idempotency_key: 'idempotency_key_example' # String | 
+  idempotency_key: 'idempotency_key_example' # String | Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
 }
 
 begin
@@ -204,7 +204,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **file** | **File** |  |  |
-| **idempotency_key** | **String** |  | [optional] |
+| **idempotency_key** | **String** | Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. | [optional] |
 
 ### Return type
 

@@ -17,7 +17,7 @@ All URIs are relative to *http://localhost*
 
 Create Customer
 
-Store a customer you can bill repeatedly.  `tax_id` and `electronic_address` are what e-invoicing needs: a buyer VAT number and the Peppol identifier a receiver is addressed by. Neither is required for a plain PDF.
+Store a new customer you can bill repeatedly, and return it with its `id`.  Use it before creating a stored document or a recurring schedule, which take a `customer_id`. Stateless rendering does not need one — it takes the buyer inline. Every call creates a new customer; nothing is matched on name or email, so check `list_customers` first, and send an `Idempotency-Key` to make a retry safe. To change a customer use `update_customer`.  Only `name` is required. `tax_id` and `electronic_address` are what e-invoicing needs — a buyer VAT number and the Peppol identifier a receiver is addressed by — and neither is needed for a plain PDF.  Returns `data`, the stored customer, whose `id` (starts `cus_`) is the `customer_id` to pass on.
 
 ### Examples
 
@@ -33,7 +33,7 @@ end
 api_instance = InvoicePDFs::CustomersApi.new
 customer_create = InvoicePDFs::CustomerCreate.new({name: 'Jane Smith'}) # CustomerCreate | 
 opts = {
-  idempotency_key: 'idempotency_key_example' # String | 
+  idempotency_key: 'idempotency_key_example' # String | Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
 }
 
 begin
@@ -68,7 +68,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **customer_create** | [**CustomerCreate**](CustomerCreate.md) |  |  |
-| **idempotency_key** | **String** |  | [optional] |
+| **idempotency_key** | **String** | Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. | [optional] |
 
 ### Return type
 
@@ -104,7 +104,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::CustomersApi.new
-customer_id = 'customer_id_example' # String | 
+customer_id = 'customer_id_example' # String | The customer's `id` (starts `cus_`), as returned when it was created or listed.
 
 begin
   # Delete Customer
@@ -137,7 +137,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **customer_id** | **String** |  |  |
+| **customer_id** | **String** | The customer&#39;s &#x60;id&#x60; (starts &#x60;cus_&#x60;), as returned when it was created or listed. |  |
 
 ### Return type
 
@@ -159,7 +159,7 @@ end
 
 Get Customer
 
-One stored customer.
+Fetch one stored customer by its id.  Use it to read a customer's current details — for example the email to send a document to. To find an id, use `list_customers`; to change a customer, use `update_customer`.  Returns `data`, the customer as stored: `name`, `contact_name`, `email`, `phone`, `tax_id`, `billing_address`, `shipping_address`, `electronic_address` and `metadata`, with its `id`, `created_at` and `updated_at`. An id that does not exist, or belongs to another account, is a 404 `not_found`.
 
 ### Examples
 
@@ -173,7 +173,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::CustomersApi.new
-customer_id = 'customer_id_example' # String | 
+customer_id = 'customer_id_example' # String | The customer's `id` (starts `cus_`), as returned when it was created or listed.
 
 begin
   # Get Customer
@@ -206,7 +206,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **customer_id** | **String** |  |  |
+| **customer_id** | **String** | The customer&#39;s &#x60;id&#x60; (starts &#x60;cus_&#x60;), as returned when it was created or listed. |  |
 
 ### Return type
 
@@ -228,7 +228,7 @@ end
 
 List Customers
 
-The people and companies you bill, newest first.  Cursor-paginated. A customer is optional — the stateless render endpoints take a buyer inline — but storing one lets a document reference it by id.
+List the people and companies you bill, newest first.  Use it to find a customer's `id` before creating a document or schedule for them, or to check whether a customer already exists before creating one. For a single customer whose id you know, `get_customer` is cheaper.  Returns `data`, a page of full customer records — the same shape `get_customer` returns — and `pagination`; while `pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for the next page.
 
 ### Examples
 
@@ -243,8 +243,8 @@ end
 
 api_instance = InvoicePDFs::CustomersApi.new
 opts = {
-  limit: 56, # Integer | 
-  cursor: 'cursor_example' # String | 
+  limit: 56, # Integer | How many items to return in this page. Fewer come back on the last page.
+  cursor: 'cursor_example' # String | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
 }
 
 begin
@@ -278,8 +278,8 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **limit** | **Integer** |  | [optional][default to 50] |
-| **cursor** | **String** |  | [optional] |
+| **limit** | **Integer** | How many items to return in this page. Fewer come back on the last page. | [optional][default to 50] |
+| **cursor** | **String** | Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | [optional] |
 
 ### Return type
 
@@ -301,7 +301,7 @@ end
 
 Update Customer
 
-Change a stored customer.  Only the fields you send are changed — omit one to leave it alone, send `null` to clear it. Documents already issued keep the details they were issued with; this does not rewrite them.
+Change the details of a stored customer.  Use it to correct or complete a customer — an address, a VAT number, a Peppol address — rather than creating a second one. Only the fields you send change: omit one to leave it alone, send `null` to clear it. An address or other object you send replaces the stored one whole. Documents already created keep the details they were issued with; this does not rewrite them.  Returns `data`, the customer as it now stands. An unknown id is a 404 `not_found`. Send an `Idempotency-Key` to make a retry safe.
 
 ### Examples
 
@@ -315,10 +315,10 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::CustomersApi.new
-customer_id = 'customer_id_example' # String | 
+customer_id = 'customer_id_example' # String | The customer's `id` (starts `cus_`), as returned when it was created or listed.
 customer_patch = InvoicePDFs::CustomerPatch.new # CustomerPatch | 
 opts = {
-  idempotency_key: 'idempotency_key_example' # String | 
+  idempotency_key: 'idempotency_key_example' # String | Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
 }
 
 begin
@@ -352,9 +352,9 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **customer_id** | **String** |  |  |
+| **customer_id** | **String** | The customer&#39;s &#x60;id&#x60; (starts &#x60;cus_&#x60;), as returned when it was created or listed. |  |
 | **customer_patch** | [**CustomerPatch**](CustomerPatch.md) |  |  |
-| **idempotency_key** | **String** |  | [optional] |
+| **idempotency_key** | **String** | Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. | [optional] |
 
 ### Return type
 

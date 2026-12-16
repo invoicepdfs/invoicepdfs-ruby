@@ -34,7 +34,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::RecurringInvoicesApi.new
-recurring_id = 'recurring_id_example' # String | 
+recurring_id = 'recurring_id_example' # String | The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed.
 
 begin
   # Cancel Recurring Invoice
@@ -67,7 +67,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **recurring_id** | **String** |  |  |
+| **recurring_id** | **String** | The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed. |  |
 
 ### Return type
 
@@ -89,7 +89,7 @@ end
 
 Create Recurring Invoice
 
-Set up a schedule that issues invoices on its own.  Starts `active`, so the first invoice is issued when the schedule next falls due. The invoices it produces are ordinary documents — read them with `list_generated_invoices`.
+Set up a schedule that issues an invoice on its own every period.  Use it for repeat billing — a monthly retainer, a yearly licence. It needs a `business_profile_id` and `customer_id`, and an `invoice_template` that every issued invoice copies. The schedule starts `active`: the first invoice is issued on `start_date` and then every `interval` periods of `frequency`, until `end_date` or `max_occurrences`. With `auto_finalize` each one is finalized as it is issued; otherwise it waits as a `draft`. Pause, resume or cancel it with `recurring_transition`.  Returns `data`, the schedule with its `id` (starts `rinv_`) and `next_occurrence_date`. The invoices it issues are ordinary documents; read them with `list_generated_invoices`. An unknown profile or customer is a 404.
 
 ### Examples
 
@@ -172,7 +172,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::RecurringInvoicesApi.new
-recurring_id = 'recurring_id_example' # String | 
+recurring_id = 'recurring_id_example' # String | The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed.
 
 begin
   # Get Recurring Invoice
@@ -205,7 +205,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **recurring_id** | **String** |  |  |
+| **recurring_id** | **String** | The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed. |  |
 
 ### Return type
 
@@ -227,7 +227,7 @@ end
 
 List Generated Invoices
 
-The invoices one schedule has actually issued, newest first.  The documents produced by this schedule, as opposed to `list_recurring_invoices`, which lists the schedules themselves.
+List the invoices one schedule has actually issued, newest first.  Use it to see what a schedule has billed so far. These are the documents it produced; `list_recurring_invoices` lists the schedules themselves. Each item is a full document record, the same shape `get_document` returns — number, status, dates and totals — so there is no need to fetch them one by one.  Returns `data`, a page of documents, and `pagination`; while `pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for the next page. An unknown schedule id is a 404.
 
 ### Examples
 
@@ -241,10 +241,10 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::RecurringInvoicesApi.new
-recurring_id = 'recurring_id_example' # String | 
+recurring_id = 'recurring_id_example' # String | The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed.
 opts = {
-  limit: 56, # Integer | 
-  cursor: 'cursor_example' # String | 
+  limit: 56, # Integer | How many items to return in this page. Fewer come back on the last page.
+  cursor: 'cursor_example' # String | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
 }
 
 begin
@@ -278,9 +278,9 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **recurring_id** | **String** |  |  |
-| **limit** | **Integer** |  | [optional][default to 50] |
-| **cursor** | **String** |  | [optional] |
+| **recurring_id** | **String** | The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed. |  |
+| **limit** | **Integer** | How many items to return in this page. Fewer come back on the last page. | [optional][default to 50] |
+| **cursor** | **String** | Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | [optional] |
 
 ### Return type
 
@@ -302,7 +302,7 @@ end
 
 List Recurring Invoices
 
-The schedules on this account, newest first.  These are the recurring definitions, not the invoices they produce; for those, use `list_generated_invoices`. Narrow with `status`.
+List the recurring schedules on this account, newest first.  Use it to find a schedule's `id`, or to see which are `active`, `paused`, `cancelled` or `completed` (filter with `status`). These are the schedules, not the invoices they produce; for those, use `list_generated_invoices`.  Returns `data`, a page of schedules — each with its `frequency`, `next_occurrence_date`, `occurrences_created` and status — and `pagination`; while `pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for the next page.
 
 ### Examples
 
@@ -317,9 +317,9 @@ end
 
 api_instance = InvoicePDFs::RecurringInvoicesApi.new
 opts = {
-  limit: 56, # Integer | 
-  cursor: 'cursor_example', # String | 
-  status: 'status_example' # String | 
+  limit: 56, # Integer | How many items to return in this page. Fewer come back on the last page.
+  cursor: 'cursor_example', # String | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
+  status: 'status_example' # String | Only schedules in this state: `active`, `paused`, `cancelled` or `completed`.
 }
 
 begin
@@ -353,9 +353,9 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **limit** | **Integer** |  | [optional][default to 50] |
-| **cursor** | **String** |  | [optional] |
-| **status** | **String** |  | [optional] |
+| **limit** | **Integer** | How many items to return in this page. Fewer come back on the last page. | [optional][default to 50] |
+| **cursor** | **String** | Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | [optional] |
+| **status** | **String** | Only schedules in this state: &#x60;active&#x60;, &#x60;paused&#x60;, &#x60;cancelled&#x60; or &#x60;completed&#x60;. | [optional] |
 
 ### Return type
 
@@ -391,7 +391,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::RecurringInvoicesApi.new
-recurring_id = 'recurring_id_example' # String | 
+recurring_id = 'recurring_id_example' # String | The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed.
 
 begin
   # Pause Recurring Invoice
@@ -424,7 +424,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **recurring_id** | **String** |  |  |
+| **recurring_id** | **String** | The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed. |  |
 
 ### Return type
 
@@ -460,7 +460,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::RecurringInvoicesApi.new
-recurring_id = 'recurring_id_example' # String | 
+recurring_id = 'recurring_id_example' # String | The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed.
 
 begin
   # Resume Recurring Invoice
@@ -493,7 +493,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **recurring_id** | **String** |  |  |
+| **recurring_id** | **String** | The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed. |  |
 
 ### Return type
 
@@ -529,7 +529,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::RecurringInvoicesApi.new
-recurring_id = 'recurring_id_example' # String | 
+recurring_id = 'recurring_id_example' # String | The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed.
 recurring_invoice_patch_request = InvoicePDFs::RecurringInvoicePatchRequest.new # RecurringInvoicePatchRequest | 
 
 begin
@@ -563,7 +563,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **recurring_id** | **String** |  |  |
+| **recurring_id** | **String** | The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed. |  |
 | **recurring_invoice_patch_request** | [**RecurringInvoicePatchRequest**](RecurringInvoicePatchRequest.md) |  |  |
 
 ### Return type

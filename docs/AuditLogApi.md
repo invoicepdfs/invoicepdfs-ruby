@@ -28,7 +28,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::AuditLogApi.new
-audit_event_id = 'audit_event_id_example' # String | 
+audit_event_id = 'audit_event_id_example' # String | The audit event's `id`, from the audit event list.
 
 begin
   # Get Audit Event
@@ -61,7 +61,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **audit_event_id** | **String** |  |  |
+| **audit_event_id** | **String** | The audit event&#39;s &#x60;id&#x60;, from the audit event list. |  |
 
 ### Return type
 
@@ -98,11 +98,11 @@ end
 
 api_instance = InvoicePDFs::AuditLogApi.new
 opts = {
-  limit: 56, # Integer | 
-  cursor: 'cursor_example', # String | 
-  action: 'action_example', # String | 
-  resource_type: 'resource_type_example', # String | 
-  resource_id: 'resource_id_example' # String | 
+  limit: 56, # Integer | How many items to return in this page. Fewer come back on the last page.
+  cursor: 'cursor_example', # String | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
+  action: 'action_example', # String | Only events with this action, such as `customer.created` or `api_key.revoked`.
+  resource_type: 'resource_type_example', # String | Only events about this kind of object, such as `customer`.
+  resource_id: 'resource_id_example' # String | Only events about the object with this `id`.
 }
 
 begin
@@ -136,11 +136,11 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **limit** | **Integer** |  | [optional][default to 50] |
-| **cursor** | **String** |  | [optional] |
-| **action** | **String** |  | [optional] |
-| **resource_type** | **String** |  | [optional] |
-| **resource_id** | **String** |  | [optional] |
+| **limit** | **Integer** | How many items to return in this page. Fewer come back on the last page. | [optional][default to 50] |
+| **cursor** | **String** | Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | [optional] |
+| **action** | **String** | Only events with this action, such as &#x60;customer.created&#x60; or &#x60;api_key.revoked&#x60;. | [optional] |
+| **resource_type** | **String** | Only events about this kind of object, such as &#x60;customer&#x60;. | [optional] |
+| **resource_id** | **String** | Only events about the object with this &#x60;id&#x60;. | [optional] |
 
 ### Return type
 

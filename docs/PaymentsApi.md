@@ -31,7 +31,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::PaymentsApi.new
-document_id = 'document_id_example' # String | 
+document_id = 'document_id_example' # String | The document's `id`, as returned when it was created or listed.
 payment_create_request = InvoicePDFs::PaymentCreateRequest.new({amount: '53.10', paid_at: Time.parse('2026-07-17T18:30Z')}) # PaymentCreateRequest | 
 
 begin
@@ -65,7 +65,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **document_id** | **String** |  |  |
+| **document_id** | **String** | The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. |  |
 | **payment_create_request** | [**PaymentCreateRequest**](PaymentCreateRequest.md) |  |  |
 
 ### Return type
@@ -102,7 +102,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::PaymentsApi.new
-payment_id = 'payment_id_example' # String | 
+payment_id = 'payment_id_example' # String | The payment's `id`, as returned when it was recorded.
 
 begin
   # Delete Payment
@@ -135,7 +135,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **payment_id** | **String** |  |  |
+| **payment_id** | **String** | The payment&#39;s &#x60;id&#x60;, as returned when it was recorded. |  |
 
 ### Return type
 
@@ -171,7 +171,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::PaymentsApi.new
-payment_id = 'payment_id_example' # String | 
+payment_id = 'payment_id_example' # String | The payment's `id`, as returned when it was recorded.
 
 begin
   # Get Payment
@@ -204,7 +204,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **payment_id** | **String** |  |  |
+| **payment_id** | **String** | The payment&#39;s &#x60;id&#x60;, as returned when it was recorded. |  |
 
 ### Return type
 
@@ -240,10 +240,10 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::PaymentsApi.new
-document_id = 'document_id_example' # String | 
+document_id = 'document_id_example' # String | The document's `id`, as returned when it was created or listed.
 opts = {
-  limit: 56, # Integer | 
-  cursor: 'cursor_example' # String | 
+  limit: 56, # Integer | How many items to return in this page. Fewer come back on the last page.
+  cursor: 'cursor_example' # String | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
 }
 
 begin
@@ -277,9 +277,9 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **document_id** | **String** |  |  |
-| **limit** | **Integer** |  | [optional][default to 50] |
-| **cursor** | **String** |  | [optional] |
+| **document_id** | **String** | The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. |  |
+| **limit** | **Integer** | How many items to return in this page. Fewer come back on the last page. | [optional][default to 50] |
+| **cursor** | **String** | Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | [optional] |
 
 ### Return type
 
@@ -315,7 +315,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::PaymentsApi.new
-payment_id = 'payment_id_example' # String | 
+payment_id = 'payment_id_example' # String | The payment's `id`, as returned when it was recorded.
 payment_patch_request = InvoicePDFs::PaymentPatchRequest.new # PaymentPatchRequest | 
 
 begin
@@ -349,7 +349,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **payment_id** | **String** |  |  |
+| **payment_id** | **String** | The payment&#39;s &#x60;id&#x60;, as returned when it was recorded. |  |
 | **payment_patch_request** | [**PaymentPatchRequest**](PaymentPatchRequest.md) |  |  |
 
 ### Return type

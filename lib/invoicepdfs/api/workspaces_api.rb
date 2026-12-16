@@ -21,10 +21,10 @@ module InvoicePDFs
     end
     # Add Workspace Member
     # Add someone to a workspace by email address.  Refused with 409 if that email is already a member. The address does not have to belong to an existing account.
-    # @param workspace_id [String] 
+    # @param workspace_id [String] The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param workspace_member_create_request [WorkspaceMemberCreateRequest] 
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :idempotency_key 
+    # @option opts [String] :idempotency_key Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
     # @return [WorkspaceMembersListResponse]
     def add_workspace_member(workspace_id, workspace_member_create_request, opts = {})
       data, _status_code, _headers = add_workspace_member_with_http_info(workspace_id, workspace_member_create_request, opts)
@@ -33,10 +33,10 @@ module InvoicePDFs
 
     # Add Workspace Member
     # Add someone to a workspace by email address.  Refused with 409 if that email is already a member. The address does not have to belong to an existing account.
-    # @param workspace_id [String] 
+    # @param workspace_id [String] The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param workspace_member_create_request [WorkspaceMemberCreateRequest] 
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :idempotency_key 
+    # @option opts [String] :idempotency_key Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
     # @return [Array<(WorkspaceMembersListResponse, Integer, Hash)>] WorkspaceMembersListResponse data, response status code and response headers
     def add_workspace_member_with_http_info(workspace_id, workspace_member_create_request, opts = {})
       if @api_client.config.debugging
@@ -100,7 +100,7 @@ module InvoicePDFs
     # Create a workspace, owned by this account.  The creating account is added as its first member with the `owner` role.  Send an `Idempotency-Key` header to make retrying safe: a repeat with the same key and body returns the original workspace instead of a second one.
     # @param workspace_create_request [WorkspaceCreateRequest] 
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :idempotency_key 
+    # @option opts [String] :idempotency_key Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
     # @return [WorkspaceResponse]
     def create_workspace(workspace_create_request, opts = {})
       data, _status_code, _headers = create_workspace_with_http_info(workspace_create_request, opts)
@@ -111,7 +111,7 @@ module InvoicePDFs
     # Create a workspace, owned by this account.  The creating account is added as its first member with the &#x60;owner&#x60; role.  Send an &#x60;Idempotency-Key&#x60; header to make retrying safe: a repeat with the same key and body returns the original workspace instead of a second one.
     # @param workspace_create_request [WorkspaceCreateRequest] 
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :idempotency_key 
+    # @option opts [String] :idempotency_key Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
     # @return [Array<(WorkspaceResponse, Integer, Hash)>] WorkspaceResponse data, response status code and response headers
     def create_workspace_with_http_info(workspace_create_request, opts = {})
       if @api_client.config.debugging
@@ -169,7 +169,7 @@ module InvoicePDFs
 
     # Delete Workspace
     # Delete a workspace and its membership list.  Every member record goes with it. This cannot be undone, and documents are unaffected — they belong to the account, not the workspace.
-    # @param workspace_id [String] 
+    # @param workspace_id [String] The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [SimpleBoolResponse]
     def delete_workspace(workspace_id, opts = {})
@@ -179,7 +179,7 @@ module InvoicePDFs
 
     # Delete Workspace
     # Delete a workspace and its membership list.  Every member record goes with it. This cannot be undone, and documents are unaffected — they belong to the account, not the workspace.
-    # @param workspace_id [String] 
+    # @param workspace_id [String] The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [Array<(SimpleBoolResponse, Integer, Hash)>] SimpleBoolResponse data, response status code and response headers
     def delete_workspace_with_http_info(workspace_id, opts = {})
@@ -232,7 +232,7 @@ module InvoicePDFs
 
     # Get Workspace
     # One workspace by id.
-    # @param workspace_id [String] 
+    # @param workspace_id [String] The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [WorkspaceResponse]
     def get_workspace(workspace_id, opts = {})
@@ -242,7 +242,7 @@ module InvoicePDFs
 
     # Get Workspace
     # One workspace by id.
-    # @param workspace_id [String] 
+    # @param workspace_id [String] The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [Array<(WorkspaceResponse, Integer, Hash)>] WorkspaceResponse data, response status code and response headers
     def get_workspace_with_http_info(workspace_id, opts = {})
@@ -295,7 +295,7 @@ module InvoicePDFs
 
     # List Workspace Members
     # Everyone on a workspace, with their role.
-    # @param workspace_id [String] 
+    # @param workspace_id [String] The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [WorkspaceMembersListResponse]
     def list_workspace_members(workspace_id, opts = {})
@@ -305,7 +305,7 @@ module InvoicePDFs
 
     # List Workspace Members
     # Everyone on a workspace, with their role.
-    # @param workspace_id [String] 
+    # @param workspace_id [String] The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [Array<(WorkspaceMembersListResponse, Integer, Hash)>] WorkspaceMembersListResponse data, response status code and response headers
     def list_workspace_members_with_http_info(workspace_id, opts = {})
@@ -359,8 +359,8 @@ module InvoicePDFs
     # List Workspaces
     # Workspaces this account owns, newest first.
     # @param [Hash] opts the optional parameters
-    # @option opts [Integer] :limit  (default to 50)
-    # @option opts [String] :cursor 
+    # @option opts [Integer] :limit How many items to return in this page. Fewer come back on the last page. (default to 50)
+    # @option opts [String] :cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
     # @return [WorkspacesListResponse]
     def list_workspaces(opts = {})
       data, _status_code, _headers = list_workspaces_with_http_info(opts)
@@ -370,8 +370,8 @@ module InvoicePDFs
     # List Workspaces
     # Workspaces this account owns, newest first.
     # @param [Hash] opts the optional parameters
-    # @option opts [Integer] :limit  (default to 50)
-    # @option opts [String] :cursor 
+    # @option opts [Integer] :limit How many items to return in this page. Fewer come back on the last page. (default to 50)
+    # @option opts [String] :cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
     # @return [Array<(WorkspacesListResponse, Integer, Hash)>] WorkspacesListResponse data, response status code and response headers
     def list_workspaces_with_http_info(opts = {})
       if @api_client.config.debugging
@@ -429,8 +429,8 @@ module InvoicePDFs
 
     # Remove Workspace Member
     # Remove someone from a workspace.  Removes the membership only; nothing they created is affected.
-    # @param workspace_id [String] 
-    # @param member_id [String] 
+    # @param workspace_id [String] The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.
+    # @param member_id [String] The workspace member&#39;s &#x60;id&#x60;, from the workspace&#39;s member list.
     # @param [Hash] opts the optional parameters
     # @return [SimpleBoolResponse]
     def remove_workspace_member(workspace_id, member_id, opts = {})
@@ -440,8 +440,8 @@ module InvoicePDFs
 
     # Remove Workspace Member
     # Remove someone from a workspace.  Removes the membership only; nothing they created is affected.
-    # @param workspace_id [String] 
-    # @param member_id [String] 
+    # @param workspace_id [String] The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.
+    # @param member_id [String] The workspace member&#39;s &#x60;id&#x60;, from the workspace&#39;s member list.
     # @param [Hash] opts the optional parameters
     # @return [Array<(SimpleBoolResponse, Integer, Hash)>] SimpleBoolResponse data, response status code and response headers
     def remove_workspace_member_with_http_info(workspace_id, member_id, opts = {})
@@ -498,10 +498,10 @@ module InvoicePDFs
 
     # Update Workspace
     # Rename a workspace.  Only the fields you send are changed.
-    # @param workspace_id [String] 
+    # @param workspace_id [String] The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param workspace_patch_request [WorkspacePatchRequest] 
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :idempotency_key 
+    # @option opts [String] :idempotency_key Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
     # @return [WorkspaceResponse]
     def update_workspace(workspace_id, workspace_patch_request, opts = {})
       data, _status_code, _headers = update_workspace_with_http_info(workspace_id, workspace_patch_request, opts)
@@ -510,10 +510,10 @@ module InvoicePDFs
 
     # Update Workspace
     # Rename a workspace.  Only the fields you send are changed.
-    # @param workspace_id [String] 
+    # @param workspace_id [String] The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param workspace_patch_request [WorkspacePatchRequest] 
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :idempotency_key 
+    # @option opts [String] :idempotency_key Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
     # @return [Array<(WorkspaceResponse, Integer, Hash)>] WorkspaceResponse data, response status code and response headers
     def update_workspace_with_http_info(workspace_id, workspace_patch_request, opts = {})
       if @api_client.config.debugging
@@ -575,8 +575,8 @@ module InvoicePDFs
 
     # Update Workspace Member
     # Change a member's role.
-    # @param workspace_id [String] 
-    # @param member_id [String] 
+    # @param workspace_id [String] The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.
+    # @param member_id [String] The workspace member&#39;s &#x60;id&#x60;, from the workspace&#39;s member list.
     # @param workspace_member_patch_request [WorkspaceMemberPatchRequest] 
     # @param [Hash] opts the optional parameters
     # @return [WorkspaceMemberOut]
@@ -587,8 +587,8 @@ module InvoicePDFs
 
     # Update Workspace Member
     # Change a member&#39;s role.
-    # @param workspace_id [String] 
-    # @param member_id [String] 
+    # @param workspace_id [String] The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed.
+    # @param member_id [String] The workspace member&#39;s &#x60;id&#x60;, from the workspace&#39;s member list.
     # @param workspace_member_patch_request [WorkspaceMemberPatchRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(WorkspaceMemberOut, Integer, Hash)>] WorkspaceMemberOut data, response status code and response headers

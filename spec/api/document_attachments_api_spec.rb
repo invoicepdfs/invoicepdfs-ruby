@@ -35,7 +35,7 @@ describe 'DocumentAttachmentsApi' do
   # unit tests for create_document_attachment
   # Create Document Attachment
   # Attach an already-uploaded file to a document.  Takes the &#x60;file_id&#x60; from &#x60;upload_file&#x60; rather than the bytes, so one upload can be attached to several documents.
-  # @param document_id 
+  # @param document_id The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
   # @param invoice_attachment_create_request 
   # @param [Hash] opts the optional parameters
   # @return [InvoiceAttachmentResponse]
@@ -48,8 +48,8 @@ describe 'DocumentAttachmentsApi' do
   # unit tests for delete_document_attachment
   # Delete Document Attachment
   # Detach a file from this document. The file itself is kept.
-  # @param document_id 
-  # @param attachment_id 
+  # @param document_id The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
+  # @param attachment_id The attachment&#39;s &#x60;id&#x60;, from the document&#39;s attachment list.
   # @param [Hash] opts the optional parameters
   # @return [SimpleBoolResponse]
   describe 'delete_document_attachment test' do
@@ -61,7 +61,7 @@ describe 'DocumentAttachmentsApi' do
   # unit tests for list_document_attachments
   # List Document Attachments
   # Files attached to this document.
-  # @param document_id 
+  # @param document_id The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
   # @param [Hash] opts the optional parameters
   # @return [InvoiceAttachmentsListResponse]
   describe 'list_document_attachments test' do

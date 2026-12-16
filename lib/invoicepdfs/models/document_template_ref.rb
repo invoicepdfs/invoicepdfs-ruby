@@ -15,6 +15,7 @@ require 'time'
 
 module InvoicePDFs
   class DocumentTemplateRef
+    # Which design to print with: a built-in template such as `tpl_modern` or `tpl_classic`, or the `id` of a custom template.
     attr_accessor :id
 
     attr_accessor :version

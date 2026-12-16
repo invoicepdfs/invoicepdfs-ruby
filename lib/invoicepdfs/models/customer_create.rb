@@ -15,6 +15,7 @@ require 'time'
 
 module InvoicePDFs
   class CustomerCreate
+    # The customer's name as it prints on documents: a person or a company.
     attr_accessor :name
 
     attr_accessor :contact_name

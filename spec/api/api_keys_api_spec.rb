@@ -47,7 +47,7 @@ describe 'ApiKeysApi' do
   # unit tests for get_api_key
   # Get Api Key
   # One API key&#39;s details by id, without the key itself.
-  # @param api_key_id 
+  # @param api_key_id The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed.
   # @param [Hash] opts the optional parameters
   # @return [ApiKeyDetailResponse]
   describe 'get_api_key test' do
@@ -70,7 +70,7 @@ describe 'ApiKeysApi' do
   # unit tests for revoke_api_key
   # Revoke Api Key
   # Stop an API key working, permanently.  Takes effect immediately and cannot be undone — issue a new key with &#x60;create_api_key&#x60; instead. The record is kept, so the key still appears in &#x60;list_api_keys&#x60; with a revoked date and the audit log stays readable.  Revoking an already-revoked key succeeds and changes nothing.
-  # @param api_key_id 
+  # @param api_key_id The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed.
   # @param [Hash] opts the optional parameters
   # @return [ApiKeyRevokeResponse]
   describe 'revoke_api_key test' do
@@ -82,7 +82,7 @@ describe 'ApiKeysApi' do
   # unit tests for rotate_api_key
   # Rotate Api Key
   # Revoke the existing key and create a new one with the same name.
-  # @param api_key_id 
+  # @param api_key_id The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed.
   # @param [Hash] opts the optional parameters
   # @return [ApiKeyRotateResponse]
   describe 'rotate_api_key test' do
@@ -94,7 +94,7 @@ describe 'ApiKeysApi' do
   # unit tests for update_api_key
   # Update Api Key
   # Rename an API key.  The key itself is unchanged and keeps working. To replace the secret while keeping the record, use &#x60;rotate_api_key&#x60;.
-  # @param api_key_id 
+  # @param api_key_id The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed.
   # @param api_key_patch_request 
   # @param [Hash] opts the optional parameters
   # @return [ApiKeyDetailResponse]

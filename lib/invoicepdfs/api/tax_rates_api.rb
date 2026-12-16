@@ -89,7 +89,7 @@ module InvoicePDFs
 
     # Delete Tax Rate
     # Remove a stored tax rate. Documents already issued are unaffected.
-    # @param tax_rate_id [String] 
+    # @param tax_rate_id [String] The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [SimpleBoolResponse]
     def delete_tax_rate(tax_rate_id, opts = {})
@@ -99,7 +99,7 @@ module InvoicePDFs
 
     # Delete Tax Rate
     # Remove a stored tax rate. Documents already issued are unaffected.
-    # @param tax_rate_id [String] 
+    # @param tax_rate_id [String] The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [Array<(SimpleBoolResponse, Integer, Hash)>] SimpleBoolResponse data, response status code and response headers
     def delete_tax_rate_with_http_info(tax_rate_id, opts = {})
@@ -152,7 +152,7 @@ module InvoicePDFs
 
     # Get Tax Rate
     # One stored tax rate.
-    # @param tax_rate_id [String] 
+    # @param tax_rate_id [String] The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [TaxRateResponse]
     def get_tax_rate(tax_rate_id, opts = {})
@@ -162,7 +162,7 @@ module InvoicePDFs
 
     # Get Tax Rate
     # One stored tax rate.
-    # @param tax_rate_id [String] 
+    # @param tax_rate_id [String] The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [Array<(TaxRateResponse, Integer, Hash)>] TaxRateResponse data, response status code and response headers
     def get_tax_rate_with_http_info(tax_rate_id, opts = {})
@@ -216,8 +216,8 @@ module InvoicePDFs
     # List Tax Rates
     # Named tax rates you can apply by reference, newest first.  A convenience, not a requirement: a line item can state its rate inline instead. Storing one means a rate change is made in a single place.
     # @param [Hash] opts the optional parameters
-    # @option opts [Integer] :limit  (default to 50)
-    # @option opts [String] :cursor 
+    # @option opts [Integer] :limit How many items to return in this page. Fewer come back on the last page. (default to 50)
+    # @option opts [String] :cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
     # @return [TaxRatesListResponse]
     def list_tax_rates(opts = {})
       data, _status_code, _headers = list_tax_rates_with_http_info(opts)
@@ -227,8 +227,8 @@ module InvoicePDFs
     # List Tax Rates
     # Named tax rates you can apply by reference, newest first.  A convenience, not a requirement: a line item can state its rate inline instead. Storing one means a rate change is made in a single place.
     # @param [Hash] opts the optional parameters
-    # @option opts [Integer] :limit  (default to 50)
-    # @option opts [String] :cursor 
+    # @option opts [Integer] :limit How many items to return in this page. Fewer come back on the last page. (default to 50)
+    # @option opts [String] :cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
     # @return [Array<(TaxRatesListResponse, Integer, Hash)>] TaxRatesListResponse data, response status code and response headers
     def list_tax_rates_with_http_info(opts = {})
       if @api_client.config.debugging
@@ -286,7 +286,7 @@ module InvoicePDFs
 
     # Update Tax Rate
     # Change a stored tax rate.  Documents already issued keep the rate they were calculated with. This affects future documents only.
-    # @param tax_rate_id [String] 
+    # @param tax_rate_id [String] The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param tax_rate_patch_request [TaxRatePatchRequest] 
     # @param [Hash] opts the optional parameters
     # @return [TaxRateResponse]
@@ -297,7 +297,7 @@ module InvoicePDFs
 
     # Update Tax Rate
     # Change a stored tax rate.  Documents already issued keep the rate they were calculated with. This affects future documents only.
-    # @param tax_rate_id [String] 
+    # @param tax_rate_id [String] The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param tax_rate_patch_request [TaxRatePatchRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(TaxRateResponse, Integer, Hash)>] TaxRateResponse data, response status code and response headers

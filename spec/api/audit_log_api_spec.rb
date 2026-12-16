@@ -35,7 +35,7 @@ describe 'AuditLogApi' do
   # unit tests for get_audit_event
   # Get Audit Event
   # One audit event by id.
-  # @param audit_event_id 
+  # @param audit_event_id The audit event&#39;s &#x60;id&#x60;, from the audit event list.
   # @param [Hash] opts the optional parameters
   # @return [AuditEventResponse]
   describe 'get_audit_event test' do
@@ -48,11 +48,11 @@ describe 'AuditLogApi' do
   # List Audit Events
   # Who changed what on this account, newest first.  Filter by &#x60;action&#x60;, &#x60;resource_type&#x60; and &#x60;resource_id&#x60; to follow a single object&#39;s history.
   # @param [Hash] opts the optional parameters
-  # @option opts [Integer] :limit 
-  # @option opts [String] :cursor 
-  # @option opts [String] :action 
-  # @option opts [String] :resource_type 
-  # @option opts [String] :resource_id 
+  # @option opts [Integer] :limit How many items to return in this page. Fewer come back on the last page.
+  # @option opts [String] :cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
+  # @option opts [String] :action Only events with this action, such as &#x60;customer.created&#x60; or &#x60;api_key.revoked&#x60;.
+  # @option opts [String] :resource_type Only events about this kind of object, such as &#x60;customer&#x60;.
+  # @option opts [String] :resource_id Only events about the object with this &#x60;id&#x60;.
   # @return [AuditEventsListResponse]
   describe 'list_audit_events test' do
     it 'should work' do

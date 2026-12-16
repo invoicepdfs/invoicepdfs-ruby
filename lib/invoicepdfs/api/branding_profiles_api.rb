@@ -89,7 +89,7 @@ module InvoicePDFs
 
     # Delete Branding Logo
     # Remove this profile's logo, leaving its colours and text intact.
-    # @param profile_id [String] 
+    # @param profile_id [String] The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [SimpleBoolResponse]
     def delete_branding_logo(profile_id, opts = {})
@@ -99,7 +99,7 @@ module InvoicePDFs
 
     # Delete Branding Logo
     # Remove this profile&#39;s logo, leaving its colours and text intact.
-    # @param profile_id [String] 
+    # @param profile_id [String] The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [Array<(SimpleBoolResponse, Integer, Hash)>] SimpleBoolResponse data, response status code and response headers
     def delete_branding_logo_with_http_info(profile_id, opts = {})
@@ -152,7 +152,7 @@ module InvoicePDFs
 
     # Delete Branding Profile
     # Remove a branding profile.  Deleting the default is allowed: the oldest remaining profile becomes the default in its place, so documents that name no profile keep rendering.
-    # @param profile_id [String] 
+    # @param profile_id [String] The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [SimpleBoolResponse]
     def delete_branding_profile(profile_id, opts = {})
@@ -162,7 +162,7 @@ module InvoicePDFs
 
     # Delete Branding Profile
     # Remove a branding profile.  Deleting the default is allowed: the oldest remaining profile becomes the default in its place, so documents that name no profile keep rendering.
-    # @param profile_id [String] 
+    # @param profile_id [String] The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [Array<(SimpleBoolResponse, Integer, Hash)>] SimpleBoolResponse data, response status code and response headers
     def delete_branding_profile_with_http_info(profile_id, opts = {})
@@ -215,7 +215,7 @@ module InvoicePDFs
 
     # Get Branding Profile
     # One branding profile.
-    # @param profile_id [String] 
+    # @param profile_id [String] The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [BrandingProfileResponse]
     def get_branding_profile(profile_id, opts = {})
@@ -225,7 +225,7 @@ module InvoicePDFs
 
     # Get Branding Profile
     # One branding profile.
-    # @param profile_id [String] 
+    # @param profile_id [String] The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [Array<(BrandingProfileResponse, Integer, Hash)>] BrandingProfileResponse data, response status code and response headers
     def get_branding_profile_with_http_info(profile_id, opts = {})
@@ -335,7 +335,7 @@ module InvoicePDFs
 
     # Set Default Branding Profile
     # Make this the profile used when a document names none.  Exactly one profile is the default; setting a new one clears the previous.
-    # @param profile_id [String] 
+    # @param profile_id [String] The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [BrandingProfileResponse]
     def set_default_branding_profile(profile_id, opts = {})
@@ -345,7 +345,7 @@ module InvoicePDFs
 
     # Set Default Branding Profile
     # Make this the profile used when a document names none.  Exactly one profile is the default; setting a new one clears the previous.
-    # @param profile_id [String] 
+    # @param profile_id [String] The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [Array<(BrandingProfileResponse, Integer, Hash)>] BrandingProfileResponse data, response status code and response headers
     def set_default_branding_profile_with_http_info(profile_id, opts = {})
@@ -398,7 +398,7 @@ module InvoicePDFs
 
     # Update Branding Profile
     # Change a branding profile.  Only the fields you send are changed. `hide_invoicepdfs_branding` is stored on any plan but only honoured on a plan that includes it — it is applied when a document renders, not validated here, so setting it on a plan without it is accepted and has no effect.
-    # @param profile_id [String] 
+    # @param profile_id [String] The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param branding_profile_patch_request [BrandingProfilePatchRequest] 
     # @param [Hash] opts the optional parameters
     # @return [BrandingProfileResponse]
@@ -409,7 +409,7 @@ module InvoicePDFs
 
     # Update Branding Profile
     # Change a branding profile.  Only the fields you send are changed. &#x60;hide_invoicepdfs_branding&#x60; is stored on any plan but only honoured on a plan that includes it — it is applied when a document renders, not validated here, so setting it on a plan without it is accepted and has no effect.
-    # @param profile_id [String] 
+    # @param profile_id [String] The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param branding_profile_patch_request [BrandingProfilePatchRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(BrandingProfileResponse, Integer, Hash)>] BrandingProfileResponse data, response status code and response headers
@@ -472,7 +472,7 @@ module InvoicePDFs
 
     # Upload Branding Logo
     # Attach a logo image to this branding profile.  Replaces whatever logo the profile carried. The image is embedded when a document renders, so a later change applies to future renders and leaves PDFs already produced as they were.
-    # @param profile_id [String] 
+    # @param profile_id [String] The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param file [File] 
     # @param [Hash] opts the optional parameters
     # @return [BrandingProfileResponse]
@@ -483,7 +483,7 @@ module InvoicePDFs
 
     # Upload Branding Logo
     # Attach a logo image to this branding profile.  Replaces whatever logo the profile carried. The image is embedded when a document renders, so a later change applies to future renders and leaves PDFs already produced as they were.
-    # @param profile_id [String] 
+    # @param profile_id [String] The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param file [File] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(BrandingProfileResponse, Integer, Hash)>] BrandingProfileResponse data, response status code and response headers

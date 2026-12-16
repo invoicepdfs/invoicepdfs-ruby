@@ -47,7 +47,7 @@ describe 'BrandingProfilesApi' do
   # unit tests for delete_branding_logo
   # Delete Branding Logo
   # Remove this profile&#39;s logo, leaving its colours and text intact.
-  # @param profile_id 
+  # @param profile_id The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.
   # @param [Hash] opts the optional parameters
   # @return [SimpleBoolResponse]
   describe 'delete_branding_logo test' do
@@ -59,7 +59,7 @@ describe 'BrandingProfilesApi' do
   # unit tests for delete_branding_profile
   # Delete Branding Profile
   # Remove a branding profile.  Deleting the default is allowed: the oldest remaining profile becomes the default in its place, so documents that name no profile keep rendering.
-  # @param profile_id 
+  # @param profile_id The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.
   # @param [Hash] opts the optional parameters
   # @return [SimpleBoolResponse]
   describe 'delete_branding_profile test' do
@@ -71,7 +71,7 @@ describe 'BrandingProfilesApi' do
   # unit tests for get_branding_profile
   # Get Branding Profile
   # One branding profile.
-  # @param profile_id 
+  # @param profile_id The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.
   # @param [Hash] opts the optional parameters
   # @return [BrandingProfileResponse]
   describe 'get_branding_profile test' do
@@ -94,7 +94,7 @@ describe 'BrandingProfilesApi' do
   # unit tests for set_default_branding_profile
   # Set Default Branding Profile
   # Make this the profile used when a document names none.  Exactly one profile is the default; setting a new one clears the previous.
-  # @param profile_id 
+  # @param profile_id The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.
   # @param [Hash] opts the optional parameters
   # @return [BrandingProfileResponse]
   describe 'set_default_branding_profile test' do
@@ -106,7 +106,7 @@ describe 'BrandingProfilesApi' do
   # unit tests for update_branding_profile
   # Update Branding Profile
   # Change a branding profile.  Only the fields you send are changed. &#x60;hide_invoicepdfs_branding&#x60; is stored on any plan but only honoured on a plan that includes it — it is applied when a document renders, not validated here, so setting it on a plan without it is accepted and has no effect.
-  # @param profile_id 
+  # @param profile_id The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.
   # @param branding_profile_patch_request 
   # @param [Hash] opts the optional parameters
   # @return [BrandingProfileResponse]
@@ -119,7 +119,7 @@ describe 'BrandingProfilesApi' do
   # unit tests for upload_branding_logo
   # Upload Branding Logo
   # Attach a logo image to this branding profile.  Replaces whatever logo the profile carried. The image is embedded when a document renders, so a later change applies to future renders and leaves PDFs already produced as they were.
-  # @param profile_id 
+  # @param profile_id The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed.
   # @param file 
   # @param [Hash] opts the optional parameters
   # @return [BrandingProfileResponse]

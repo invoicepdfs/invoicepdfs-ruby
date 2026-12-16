@@ -15,8 +15,10 @@ require 'time'
 
 module InvoicePDFs
   class RecurringInvoiceCreateRequest
+    # The `id` of the business profile each invoice is issued as (starts `biz_`).
     attr_accessor :business_profile_id
 
+    # The `id` of the stored customer each invoice bills (starts `cus_`).
     attr_accessor :customer_id
 
     # daily, weekly, monthly, quarterly, or yearly

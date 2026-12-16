@@ -30,7 +30,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::ImportsApi.new
-import_id = 'import_id_example' # String | 
+import_id = 'import_id_example' # String | The import's `id`, as returned when the file was uploaded.
 
 begin
   # Cancel Import
@@ -63,7 +63,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **import_id** | **String** |  |  |
+| **import_id** | **String** | The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded. |  |
 
 ### Return type
 
@@ -99,7 +99,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::ImportsApi.new
-import_id = 'import_id_example' # String | 
+import_id = 'import_id_example' # String | The import's `id`, as returned when the file was uploaded.
 
 begin
   # Confirm Import
@@ -132,7 +132,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **import_id** | **String** |  |  |
+| **import_id** | **String** | The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded. |  |
 
 ### Return type
 
@@ -237,7 +237,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::ImportsApi.new
-import_id = 'import_id_example' # String | 
+import_id = 'import_id_example' # String | The import's `id`, as returned when the file was uploaded.
 
 begin
   # Get Import
@@ -270,7 +270,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **import_id** | **String** |  |  |
+| **import_id** | **String** | The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded. |  |
 
 ### Return type
 

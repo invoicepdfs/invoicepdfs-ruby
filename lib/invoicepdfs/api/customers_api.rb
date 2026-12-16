@@ -20,10 +20,10 @@ module InvoicePDFs
       @api_client = api_client
     end
     # Create Customer
-    # Store a customer you can bill repeatedly.  `tax_id` and `electronic_address` are what e-invoicing needs: a buyer VAT number and the Peppol identifier a receiver is addressed by. Neither is required for a plain PDF.
+    # Store a new customer you can bill repeatedly, and return it with its `id`.  Use it before creating a stored document or a recurring schedule, which take a `customer_id`. Stateless rendering does not need one — it takes the buyer inline. Every call creates a new customer; nothing is matched on name or email, so check `list_customers` first, and send an `Idempotency-Key` to make a retry safe. To change a customer use `update_customer`.  Only `name` is required. `tax_id` and `electronic_address` are what e-invoicing needs — a buyer VAT number and the Peppol identifier a receiver is addressed by — and neither is needed for a plain PDF.  Returns `data`, the stored customer, whose `id` (starts `cus_`) is the `customer_id` to pass on.
     # @param customer_create [CustomerCreate] 
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :idempotency_key 
+    # @option opts [String] :idempotency_key Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
     # @return [CustomerResponse]
     def create_customer(customer_create, opts = {})
       data, _status_code, _headers = create_customer_with_http_info(customer_create, opts)
@@ -31,10 +31,10 @@ module InvoicePDFs
     end
 
     # Create Customer
-    # Store a customer you can bill repeatedly.  &#x60;tax_id&#x60; and &#x60;electronic_address&#x60; are what e-invoicing needs: a buyer VAT number and the Peppol identifier a receiver is addressed by. Neither is required for a plain PDF.
+    # Store a new customer you can bill repeatedly, and return it with its &#x60;id&#x60;.  Use it before creating a stored document or a recurring schedule, which take a &#x60;customer_id&#x60;. Stateless rendering does not need one — it takes the buyer inline. Every call creates a new customer; nothing is matched on name or email, so check &#x60;list_customers&#x60; first, and send an &#x60;Idempotency-Key&#x60; to make a retry safe. To change a customer use &#x60;update_customer&#x60;.  Only &#x60;name&#x60; is required. &#x60;tax_id&#x60; and &#x60;electronic_address&#x60; are what e-invoicing needs — a buyer VAT number and the Peppol identifier a receiver is addressed by — and neither is needed for a plain PDF.  Returns &#x60;data&#x60;, the stored customer, whose &#x60;id&#x60; (starts &#x60;cus_&#x60;) is the &#x60;customer_id&#x60; to pass on.
     # @param customer_create [CustomerCreate] 
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :idempotency_key 
+    # @option opts [String] :idempotency_key Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
     # @return [Array<(CustomerResponse, Integer, Hash)>] CustomerResponse data, response status code and response headers
     def create_customer_with_http_info(customer_create, opts = {})
       if @api_client.config.debugging
@@ -92,7 +92,7 @@ module InvoicePDFs
 
     # Delete Customer
     # Remove a customer.  `409` if any document still references them, naming what does. History is kept rather than rewritten.
-    # @param customer_id [String] 
+    # @param customer_id [String] The customer&#39;s &#x60;id&#x60; (starts &#x60;cus_&#x60;), as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [SimpleBoolResponse]
     def delete_customer(customer_id, opts = {})
@@ -102,7 +102,7 @@ module InvoicePDFs
 
     # Delete Customer
     # Remove a customer.  &#x60;409&#x60; if any document still references them, naming what does. History is kept rather than rewritten.
-    # @param customer_id [String] 
+    # @param customer_id [String] The customer&#39;s &#x60;id&#x60; (starts &#x60;cus_&#x60;), as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [Array<(SimpleBoolResponse, Integer, Hash)>] SimpleBoolResponse data, response status code and response headers
     def delete_customer_with_http_info(customer_id, opts = {})
@@ -154,8 +154,8 @@ module InvoicePDFs
     end
 
     # Get Customer
-    # One stored customer.
-    # @param customer_id [String] 
+    # Fetch one stored customer by its id.  Use it to read a customer's current details — for example the email to send a document to. To find an id, use `list_customers`; to change a customer, use `update_customer`.  Returns `data`, the customer as stored: `name`, `contact_name`, `email`, `phone`, `tax_id`, `billing_address`, `shipping_address`, `electronic_address` and `metadata`, with its `id`, `created_at` and `updated_at`. An id that does not exist, or belongs to another account, is a 404 `not_found`.
+    # @param customer_id [String] The customer&#39;s &#x60;id&#x60; (starts &#x60;cus_&#x60;), as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [CustomerResponse]
     def get_customer(customer_id, opts = {})
@@ -164,8 +164,8 @@ module InvoicePDFs
     end
 
     # Get Customer
-    # One stored customer.
-    # @param customer_id [String] 
+    # Fetch one stored customer by its id.  Use it to read a customer&#39;s current details — for example the email to send a document to. To find an id, use &#x60;list_customers&#x60;; to change a customer, use &#x60;update_customer&#x60;.  Returns &#x60;data&#x60;, the customer as stored: &#x60;name&#x60;, &#x60;contact_name&#x60;, &#x60;email&#x60;, &#x60;phone&#x60;, &#x60;tax_id&#x60;, &#x60;billing_address&#x60;, &#x60;shipping_address&#x60;, &#x60;electronic_address&#x60; and &#x60;metadata&#x60;, with its &#x60;id&#x60;, &#x60;created_at&#x60; and &#x60;updated_at&#x60;. An id that does not exist, or belongs to another account, is a 404 &#x60;not_found&#x60;.
+    # @param customer_id [String] The customer&#39;s &#x60;id&#x60; (starts &#x60;cus_&#x60;), as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [Array<(CustomerResponse, Integer, Hash)>] CustomerResponse data, response status code and response headers
     def get_customer_with_http_info(customer_id, opts = {})
@@ -217,10 +217,10 @@ module InvoicePDFs
     end
 
     # List Customers
-    # The people and companies you bill, newest first.  Cursor-paginated. A customer is optional — the stateless render endpoints take a buyer inline — but storing one lets a document reference it by id.
+    # List the people and companies you bill, newest first.  Use it to find a customer's `id` before creating a document or schedule for them, or to check whether a customer already exists before creating one. For a single customer whose id you know, `get_customer` is cheaper.  Returns `data`, a page of full customer records — the same shape `get_customer` returns — and `pagination`; while `pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for the next page.
     # @param [Hash] opts the optional parameters
-    # @option opts [Integer] :limit  (default to 50)
-    # @option opts [String] :cursor 
+    # @option opts [Integer] :limit How many items to return in this page. Fewer come back on the last page. (default to 50)
+    # @option opts [String] :cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
     # @return [CustomersListResponse]
     def list_customers(opts = {})
       data, _status_code, _headers = list_customers_with_http_info(opts)
@@ -228,10 +228,10 @@ module InvoicePDFs
     end
 
     # List Customers
-    # The people and companies you bill, newest first.  Cursor-paginated. A customer is optional — the stateless render endpoints take a buyer inline — but storing one lets a document reference it by id.
+    # List the people and companies you bill, newest first.  Use it to find a customer&#39;s &#x60;id&#x60; before creating a document or schedule for them, or to check whether a customer already exists before creating one. For a single customer whose id you know, &#x60;get_customer&#x60; is cheaper.  Returns &#x60;data&#x60;, a page of full customer records — the same shape &#x60;get_customer&#x60; returns — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
     # @param [Hash] opts the optional parameters
-    # @option opts [Integer] :limit  (default to 50)
-    # @option opts [String] :cursor 
+    # @option opts [Integer] :limit How many items to return in this page. Fewer come back on the last page. (default to 50)
+    # @option opts [String] :cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
     # @return [Array<(CustomersListResponse, Integer, Hash)>] CustomersListResponse data, response status code and response headers
     def list_customers_with_http_info(opts = {})
       if @api_client.config.debugging
@@ -288,11 +288,11 @@ module InvoicePDFs
     end
 
     # Update Customer
-    # Change a stored customer.  Only the fields you send are changed — omit one to leave it alone, send `null` to clear it. Documents already issued keep the details they were issued with; this does not rewrite them.
-    # @param customer_id [String] 
+    # Change the details of a stored customer.  Use it to correct or complete a customer — an address, a VAT number, a Peppol address — rather than creating a second one. Only the fields you send change: omit one to leave it alone, send `null` to clear it. An address or other object you send replaces the stored one whole. Documents already created keep the details they were issued with; this does not rewrite them.  Returns `data`, the customer as it now stands. An unknown id is a 404 `not_found`. Send an `Idempotency-Key` to make a retry safe.
+    # @param customer_id [String] The customer&#39;s &#x60;id&#x60; (starts &#x60;cus_&#x60;), as returned when it was created or listed.
     # @param customer_patch [CustomerPatch] 
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :idempotency_key 
+    # @option opts [String] :idempotency_key Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
     # @return [CustomerResponse]
     def update_customer(customer_id, customer_patch, opts = {})
       data, _status_code, _headers = update_customer_with_http_info(customer_id, customer_patch, opts)
@@ -300,11 +300,11 @@ module InvoicePDFs
     end
 
     # Update Customer
-    # Change a stored customer.  Only the fields you send are changed — omit one to leave it alone, send &#x60;null&#x60; to clear it. Documents already issued keep the details they were issued with; this does not rewrite them.
-    # @param customer_id [String] 
+    # Change the details of a stored customer.  Use it to correct or complete a customer — an address, a VAT number, a Peppol address — rather than creating a second one. Only the fields you send change: omit one to leave it alone, send &#x60;null&#x60; to clear it. An address or other object you send replaces the stored one whole. Documents already created keep the details they were issued with; this does not rewrite them.  Returns &#x60;data&#x60;, the customer as it now stands. An unknown id is a 404 &#x60;not_found&#x60;. Send an &#x60;Idempotency-Key&#x60; to make a retry safe.
+    # @param customer_id [String] The customer&#39;s &#x60;id&#x60; (starts &#x60;cus_&#x60;), as returned when it was created or listed.
     # @param customer_patch [CustomerPatch] 
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :idempotency_key 
+    # @option opts [String] :idempotency_key Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
     # @return [Array<(CustomerResponse, Integer, Hash)>] CustomerResponse data, response status code and response headers
     def update_customer_with_http_info(customer_id, customer_patch, opts = {})
       if @api_client.config.debugging

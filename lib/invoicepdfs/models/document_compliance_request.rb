@@ -15,11 +15,12 @@ require 'time'
 
 module InvoicePDFs
   class DocumentComplianceRequest
+    # Which kind of document: `invoice`, `credit_note`, `debit_note`, `quote`, `receipt`, `proforma`, `purchase_order` or `delivery_note`. Types differ in title and labels, not in the shape of `data`.
     attr_accessor :document_type
 
     attr_accessor :data
 
-    # Which ruleset to hold the document to. Rulesets differ: a document valid under one can be rejected by another, so there is no default.
+    # Which ruleset to hold the document to, one of: `factur_x_en16931` (Factur-X / ZUGFeRD (EN 16931 profile)); `peppol_bis_billing_3` (Peppol BIS Billing 3.0); `xrechnung_ubl` (XRechnung 3.0 (UBL)); `xrechnung_cii` (XRechnung 3.0 (CII)). Rulesets differ: a document valid under one can be rejected by another, so there is no default. The XML syntax follows from it.
     attr_accessor :profile
 
     class EnumAttributeValidator

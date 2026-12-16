@@ -21,7 +21,7 @@ module InvoicePDFs
     end
     # Get Delivery
     # One email delivery by id — an email sent to a customer.  Not to be confused with `get_webhook_delivery`, which is an HTTP POST to one of your webhook endpoints.
-    # @param delivery_id [String] 
+    # @param delivery_id [String] The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.
     # @param [Hash] opts the optional parameters
     # @return [DeliveryResponse]
     def get_delivery(delivery_id, opts = {})
@@ -31,7 +31,7 @@ module InvoicePDFs
 
     # Get Delivery
     # One email delivery by id — an email sent to a customer.  Not to be confused with &#x60;get_webhook_delivery&#x60;, which is an HTTP POST to one of your webhook endpoints.
-    # @param delivery_id [String] 
+    # @param delivery_id [String] The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.
     # @param [Hash] opts the optional parameters
     # @return [Array<(DeliveryResponse, Integer, Hash)>] DeliveryResponse data, response status code and response headers
     def get_delivery_with_http_info(delivery_id, opts = {})
@@ -84,7 +84,7 @@ module InvoicePDFs
 
     # Retry Delivery
     # Queue a fresh delivery copying a failed one.  Returns 202 with the new delivery in `queued`. Transient failures are already retried automatically; this is for after those are exhausted.
-    # @param delivery_id [String] 
+    # @param delivery_id [String] The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.
     # @param [Hash] opts the optional parameters
     # @return [DeliveryResponse]
     def retry_delivery(delivery_id, opts = {})
@@ -94,7 +94,7 @@ module InvoicePDFs
 
     # Retry Delivery
     # Queue a fresh delivery copying a failed one.  Returns 202 with the new delivery in &#x60;queued&#x60;. Transient failures are already retried automatically; this is for after those are exhausted.
-    # @param delivery_id [String] 
+    # @param delivery_id [String] The delivery&#39;s &#x60;id&#x60;, from the list of deliveries.
     # @param [Hash] opts the optional parameters
     # @return [Array<(DeliveryResponse, Integer, Hash)>] DeliveryResponse data, response status code and response headers
     def retry_delivery_with_http_info(delivery_id, opts = {})

@@ -106,7 +106,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::TemplatesApi.new
-template_id = 'template_id_example' # String | 
+template_id = 'template_id_example' # String | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
 
 begin
   # Delete Template
@@ -138,7 +138,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **template_id** | **String** |  |  |
+| **template_id** | **String** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. |  |
 
 ### Return type
 
@@ -174,7 +174,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::TemplatesApi.new
-template_id = 'template_id_example' # String | 
+template_id = 'template_id_example' # String | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
 
 begin
   # Duplicate Template
@@ -207,7 +207,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **template_id** | **String** |  |  |
+| **template_id** | **String** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. |  |
 
 ### Return type
 
@@ -243,7 +243,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::TemplatesApi.new
-template_id = 'template_id_example' # String | 
+template_id = 'template_id_example' # String | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
 
 begin
   # Get Builtin Template
@@ -276,7 +276,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **template_id** | **String** |  |  |
+| **template_id** | **String** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. |  |
 
 ### Return type
 
@@ -312,7 +312,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::TemplatesApi.new
-template_id = 'template_id_example' # String | 
+template_id = 'template_id_example' # String | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
 
 begin
   # Get Custom Template
@@ -345,7 +345,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **template_id** | **String** |  |  |
+| **template_id** | **String** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. |  |
 
 ### Return type
 
@@ -381,7 +381,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::TemplatesApi.new
-template_id = 'template_id_example' # String | 
+template_id = 'template_id_example' # String | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
 
 begin
   # Get Template
@@ -414,7 +414,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **template_id** | **String** |  |  |
+| **template_id** | **String** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. |  |
 
 ### Return type
 
@@ -451,8 +451,8 @@ end
 
 api_instance = InvoicePDFs::TemplatesApi.new
 opts = {
-  limit: 56, # Integer | 
-  cursor: 'cursor_example' # String | 
+  limit: 56, # Integer | How many items to return in this page. Fewer come back on the last page.
+  cursor: 'cursor_example' # String | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
 }
 
 begin
@@ -486,8 +486,8 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **limit** | **Integer** |  | [optional][default to 50] |
-| **cursor** | **String** |  | [optional] |
+| **limit** | **Integer** | How many items to return in this page. Fewer come back on the last page. | [optional][default to 50] |
+| **cursor** | **String** | Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | [optional] |
 
 ### Return type
 
@@ -509,7 +509,7 @@ end
 
 List Templates
 
-The built-in templates every account can render with.  Your own designs are listed separately by `list_custom_templates`.
+List the built-in designs every account can render with.  Use it to find a valid template id before rendering — the `template_id` of `create_document_render` or `template.id` of `render_document`. Your own designs are listed separately by `list_custom_templates`.  Returns `data`, every built-in template with its `template_id` (such as `tpl_modern`) and `name`. There is no paging; the list is short.
 
 ### Examples
 
@@ -589,11 +589,11 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::TemplatesApi.new
-template_id = 'template_id_example' # String | 
-document_render_request = InvoicePDFs::DocumentRenderRequest.new({data: InvoicePDFs::DocumentInvoiceDataInput.new({invoice_number: 'INV-2026-001', issue_date: Date.parse('Mon Jul 20 00:00:00 UTC 2026'), currency: 'USD', seller: InvoicePDFs::DocumentPartyInput.new({name: 'Acme Corp'}), buyer: InvoicePDFs::DocumentPartyInput.new({name: 'Acme Corp'}), line_items: [InvoicePDFs::DocumentLineItemInput.new({name: 'Web Development', quantity: '2', unit_price: '150.00'})]}), template: InvoicePDFs::DocumentTemplateRef.new({id: 'id_example'})}) # DocumentRenderRequest | 
+template_id = 'template_id_example' # String | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
+document_render_request = InvoicePDFs::DocumentRenderRequest.new({data: InvoicePDFs::DocumentInvoiceDataInput.new({invoice_number: 'INV-2026-001', issue_date: Date.parse('Mon Jul 20 00:00:00 UTC 2026'), currency: 'USD', seller: InvoicePDFs::DocumentPartyInput.new({name: 'Acme Corp'}), buyer: InvoicePDFs::DocumentPartyInput.new({name: 'Acme Corp'}), line_items: [InvoicePDFs::DocumentLineItemInput.new({name: 'Web Development', quantity: '2', unit_price: '150.00'})]}), template: InvoicePDFs::DocumentTemplateRef.new({id: 'tpl_modern'})}) # DocumentRenderRequest | 
 opts = {
   version: 56, # Integer | Preview the config this version recorded rather than the template's current config. Only a custom (`ctpl_`) template has versions.
-  idempotency_key: 'idempotency_key_example' # String | 
+  idempotency_key: 'idempotency_key_example' # String | Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
 }
 
 begin
@@ -627,10 +627,10 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **template_id** | **String** |  |  |
+| **template_id** | **String** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. |  |
 | **document_render_request** | [**DocumentRenderRequest**](DocumentRenderRequest.md) |  |  |
 | **version** | **Integer** | Preview the config this version recorded rather than the template&#39;s current config. Only a custom (&#x60;ctpl_&#x60;) template has versions. | [optional] |
-| **idempotency_key** | **String** |  | [optional] |
+| **idempotency_key** | **String** | Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. | [optional] |
 
 ### Return type
 
@@ -666,7 +666,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::TemplatesApi.new
-template_id = 'template_id_example' # String | 
+template_id = 'template_id_example' # String | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
 
 begin
   # Publish Template
@@ -699,7 +699,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **template_id** | **String** |  |  |
+| **template_id** | **String** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. |  |
 
 ### Return type
 
@@ -735,7 +735,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::TemplatesApi.new
-template_id = 'template_id_example' # String | 
+template_id = 'template_id_example' # String | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
 template_patch_request = InvoicePDFs::TemplatePatchRequest.new # TemplatePatchRequest | 
 
 begin
@@ -769,7 +769,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **template_id** | **String** |  |  |
+| **template_id** | **String** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. |  |
 | **template_patch_request** | [**TemplatePatchRequest**](TemplatePatchRequest.md) |  |  |
 
 ### Return type

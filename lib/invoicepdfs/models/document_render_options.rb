@@ -16,10 +16,12 @@ require 'time'
 module InvoicePDFs
   # Render options for a document that is already stored.  For ``POST /documents/{id}/renders``. The stateless ``POST /documents/render`` takes the whole document inline instead.
   class DocumentRenderOptions
+    # Which design to print with: a built-in template such as `tpl_modern` or `tpl_classic`, or the `id` of a custom template.
     attr_accessor :template_id
 
     attr_accessor :template_version
 
+    # `LETTER` or `A4`.
     attr_accessor :page_size
 
     # How long the render stays downloadable, in seconds (1 minute to 7 days). It is also the lifetime of the signature in `download_url`, which is why it is bounded: an unbounded value meant an unbounded grant. A value below the floor used to be accepted and produced a render that had already expired.

@@ -15,16 +15,20 @@ require 'time'
 
 module InvoicePDFs
   class DeliverySendRequest
+    # Recipient email addresses. Not taken from the customer record, so pass the customer's email here.
     attr_accessor :to
 
+    # Addresses to copy.
     attr_accessor :cc
 
+    # Addresses to copy unseen.
     attr_accessor :bcc
 
     attr_accessor :subject
 
     attr_accessor :message
 
+    # Attach the document's most recent render as a PDF. True needs a render to exist already; false sends the email without one.
     attr_accessor :attach_pdf
 
     # Attribute mapping from ruby-style variable name to JSON key.

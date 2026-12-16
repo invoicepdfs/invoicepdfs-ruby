@@ -35,7 +35,7 @@ describe 'NumberingSequencesApi' do
   # unit tests for consume_sequence_number
   # Consume Sequence Number
   # Consume and return the next number, incrementing the counter.
-  # @param sequence_id 
+  # @param sequence_id The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.
   # @param [Hash] opts the optional parameters
   # @return [NumberingNextResponse]
   describe 'consume_sequence_number test' do
@@ -59,7 +59,7 @@ describe 'NumberingSequencesApi' do
   # unit tests for delete_sequence
   # Delete Sequence
   # Remove a numbering scheme.  Documents of that type then need their number supplied explicitly.
-  # @param sequence_id 
+  # @param sequence_id The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.
   # @param [Hash] opts the optional parameters
   # @return [SimpleBoolResponse]
   describe 'delete_sequence test' do
@@ -71,7 +71,7 @@ describe 'NumberingSequencesApi' do
   # unit tests for get_sequence
   # Get Sequence
   # One numbering sequence, including the number it will issue next.
-  # @param sequence_id 
+  # @param sequence_id The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.
   # @param [Hash] opts the optional parameters
   # @return [NumberingSequenceResponse]
   describe 'get_sequence test' do
@@ -84,8 +84,8 @@ describe 'NumberingSequencesApi' do
   # List Sequences
   # The numbering schemes that produce document numbers, newest first.  Each names the document type it numbers, so invoices and credit notes can run on separate counters.
   # @param [Hash] opts the optional parameters
-  # @option opts [Integer] :limit 
-  # @option opts [String] :cursor 
+  # @option opts [Integer] :limit How many items to return in this page. Fewer come back on the last page.
+  # @option opts [String] :cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
   # @return [NumberingSequencesListResponse]
   describe 'list_sequences test' do
     it 'should work' do
@@ -96,7 +96,7 @@ describe 'NumberingSequencesApi' do
   # unit tests for preview_sequence
   # Preview Sequence
   # Show the next number **without consuming it**.  Nothing is claimed, so calling this twice returns the same number and the number stays available. Use &#x60;consume_sequence_number&#x60; to take it.
-  # @param sequence_id 
+  # @param sequence_id The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.
   # @param [Hash] opts the optional parameters
   # @return [NumberingSequencePreviewResponse]
   describe 'preview_sequence test' do
@@ -108,7 +108,7 @@ describe 'NumberingSequencesApi' do
   # unit tests for update_sequence
   # Update Sequence
   # Change a numbering scheme.  Numbers already issued are not rewritten, so a change takes effect from the next document. Moving the counter backwards can collide with a number already used.
-  # @param sequence_id 
+  # @param sequence_id The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.
   # @param numbering_sequence_patch_request 
   # @param [Hash] opts the optional parameters
   # @return [NumberingSequenceResponse]

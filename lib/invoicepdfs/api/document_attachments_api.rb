@@ -21,7 +21,7 @@ module InvoicePDFs
     end
     # Create Document Attachment
     # Attach an already-uploaded file to a document.  Takes the `file_id` from `upload_file` rather than the bytes, so one upload can be attached to several documents.
-    # @param document_id [String] 
+    # @param document_id [String] The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param invoice_attachment_create_request [InvoiceAttachmentCreateRequest] 
     # @param [Hash] opts the optional parameters
     # @return [InvoiceAttachmentResponse]
@@ -32,7 +32,7 @@ module InvoicePDFs
 
     # Create Document Attachment
     # Attach an already-uploaded file to a document.  Takes the &#x60;file_id&#x60; from &#x60;upload_file&#x60; rather than the bytes, so one upload can be attached to several documents.
-    # @param document_id [String] 
+    # @param document_id [String] The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param invoice_attachment_create_request [InvoiceAttachmentCreateRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(InvoiceAttachmentResponse, Integer, Hash)>] InvoiceAttachmentResponse data, response status code and response headers
@@ -95,8 +95,8 @@ module InvoicePDFs
 
     # Delete Document Attachment
     # Detach a file from this document. The file itself is kept.
-    # @param document_id [String] 
-    # @param attachment_id [String] 
+    # @param document_id [String] The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
+    # @param attachment_id [String] The attachment&#39;s &#x60;id&#x60;, from the document&#39;s attachment list.
     # @param [Hash] opts the optional parameters
     # @return [SimpleBoolResponse]
     def delete_document_attachment(document_id, attachment_id, opts = {})
@@ -106,8 +106,8 @@ module InvoicePDFs
 
     # Delete Document Attachment
     # Detach a file from this document. The file itself is kept.
-    # @param document_id [String] 
-    # @param attachment_id [String] 
+    # @param document_id [String] The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
+    # @param attachment_id [String] The attachment&#39;s &#x60;id&#x60;, from the document&#39;s attachment list.
     # @param [Hash] opts the optional parameters
     # @return [Array<(SimpleBoolResponse, Integer, Hash)>] SimpleBoolResponse data, response status code and response headers
     def delete_document_attachment_with_http_info(document_id, attachment_id, opts = {})
@@ -164,7 +164,7 @@ module InvoicePDFs
 
     # List Document Attachments
     # Files attached to this document.
-    # @param document_id [String] 
+    # @param document_id [String] The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [InvoiceAttachmentsListResponse]
     def list_document_attachments(document_id, opts = {})
@@ -174,7 +174,7 @@ module InvoicePDFs
 
     # List Document Attachments
     # Files attached to this document.
-    # @param document_id [String] 
+    # @param document_id [String] The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [Array<(InvoiceAttachmentsListResponse, Integer, Hash)>] InvoiceAttachmentsListResponse data, response status code and response headers
     def list_document_attachments_with_http_info(document_id, opts = {})

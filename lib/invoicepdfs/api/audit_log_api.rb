@@ -21,7 +21,7 @@ module InvoicePDFs
     end
     # Get Audit Event
     # One audit event by id.
-    # @param audit_event_id [String] 
+    # @param audit_event_id [String] The audit event&#39;s &#x60;id&#x60;, from the audit event list.
     # @param [Hash] opts the optional parameters
     # @return [AuditEventResponse]
     def get_audit_event(audit_event_id, opts = {})
@@ -31,7 +31,7 @@ module InvoicePDFs
 
     # Get Audit Event
     # One audit event by id.
-    # @param audit_event_id [String] 
+    # @param audit_event_id [String] The audit event&#39;s &#x60;id&#x60;, from the audit event list.
     # @param [Hash] opts the optional parameters
     # @return [Array<(AuditEventResponse, Integer, Hash)>] AuditEventResponse data, response status code and response headers
     def get_audit_event_with_http_info(audit_event_id, opts = {})
@@ -85,11 +85,11 @@ module InvoicePDFs
     # List Audit Events
     # Who changed what on this account, newest first.  Filter by `action`, `resource_type` and `resource_id` to follow a single object's history.
     # @param [Hash] opts the optional parameters
-    # @option opts [Integer] :limit  (default to 50)
-    # @option opts [String] :cursor 
-    # @option opts [String] :action 
-    # @option opts [String] :resource_type 
-    # @option opts [String] :resource_id 
+    # @option opts [Integer] :limit How many items to return in this page. Fewer come back on the last page. (default to 50)
+    # @option opts [String] :cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
+    # @option opts [String] :action Only events with this action, such as &#x60;customer.created&#x60; or &#x60;api_key.revoked&#x60;.
+    # @option opts [String] :resource_type Only events about this kind of object, such as &#x60;customer&#x60;.
+    # @option opts [String] :resource_id Only events about the object with this &#x60;id&#x60;.
     # @return [AuditEventsListResponse]
     def list_audit_events(opts = {})
       data, _status_code, _headers = list_audit_events_with_http_info(opts)
@@ -99,11 +99,11 @@ module InvoicePDFs
     # List Audit Events
     # Who changed what on this account, newest first.  Filter by &#x60;action&#x60;, &#x60;resource_type&#x60; and &#x60;resource_id&#x60; to follow a single object&#39;s history.
     # @param [Hash] opts the optional parameters
-    # @option opts [Integer] :limit  (default to 50)
-    # @option opts [String] :cursor 
-    # @option opts [String] :action 
-    # @option opts [String] :resource_type 
-    # @option opts [String] :resource_id 
+    # @option opts [Integer] :limit How many items to return in this page. Fewer come back on the last page. (default to 50)
+    # @option opts [String] :cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
+    # @option opts [String] :action Only events with this action, such as &#x60;customer.created&#x60; or &#x60;api_key.revoked&#x60;.
+    # @option opts [String] :resource_type Only events about this kind of object, such as &#x60;customer&#x60;.
+    # @option opts [String] :resource_id Only events about the object with this &#x60;id&#x60;.
     # @return [Array<(AuditEventsListResponse, Integer, Hash)>] AuditEventsListResponse data, response status code and response headers
     def list_audit_events_with_http_info(opts = {})
       if @api_client.config.debugging
