@@ -75,7 +75,7 @@ describe 'RecurringInvoicesApi' do
   # @param [Hash] opts the optional parameters
   # @option opts [Integer] :limit How many items to return in this page. Fewer come back on the last page.
   # @option opts [String] :cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
-  # @return [InvoicesListResponse]
+  # @return [DocumentsListResponse]
   describe 'list_generated_invoices test' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/

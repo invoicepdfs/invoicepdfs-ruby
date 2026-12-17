@@ -219,7 +219,7 @@ module InvoicePDFs
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :limit How many items to return in this page. Fewer come back on the last page. (default to 50)
     # @option opts [String] :cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
-    # @return [InvoicesListResponse]
+    # @return [DocumentsListResponse]
     def list_generated_invoices(recurring_id, opts = {})
       data, _status_code, _headers = list_generated_invoices_with_http_info(recurring_id, opts)
       data
@@ -231,7 +231,7 @@ module InvoicePDFs
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :limit How many items to return in this page. Fewer come back on the last page. (default to 50)
     # @option opts [String] :cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
-    # @return [Array<(InvoicesListResponse, Integer, Hash)>] InvoicesListResponse data, response status code and response headers
+    # @return [Array<(DocumentsListResponse, Integer, Hash)>] DocumentsListResponse data, response status code and response headers
     def list_generated_invoices_with_http_info(recurring_id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: RecurringInvoicesApi.list_generated_invoices ...'
@@ -268,7 +268,7 @@ module InvoicePDFs
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type] || 'InvoicesListResponse'
+      return_type = opts[:debug_return_type] || 'DocumentsListResponse'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['HTTPBearer']

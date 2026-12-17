@@ -223,7 +223,7 @@ end
 
 ## list_generated_invoices
 
-> <InvoicesListResponse> list_generated_invoices(recurring_id, opts)
+> <DocumentsListResponse> list_generated_invoices(recurring_id, opts)
 
 List Generated Invoices
 
@@ -260,7 +260,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<InvoicesListResponse>, Integer, Hash)> list_generated_invoices_with_http_info(recurring_id, opts)
+> <Array(<DocumentsListResponse>, Integer, Hash)> list_generated_invoices_with_http_info(recurring_id, opts)
 
 ```ruby
 begin
@@ -268,7 +268,7 @@ begin
   data, status_code, headers = api_instance.list_generated_invoices_with_http_info(recurring_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <InvoicesListResponse>
+  p data # => <DocumentsListResponse>
 rescue InvoicePDFs::ApiError => e
   puts "Error when calling RecurringInvoicesApi->list_generated_invoices_with_http_info: #{e}"
 end
@@ -284,7 +284,7 @@ end
 
 ### Return type
 
-[**InvoicesListResponse**](InvoicesListResponse.md)
+[**DocumentsListResponse**](DocumentsListResponse.md)
 
 ### Authorization
 
