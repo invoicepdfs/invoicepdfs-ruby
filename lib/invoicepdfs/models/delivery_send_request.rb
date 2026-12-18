@@ -15,7 +15,7 @@ require 'time'
 
 module InvoicePDFs
   class DeliverySendRequest
-    # Recipient email addresses. Not taken from the customer record, so pass the customer's email here.
+    # Recipient email addresses. Not taken from the customer record, so pass the customer's email here. `to`, `cc` and `bcc` together hold at most 10 addresses.
     attr_accessor :to
 
     # Addresses to copy.
@@ -127,6 +127,18 @@ module InvoicePDFs
         invalid_properties.push('invalid value for "to", to cannot be nil.')
       end
 
+      if @to.length < 1
+        invalid_properties.push('invalid value for "to", number of items must be greater than or equal to 1.')
+      end
+
+      if !@subject.nil? && @subject.to_s.length > 200
+        invalid_properties.push('invalid value for "subject", the character length must be smaller than or equal to 200.')
+      end
+
+      if !@message.nil? && @message.to_s.length > 5000
+        invalid_properties.push('invalid value for "message", the character length must be smaller than or equal to 5000.')
+      end
+
       invalid_properties
     end
 
@@ -135,7 +147,44 @@ module InvoicePDFs
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
       return false if @to.nil?
+      return false if @to.length < 1
+      return false if !@subject.nil? && @subject.to_s.length > 200
+      return false if !@message.nil? && @message.to_s.length > 5000
       true
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] to Value to be assigned
+    def to=(to)
+      if to.nil?
+        fail ArgumentError, 'to cannot be nil'
+      end
+
+      if to.length < 1
+        fail ArgumentError, 'invalid value for "to", number of items must be greater than or equal to 1.'
+      end
+
+      @to = to
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] subject Value to be assigned
+    def subject=(subject)
+      if !subject.nil? && subject.to_s.length > 200
+        fail ArgumentError, 'invalid value for "subject", the character length must be smaller than or equal to 200.'
+      end
+
+      @subject = subject
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] message Value to be assigned
+    def message=(message)
+      if !message.nil? && message.to_s.length > 5000
+        fail ArgumentError, 'invalid value for "message", the character length must be smaller than or equal to 5000.'
+      end
+
+      @message = message
     end
 
     # Checks equality by comparing each attribute.
