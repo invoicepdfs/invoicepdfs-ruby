@@ -1025,7 +1025,7 @@ end
 
 Restore Document
 
-Bring an archived document back to `finalized`.
+Bring an archived document back to the status it was archived from.  A voided document comes back `void` and a paid one `paid`: archiving files a document away, it does not change what happened to it.
 
 ### Examples
 

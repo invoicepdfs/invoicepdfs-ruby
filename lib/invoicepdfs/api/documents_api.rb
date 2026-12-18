@@ -965,7 +965,7 @@ module InvoicePDFs
     end
 
     # Restore Document
-    # Bring an archived document back to `finalized`.
+    # Bring an archived document back to the status it was archived from.  A voided document comes back `void` and a paid one `paid`: archiving files a document away, it does not change what happened to it.
     # @param document_id [String] The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [DocumentResponse]
@@ -975,7 +975,7 @@ module InvoicePDFs
     end
 
     # Restore Document
-    # Bring an archived document back to &#x60;finalized&#x60;.
+    # Bring an archived document back to the status it was archived from.  A voided document comes back &#x60;void&#x60; and a paid one &#x60;paid&#x60;: archiving files a document away, it does not change what happened to it.
     # @param document_id [String] The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [Array<(DocumentResponse, Integer, Hash)>] DocumentResponse data, response status code and response headers
