@@ -15,6 +15,7 @@ require 'time'
 
 module InvoicePDFs
   class WebhookEndpointCreateRequest
+    # A public https:// URL. Private and local addresses are refused.
     attr_accessor :url
 
     attr_accessor :description
