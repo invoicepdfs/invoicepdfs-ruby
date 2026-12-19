@@ -15,10 +15,10 @@ require 'time'
 
 module InvoicePDFs
   class PaymentCreateRequest
-    # The amount received, as a decimal string in major units such as `53.10`. Its currency is always the invoice's, so none is sent.
+    # The amount received, as a decimal string in major units such as `53.10`: greater than zero, with at most two decimal places, the precision every document amount is calculated in. Anything else is refused with 422. Stored with two decimal places (`53.1` reads back as `53.10`). Its currency is always the invoice's, so none is sent. Recorded for your reference: the invoice's status and balance are not changed by it.
     attr_accessor :amount
 
-    # When the payment was received, as an ISO 8601 date-time. Send it in UTC: a UTC offset is dropped rather than converted.
+    # When the payment was received, as an ISO 8601 date-time. A UTC offset is honoured: `18:30:00+02:00` is stored and returned as `16:30:00Z`. A date-time without an offset is taken as UTC.
     attr_accessor :paid_at
 
     attr_accessor :method

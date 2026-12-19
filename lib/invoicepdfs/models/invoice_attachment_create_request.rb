@@ -15,7 +15,7 @@ require 'time'
 
 module InvoicePDFs
   class InvoiceAttachmentCreateRequest
-    # The `id` of a file already uploaded to this account (starts `fil_`). The attachment is a record kept with the document; the file is not added to its PDF or to emails.
+    # The `id` of a file already uploaded to this account (starts `fil_`). The file is attached to every email the document is sent in, after the PDF, as it is when the email goes out. It is not added to the PDF itself. A document's attachments may total at most 20 MB, or sending it is refused with 422.
     attr_accessor :file_id
 
     attr_accessor :label

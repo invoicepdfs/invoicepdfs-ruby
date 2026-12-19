@@ -17,6 +17,7 @@ module InvoicePDFs
   class BatchOutputOptions
     attr_accessor :format
 
+    # Must be false: combining the PDFs into one file is not supported, and true is refused with 422. Each item is its own PDF in the batch's ZIP.
     attr_accessor :combine
 
     attr_accessor :archive_format

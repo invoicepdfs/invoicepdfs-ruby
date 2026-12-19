@@ -20,7 +20,7 @@ module InvoicePDFs
 
     attr_accessor :description
 
-    # Event types this endpoint receives, or `*` for all of them. Valid names: `document.created`, `document.finalized`, `document.sent`, `document.paid`, `document.unpaid`, `document.voided`, `document.archived`, `document.restored`, `render.queued`, `render.completed`, `render.failed`, `batch.completed`, `batch.failed`, `delivery.sent`, `delivery.failed`, `recurring_invoice.invoice_generated`. An unknown name is refused with 422. Names from before the current list are accepted and stored as their current form (`invoice.paid` becomes `document.paid`, `document.void` becomes `document.voided`). Replaces the stored list whole.
+    # Event types this endpoint receives, or `*` for all of them. Valid names: `document.created`, `document.finalized`, `document.sent`, `document.paid`, `document.unpaid`, `document.voided`, `document.archived`, `document.restored`, `render.queued`, `render.completed`, `render.failed`, `batch.completed`, `batch.failed`, `delivery.sent`, `delivery.failed`, `recurring_invoice.invoice_generated`. At least one is required: an empty list, an endpoint that would never receive anything, is refused with 422, as is an unknown name. To stop deliveries for a while, set `is_active` to false. Names from before the current list are accepted and stored as their current form (`invoice.paid` becomes `document.paid`, `document.void` becomes `document.voided`). Replaces the stored list whole.
     attr_accessor :events
 
     # false stops new events being delivered here while keeping the endpoint and its history; true resumes.
@@ -97,6 +97,10 @@ module InvoicePDFs
     def list_invalid_properties
       warn '[DEPRECATED] the `list_invalid_properties` method is obsolete'
       invalid_properties = Array.new
+      if !@events.nil? && @events.length < 1
+        invalid_properties.push('invalid value for "events", number of items must be greater than or equal to 1.')
+      end
+
       invalid_properties
     end
 
@@ -104,7 +108,22 @@ module InvoicePDFs
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
+      return false if !@events.nil? && @events.length < 1
       true
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] events Value to be assigned
+    def events=(events)
+      if events.nil?
+        fail ArgumentError, 'events cannot be nil'
+      end
+
+      if events.length < 1
+        fail ArgumentError, 'invalid value for "events", number of items must be greater than or equal to 1.'
+      end
+
+      @events = events
     end
 
     # Checks equality by comparing each attribute.

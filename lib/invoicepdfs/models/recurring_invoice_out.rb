@@ -19,6 +19,8 @@ module InvoicePDFs
 
     attr_accessor :status
 
+    attr_accessor :status_reason
+
     attr_accessor :business_profile_id
 
     attr_accessor :customer_id
@@ -70,6 +72,7 @@ module InvoicePDFs
       {
         :'id' => :'id',
         :'status' => :'status',
+        :'status_reason' => :'status_reason',
         :'business_profile_id' => :'business_profile_id',
         :'customer_id' => :'customer_id',
         :'frequency' => :'frequency',
@@ -95,6 +98,7 @@ module InvoicePDFs
       {
         :'id' => :'String',
         :'status' => :'RecurringInvoiceStatus',
+        :'status_reason' => :'String',
         :'business_profile_id' => :'String',
         :'customer_id' => :'String',
         :'frequency' => :'String',
@@ -113,6 +117,7 @@ module InvoicePDFs
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'status_reason',
         :'next_occurrence_date',
         :'end_date',
         :'max_occurrences',
@@ -145,6 +150,10 @@ module InvoicePDFs
         self.status = attributes[:'status']
       else
         self.status = nil
+      end
+
+      if attributes.key?(:'status_reason')
+        self.status_reason = attributes[:'status_reason']
       end
 
       if attributes.key?(:'business_profile_id')
@@ -292,6 +301,7 @@ module InvoicePDFs
       self.class == o.class &&
           id == o.id &&
           status == o.status &&
+          status_reason == o.status_reason &&
           business_profile_id == o.business_profile_id &&
           customer_id == o.customer_id &&
           frequency == o.frequency &&
@@ -315,7 +325,7 @@ module InvoicePDFs
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, status, business_profile_id, customer_id, frequency, interval, next_occurrence_date, end_date, occurrences_created, max_occurrences, numbering_sequence_id, auto_finalize, created_at, updated_at].hash
+      [id, status, status_reason, business_profile_id, customer_id, frequency, interval, next_occurrence_date, end_date, occurrences_created, max_occurrences, numbering_sequence_id, auto_finalize, created_at, updated_at].hash
     end
 
     # Builds the object from hash

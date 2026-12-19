@@ -20,7 +20,7 @@ module InvoicePDFs
 
     attr_accessor :description
 
-    # Event types this endpoint receives, or `*` for all of them. Valid names: `document.created`, `document.finalized`, `document.sent`, `document.paid`, `document.unpaid`, `document.voided`, `document.archived`, `document.restored`, `render.queued`, `render.completed`, `render.failed`, `batch.completed`, `batch.failed`, `delivery.sent`, `delivery.failed`, `recurring_invoice.invoice_generated`. An unknown name is refused with 422. Names from before the current list are accepted and stored as their current form (`invoice.paid` becomes `document.paid`, `document.void` becomes `document.voided`).
+    # Event types this endpoint receives, or `*` for all of them. Valid names: `document.created`, `document.finalized`, `document.sent`, `document.paid`, `document.unpaid`, `document.voided`, `document.archived`, `document.restored`, `render.queued`, `render.completed`, `render.failed`, `batch.completed`, `batch.failed`, `delivery.sent`, `delivery.failed`, `recurring_invoice.invoice_generated`. At least one is required: an empty list, an endpoint that would never receive anything, is refused with 422, as is an unknown name. To stop deliveries for a while, set `is_active` to false. Names from before the current list are accepted and stored as their current form (`invoice.paid` becomes `document.paid`, `document.void` becomes `document.voided`).
     attr_accessor :events
 
     # Attribute mapping from ruby-style variable name to JSON key.
@@ -100,6 +100,10 @@ module InvoicePDFs
         invalid_properties.push('invalid value for "events", events cannot be nil.')
       end
 
+      if @events.length < 1
+        invalid_properties.push('invalid value for "events", number of items must be greater than or equal to 1.')
+      end
+
       invalid_properties
     end
 
@@ -109,7 +113,22 @@ module InvoicePDFs
       warn '[DEPRECATED] the `valid?` method is obsolete'
       return false if @url.nil?
       return false if @events.nil?
+      return false if @events.length < 1
       true
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] events Value to be assigned
+    def events=(events)
+      if events.nil?
+        fail ArgumentError, 'events cannot be nil'
+      end
+
+      if events.length < 1
+        fail ArgumentError, 'invalid value for "events", number of items must be greater than or equal to 1.'
+      end
+
+      @events = events
     end
 
     # Checks equality by comparing each attribute.

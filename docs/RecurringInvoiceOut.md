@@ -6,6 +6,7 @@
 | ---- | ---- | ----------- | ----- |
 | **id** | **String** |  |  |
 | **status** | [**RecurringInvoiceStatus**](RecurringInvoiceStatus.md) |  |  |
+| **status_reason** | **String** |  | [optional] |
 | **business_profile_id** | **String** |  |  |
 | **customer_id** | **String** |  |  |
 | **frequency** | **String** |  |  |
@@ -27,6 +28,7 @@ require 'invoicepdfs'
 instance = InvoicePDFs::RecurringInvoiceOut.new(
   id: null,
   status: null,
+  status_reason: null,
   business_profile_id: null,
   customer_id: null,
   frequency: null,

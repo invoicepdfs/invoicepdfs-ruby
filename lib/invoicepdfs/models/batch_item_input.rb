@@ -19,7 +19,7 @@ module InvoicePDFs
 
     attr_accessor :document_type
 
-    # Document data payload
+    # The whole document inline, the same object `data` is when rendering one document: `invoice_number`, `issue_date`, `currency`, the `seller` and `buyer`, and `line_items`. Checked when the batch is submitted; an invalid item refuses the whole batch with 422.
     attr_accessor :data
 
     class EnumAttributeValidator

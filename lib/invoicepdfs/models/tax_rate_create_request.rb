@@ -18,7 +18,7 @@ module InvoicePDFs
     # The tax name a document line takes from this rate unless the line gives its own, such as `UK VAT 20%`.
     attr_accessor :name
 
-    # The rate as a percent in a decimal string: `20` is 20% and `8.375` is 8.375%, never `0.2`. A line that states its own rate uses that instead.
+    # The rate as a percent in a decimal string: `20` is 20% and `8.375` is 8.375%, never `0.2`. Must be a finite number, zero or more, or it is refused with 422 here, by the same rule a document's calculation applies. A line that states its own rate uses that instead.
     attr_accessor :rate
 
     # Whether the rate is already inside the unit price (true) or added on top of it (false). A line that states its own rate decides this itself.
