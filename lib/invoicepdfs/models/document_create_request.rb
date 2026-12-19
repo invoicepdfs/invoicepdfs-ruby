@@ -18,7 +18,6 @@ module InvoicePDFs
     # Which kind of document: `invoice`, `credit_note`, `debit_note`, `quote`, `receipt`, `proforma`, `purchase_order` or `delivery_note`. Types differ in title, numbering and lifecycle, not in the shape of the data.
     attr_accessor :document_type
 
-    # The document number as printed, such as `INV-2026-001`. Unique within your account: a number another document already holds is refused with 409.
     attr_accessor :number
 
     # The date the document is issued, `YYYY-MM-DD`.
@@ -160,6 +159,7 @@ module InvoicePDFs
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'number',
         :'due_date',
         :'locale',
         :'source_document_id',
@@ -198,8 +198,6 @@ module InvoicePDFs
 
       if attributes.key?(:'number')
         self.number = attributes[:'number']
-      else
-        self.number = nil
       end
 
       if attributes.key?(:'issue_date')
@@ -312,10 +310,6 @@ module InvoicePDFs
     def list_invalid_properties
       warn '[DEPRECATED] the `list_invalid_properties` method is obsolete'
       invalid_properties = Array.new
-      if @number.nil?
-        invalid_properties.push('invalid value for "number", number cannot be nil.')
-      end
-
       if @issue_date.nil?
         invalid_properties.push('invalid value for "issue_date", issue_date cannot be nil.')
       end
@@ -353,7 +347,6 @@ module InvoicePDFs
       warn '[DEPRECATED] the `valid?` method is obsolete'
       document_type_validator = EnumAttributeValidator.new('String', ["invoice", "credit_note", "debit_note", "quote", "receipt", "proforma", "purchase_order", "delivery_note"])
       return false unless document_type_validator.valid?(@document_type)
-      return false if @number.nil?
       return false if @issue_date.nil?
       return false if @currency.nil?
       return false if @currency.to_s.length > 3

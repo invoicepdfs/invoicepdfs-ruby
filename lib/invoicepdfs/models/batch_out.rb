@@ -37,6 +37,10 @@ module InvoicePDFs
 
     attr_accessor :completed_at
 
+    attr_accessor :download_url
+
+    attr_accessor :expires_at
+
     class EnumAttributeValidator
       attr_reader :datatype
       attr_reader :allowable_values
@@ -72,7 +76,9 @@ module InvoicePDFs
         :'failed_items' => :'failed_items',
         :'created_at' => :'created_at',
         :'updated_at' => :'updated_at',
-        :'completed_at' => :'completed_at'
+        :'completed_at' => :'completed_at',
+        :'download_url' => :'download_url',
+        :'expires_at' => :'expires_at'
       }
     end
 
@@ -94,7 +100,9 @@ module InvoicePDFs
         :'failed_items' => :'Integer',
         :'created_at' => :'String',
         :'updated_at' => :'String',
-        :'completed_at' => :'String'
+        :'completed_at' => :'String',
+        :'download_url' => :'String',
+        :'expires_at' => :'String'
       }
     end
 
@@ -102,7 +110,9 @@ module InvoicePDFs
     def self.openapi_nullable
       Set.new([
         :'template_version',
-        :'completed_at'
+        :'completed_at',
+        :'download_url',
+        :'expires_at'
       ])
     end
 
@@ -182,6 +192,14 @@ module InvoicePDFs
       if attributes.key?(:'completed_at')
         self.completed_at = attributes[:'completed_at']
       end
+
+      if attributes.key?(:'download_url')
+        self.download_url = attributes[:'download_url']
+      end
+
+      if attributes.key?(:'expires_at')
+        self.expires_at = attributes[:'expires_at']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -259,7 +277,9 @@ module InvoicePDFs
           failed_items == o.failed_items &&
           created_at == o.created_at &&
           updated_at == o.updated_at &&
-          completed_at == o.completed_at
+          completed_at == o.completed_at &&
+          download_url == o.download_url &&
+          expires_at == o.expires_at
     end
 
     # @see the `==` method
@@ -271,7 +291,7 @@ module InvoicePDFs
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, status, operation, template_id, template_version, total_items, completed_items, failed_items, created_at, updated_at, completed_at].hash
+      [id, status, operation, template_id, template_version, total_items, completed_items, failed_items, created_at, updated_at, completed_at, download_url, expires_at].hash
     end
 
     # Builds the object from hash

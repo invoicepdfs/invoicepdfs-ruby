@@ -32,7 +32,7 @@ module InvoicePDFs
     # Attribute type mapping.
     def self.openapi_types
       {
-        :'data' => :'Hash<String, Object>'
+        :'data' => :'WebhookSecretOut'
       }
     end
 
@@ -58,9 +58,7 @@ module InvoicePDFs
       }
 
       if attributes.key?(:'data')
-        if (value = attributes[:'data']).is_a?(Hash)
-          self.data = value
-        end
+        self.data = attributes[:'data']
       else
         self.data = nil
       end

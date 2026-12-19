@@ -218,6 +218,7 @@ module InvoicePDFs
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :limit How many items to return in this page. Fewer come back on the last page. (default to 50)
     # @option opts [String] :cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
+    # @option opts [String] :search Only tax rates whose name or jurisdiction contains this text, ignoring case — &#x60;vat&#x60; finds &#x60;UK VAT 20%&#x60;. Omit it to list every rate.
     # @return [TaxRatesListResponse]
     def list_tax_rates(opts = {})
       data, _status_code, _headers = list_tax_rates_with_http_info(opts)
@@ -229,6 +230,7 @@ module InvoicePDFs
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :limit How many items to return in this page. Fewer come back on the last page. (default to 50)
     # @option opts [String] :cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
+    # @option opts [String] :search Only tax rates whose name or jurisdiction contains this text, ignoring case — &#x60;vat&#x60; finds &#x60;UK VAT 20%&#x60;. Omit it to list every rate.
     # @return [Array<(TaxRatesListResponse, Integer, Hash)>] TaxRatesListResponse data, response status code and response headers
     def list_tax_rates_with_http_info(opts = {})
       if @api_client.config.debugging
@@ -242,6 +244,10 @@ module InvoicePDFs
         fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling TaxRatesApi.list_tax_rates, must be greater than or equal to 1.'
       end
 
+      if @api_client.config.client_side_validation && !opts[:'search'].nil? && opts[:'search'].to_s.length > 200
+        fail ArgumentError, 'invalid value for "opts[:"search"]" when calling TaxRatesApi.list_tax_rates, the character length must be smaller than or equal to 200.'
+      end
+
       # resource path
       local_var_path = '/api/v1/tax-rates'
 
@@ -249,6 +255,7 @@ module InvoicePDFs
       query_params = opts[:query_params] || {}
       query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
       query_params[:'cursor'] = opts[:'cursor'] if !opts[:'cursor'].nil?
+      query_params[:'search'] = opts[:'search'] if !opts[:'search'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}

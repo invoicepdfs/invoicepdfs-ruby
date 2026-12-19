@@ -32,6 +32,33 @@ module InvoicePDFs
 
     attr_accessor :secret
 
+    # Where the signing secret is: `response` — in `secret`, above; `dashboard` — withheld from a connector sign-in, and shown by rotating the secret on the dashboard's Webhooks page; `api_key` — withheld, and obtained by rotating it with an API key.
+    attr_accessor :secret_delivery
+
+    attr_accessor :secret_note
+
+    class EnumAttributeValidator
+      attr_reader :datatype
+      attr_reader :allowable_values
+
+      def initialize(datatype, allowable_values)
+        @allowable_values = allowable_values.map do |value|
+          case datatype.to_s
+          when /Integer/i
+            value.to_i
+          when /Float/i
+            value.to_f
+          else
+            value
+          end
+        end
+      end
+
+      def valid?(value)
+        !value || allowable_values.include?(value)
+      end
+    end
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -42,7 +69,9 @@ module InvoicePDFs
         :'is_active' => :'is_active',
         :'created_at' => :'created_at',
         :'updated_at' => :'updated_at',
-        :'secret' => :'secret'
+        :'secret' => :'secret',
+        :'secret_delivery' => :'secret_delivery',
+        :'secret_note' => :'secret_note'
       }
     end
 
@@ -61,7 +90,9 @@ module InvoicePDFs
         :'is_active' => :'Boolean',
         :'created_at' => :'String',
         :'updated_at' => :'String',
-        :'secret' => :'String'
+        :'secret' => :'String',
+        :'secret_delivery' => :'String',
+        :'secret_note' => :'String'
       }
     end
 
@@ -69,6 +100,8 @@ module InvoicePDFs
     def self.openapi_nullable
       Set.new([
         :'description',
+        :'secret',
+        :'secret_note'
       ])
     end
 
@@ -134,6 +167,16 @@ module InvoicePDFs
       else
         self.secret = nil
       end
+
+      if attributes.key?(:'secret_delivery')
+        self.secret_delivery = attributes[:'secret_delivery']
+      else
+        self.secret_delivery = 'response'
+      end
+
+      if attributes.key?(:'secret_note')
+        self.secret_note = attributes[:'secret_note']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -165,10 +208,6 @@ module InvoicePDFs
         invalid_properties.push('invalid value for "updated_at", updated_at cannot be nil.')
       end
 
-      if @secret.nil?
-        invalid_properties.push('invalid value for "secret", secret cannot be nil.')
-      end
-
       invalid_properties
     end
 
@@ -182,8 +221,19 @@ module InvoicePDFs
       return false if @is_active.nil?
       return false if @created_at.nil?
       return false if @updated_at.nil?
-      return false if @secret.nil?
+      secret_delivery_validator = EnumAttributeValidator.new('String', ["response", "dashboard", "api_key"])
+      return false unless secret_delivery_validator.valid?(@secret_delivery)
       true
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] secret_delivery Object to be assigned
+    def secret_delivery=(secret_delivery)
+      validator = EnumAttributeValidator.new('String', ["response", "dashboard", "api_key"])
+      unless validator.valid?(secret_delivery)
+        fail ArgumentError, "invalid value for \"secret_delivery\", must be one of #{validator.allowable_values}."
+      end
+      @secret_delivery = secret_delivery
     end
 
     # Checks equality by comparing each attribute.
@@ -198,7 +248,9 @@ module InvoicePDFs
           is_active == o.is_active &&
           created_at == o.created_at &&
           updated_at == o.updated_at &&
-          secret == o.secret
+          secret == o.secret &&
+          secret_delivery == o.secret_delivery &&
+          secret_note == o.secret_note
     end
 
     # @see the `==` method
@@ -210,7 +262,7 @@ module InvoicePDFs
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, url, description, events, is_active, created_at, updated_at, secret].hash
+      [id, url, description, events, is_active, created_at, updated_at, secret, secret_delivery, secret_note].hash
     end
 
     # Builds the object from hash

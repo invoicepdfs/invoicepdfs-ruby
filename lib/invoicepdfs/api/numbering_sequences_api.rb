@@ -20,7 +20,7 @@ module InvoicePDFs
       @api_client = api_client
     end
     # Consume Sequence Number
-    # Consume and return the next number, incrementing the counter.
+    # Consume and return the next number, incrementing the counter.  The sequence row is locked while the number is taken, so concurrent calls each get a different number.
     # @param sequence_id [String] The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [NumberingNextResponse]
@@ -30,7 +30,7 @@ module InvoicePDFs
     end
 
     # Consume Sequence Number
-    # Consume and return the next number, incrementing the counter.
+    # Consume and return the next number, incrementing the counter.  The sequence row is locked while the number is taken, so concurrent calls each get a different number.
     # @param sequence_id [String] The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param [Hash] opts the optional parameters
     # @return [Array<(NumberingNextResponse, Integer, Hash)>] NumberingNextResponse data, response status code and response headers

@@ -152,11 +152,11 @@ end
 
 ## download_batch
 
-> File download_batch(batch_id)
+> File download_batch(batch_id, opts)
 
 Download Batch
 
-Every completed render in the batch, as a ZIP.  `409` until the batch is `completed`. Items that failed are simply absent, so check `failed_items` rather than counting files.
+Every completed render in the batch, as a ZIP, by signature or by API key.  `409` until the batch is `completed`. Items that failed are simply absent, so check `failed_items` rather than counting files. The signed `download_url` on a completed batch reaches this without an API key; as with a render, the signature is checked before the batch is looked up, so a forged link cannot tell a real batch id from an invented one.
 
 ### Examples
 
@@ -171,10 +171,13 @@ end
 
 api_instance = InvoicePDFs::BatchesApi.new
 batch_id = 'batch_id_example' # String | The batch's `id`, as returned when the batch was submitted.
+opts = {
+  token: 'token_example' # String | The signature from this batch's `download_url`. Present it and no API key is needed — that is what makes the URL a link. Omit it and the request authenticates normally.
+}
 
 begin
   # Download Batch
-  result = api_instance.download_batch(batch_id)
+  result = api_instance.download_batch(batch_id, opts)
   p result
 rescue InvoicePDFs::ApiError => e
   puts "Error when calling BatchesApi->download_batch: #{e}"
@@ -185,12 +188,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(File, Integer, Hash)> download_batch_with_http_info(batch_id)
+> <Array(File, Integer, Hash)> download_batch_with_http_info(batch_id, opts)
 
 ```ruby
 begin
   # Download Batch
-  data, status_code, headers = api_instance.download_batch_with_http_info(batch_id)
+  data, status_code, headers = api_instance.download_batch_with_http_info(batch_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => File
@@ -204,6 +207,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **batch_id** | **String** | The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted. |  |
+| **token** | **String** | The signature from this batch&#39;s &#x60;download_url&#x60;. Present it and no API key is needed — that is what makes the URL a link. Omit it and the request authenticates normally. | [optional] |
 
 ### Return type
 
@@ -225,7 +229,7 @@ end
 
 Get Batch
 
-A batch's status and its per-item counts.  The poll surface: `total_items`, `completed_items` and `failed_items` say how far it has got without listing every item.
+A batch's status and its per-item counts.  The poll surface: `total_items`, `completed_items` and `failed_items` say how far it has got without listing every item. Once `completed`, `download_url` is a signed link to the ZIP of its PDFs that needs no API key — something to hand to a person — valid until `expires_at`.
 
 ### Examples
 

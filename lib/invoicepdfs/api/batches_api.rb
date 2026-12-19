@@ -151,9 +151,10 @@ module InvoicePDFs
     end
 
     # Download Batch
-    # Every completed render in the batch, as a ZIP.  `409` until the batch is `completed`. Items that failed are simply absent, so check `failed_items` rather than counting files.
+    # Every completed render in the batch, as a ZIP, by signature or by API key.  `409` until the batch is `completed`. Items that failed are simply absent, so check `failed_items` rather than counting files. The signed `download_url` on a completed batch reaches this without an API key; as with a render, the signature is checked before the batch is looked up, so a forged link cannot tell a real batch id from an invented one.
     # @param batch_id [String] The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted.
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :token The signature from this batch&#39;s &#x60;download_url&#x60;. Present it and no API key is needed — that is what makes the URL a link. Omit it and the request authenticates normally.
     # @return [File]
     def download_batch(batch_id, opts = {})
       data, _status_code, _headers = download_batch_with_http_info(batch_id, opts)
@@ -161,9 +162,10 @@ module InvoicePDFs
     end
 
     # Download Batch
-    # Every completed render in the batch, as a ZIP.  &#x60;409&#x60; until the batch is &#x60;completed&#x60;. Items that failed are simply absent, so check &#x60;failed_items&#x60; rather than counting files.
+    # Every completed render in the batch, as a ZIP, by signature or by API key.  &#x60;409&#x60; until the batch is &#x60;completed&#x60;. Items that failed are simply absent, so check &#x60;failed_items&#x60; rather than counting files. The signed &#x60;download_url&#x60; on a completed batch reaches this without an API key; as with a render, the signature is checked before the batch is looked up, so a forged link cannot tell a real batch id from an invented one.
     # @param batch_id [String] The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted.
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :token The signature from this batch&#39;s &#x60;download_url&#x60;. Present it and no API key is needed — that is what makes the URL a link. Omit it and the request authenticates normally.
     # @return [Array<(File, Integer, Hash)>] File data, response status code and response headers
     def download_batch_with_http_info(batch_id, opts = {})
       if @api_client.config.debugging
@@ -178,6 +180,7 @@ module InvoicePDFs
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'token'] = opts[:'token'] if !opts[:'token'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}
@@ -214,7 +217,7 @@ module InvoicePDFs
     end
 
     # Get Batch
-    # A batch's status and its per-item counts.  The poll surface: `total_items`, `completed_items` and `failed_items` say how far it has got without listing every item.
+    # A batch's status and its per-item counts.  The poll surface: `total_items`, `completed_items` and `failed_items` say how far it has got without listing every item. Once `completed`, `download_url` is a signed link to the ZIP of its PDFs that needs no API key — something to hand to a person — valid until `expires_at`.
     # @param batch_id [String] The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted.
     # @param [Hash] opts the optional parameters
     # @return [BatchResponse]
@@ -224,7 +227,7 @@ module InvoicePDFs
     end
 
     # Get Batch
-    # A batch&#39;s status and its per-item counts.  The poll surface: &#x60;total_items&#x60;, &#x60;completed_items&#x60; and &#x60;failed_items&#x60; say how far it has got without listing every item.
+    # A batch&#39;s status and its per-item counts.  The poll surface: &#x60;total_items&#x60;, &#x60;completed_items&#x60; and &#x60;failed_items&#x60; say how far it has got without listing every item. Once &#x60;completed&#x60;, &#x60;download_url&#x60; is a signed link to the ZIP of its PDFs that needs no API key — something to hand to a person — valid until &#x60;expires_at&#x60;.
     # @param batch_id [String] The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted.
     # @param [Hash] opts the optional parameters
     # @return [Array<(BatchResponse, Integer, Hash)>] BatchResponse data, response status code and response headers

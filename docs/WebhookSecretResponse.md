@@ -4,7 +4,7 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **data** | **Hash&lt;String, Object&gt;** |  |  |
+| **data** | [**WebhookSecretOut**](WebhookSecretOut.md) |  |  |
 
 ## Example
 

@@ -5,7 +5,7 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **document_type** | **String** | Which kind of document: &#x60;invoice&#x60;, &#x60;credit_note&#x60;, &#x60;debit_note&#x60;, &#x60;quote&#x60;, &#x60;receipt&#x60;, &#x60;proforma&#x60;, &#x60;purchase_order&#x60; or &#x60;delivery_note&#x60;. Types differ in title, numbering and lifecycle, not in the shape of the data. | [optional][default to &#39;invoice&#39;] |
-| **number** | **String** | The document number as printed, such as &#x60;INV-2026-001&#x60;. Unique within your account: a number another document already holds is refused with 409. |  |
+| **number** | **String** |  | [optional] |
 | **issue_date** | **Date** | The date the document is issued, &#x60;YYYY-MM-DD&#x60;. |  |
 | **due_date** | **Date** |  | [optional] |
 | **currency** | **String** | Three-letter ISO 4217 code, such as &#x60;USD&#x60; or &#x60;EUR&#x60;. Every amount on the document is in this currency. |  |
@@ -35,7 +35,7 @@ require 'invoicepdfs'
 
 instance = InvoicePDFs::DocumentCreateRequest.new(
   document_type: null,
-  number: INV-2026-001,
+  number: null,
   issue_date: Mon Jul 20 00:00:00 UTC 2026,
   due_date: null,
   currency: USD,

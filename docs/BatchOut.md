@@ -15,6 +15,8 @@
 | **created_at** | **String** |  |  |
 | **updated_at** | **String** |  |  |
 | **completed_at** | **String** |  | [optional] |
+| **download_url** | **String** |  | [optional] |
+| **expires_at** | **String** |  | [optional] |
 
 ## Example
 
@@ -32,7 +34,9 @@ instance = InvoicePDFs::BatchOut.new(
   failed_items: null,
   created_at: null,
   updated_at: null,
-  completed_at: null
+  completed_at: null,
+  download_url: null,
+  expires_at: null
 )
 ```
 

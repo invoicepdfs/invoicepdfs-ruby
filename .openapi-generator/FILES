@@ -263,6 +263,7 @@ docs/WebhookEndpointOut.md
 docs/WebhookEndpointPatchRequest.md
 docs/WebhookEndpointResponse.md
 docs/WebhookEndpointsListResponse.md
+docs/WebhookSecretOut.md
 docs/WebhookSecretResponse.md
 docs/WebhooksApi.md
 docs/WorkspaceCreateRequest.md
@@ -541,6 +542,7 @@ lib/invoicepdfs/models/webhook_endpoint_out.rb
 lib/invoicepdfs/models/webhook_endpoint_patch_request.rb
 lib/invoicepdfs/models/webhook_endpoint_response.rb
 lib/invoicepdfs/models/webhook_endpoints_list_response.rb
+lib/invoicepdfs/models/webhook_secret_out.rb
 lib/invoicepdfs/models/webhook_secret_response.rb
 lib/invoicepdfs/models/workspace_create_request.rb
 lib/invoicepdfs/models/workspace_member_create_request.rb
@@ -812,6 +814,7 @@ spec/models/webhook_endpoint_out_spec.rb
 spec/models/webhook_endpoint_patch_request_spec.rb
 spec/models/webhook_endpoint_response_spec.rb
 spec/models/webhook_endpoints_list_response_spec.rb
+spec/models/webhook_secret_out_spec.rb
 spec/models/webhook_secret_response_spec.rb
 spec/models/workspace_create_request_spec.rb
 spec/models/workspace_member_create_request_spec.rb

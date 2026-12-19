@@ -170,7 +170,7 @@ end
 
 Create Document
 
-Create a stored document — an invoice, quote, credit note or other type — as a `draft`.  Use it when the document should live here: be numbered, finalized, sent, marked paid and listed later. It needs a `business_profile_id` (the seller) and a `customer_id` (the buyer), so create those first. To get a PDF for a document you keep yourself, `render_document` needs neither. To copy an existing document, use `duplicate_document`.  Required: `number`, `issue_date`, `currency`, `business_profile_id`, `customer_id` and `line_items`. Send prices and quantities only — the totals are computed here and stored, so the figures read back later are the ones issued. A `number` already used is a 409; an unknown profile or customer is a 404. Nothing is rendered: once it is final, finalize it with `finalize_document` and render with `create_document_render`. Send an `Idempotency-Key` to make a retry safe.  Returns `data`, the stored document with its `id` and computed `totals`.
+Create a stored document — an invoice, quote, credit note or other type — as a `draft`.  Use it when the document should live here: be numbered, finalized, sent, marked paid and listed later. It needs a `business_profile_id` (the seller) and a `customer_id` (the buyer), so create those first. To get a PDF for a document you keep yourself, `render_document` needs neither. To copy an existing document, use `duplicate_document`.  Required: `issue_date`, `currency`, `business_profile_id`, `customer_id` and `line_items`. Leave `number` out and the next number from your numbering sequence for the type is assigned (`INV-0001`, then `INV-0002`…), and returned on the document; send one only to use your own, and a `number` already used is a 409. Send prices and quantities only — the totals are computed here and stored, so the figures read back later are the ones issued. An unknown profile or customer is a 404. Nothing is rendered: once it is final, finalize it with `finalize_document` and render with `create_document_render`. Send an `Idempotency-Key` to make a retry safe.  Returns `data`, the stored document with its `id` and computed `totals`.
 
 ### Examples
 
@@ -184,7 +184,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::DocumentsApi.new
-document_create_request = InvoicePDFs::DocumentCreateRequest.new({number: 'INV-2026-001', issue_date: Date.parse('Mon Jul 20 00:00:00 UTC 2026'), currency: 'USD', business_profile_id: 'biz_01ABC', customer_id: 'cus_01XYZ', line_items: [InvoicePDFs::StandardLineItemInput.new({name: 'Web Development', quantity: '2'})]}) # DocumentCreateRequest | 
+document_create_request = InvoicePDFs::DocumentCreateRequest.new({issue_date: Date.parse('Mon Jul 20 00:00:00 UTC 2026'), currency: 'USD', business_profile_id: 'biz_01ABC', customer_id: 'cus_01XYZ', line_items: [InvoicePDFs::StandardLineItemInput.new({name: 'Web Development', quantity: '2'})]}) # DocumentCreateRequest | 
 opts = {
   idempotency_key: 'idempotency_key_example' # String | Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
 }

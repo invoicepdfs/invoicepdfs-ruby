@@ -74,6 +74,7 @@ describe 'TaxRatesApi' do
   # @param [Hash] opts the optional parameters
   # @option opts [Integer] :limit How many items to return in this page. Fewer come back on the last page.
   # @option opts [String] :cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
+  # @option opts [String] :search Only tax rates whose name or jurisdiction contains this text, ignoring case — &#x60;vat&#x60; finds &#x60;UK VAT 20%&#x60;. Omit it to list every rate.
   # @return [TaxRatesListResponse]
   describe 'list_tax_rates test' do
     it 'should work' do
