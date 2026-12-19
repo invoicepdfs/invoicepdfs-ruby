@@ -15,6 +15,7 @@ require 'time'
 
 module InvoicePDFs
   class ApiKeyCreateRequest
+    # A label to tell keys apart in lists, up to 128 characters; it grants nothing. Defaults to `default`.
     attr_accessor :name
 
     # Attribute mapping from ruby-style variable name to JSON key.

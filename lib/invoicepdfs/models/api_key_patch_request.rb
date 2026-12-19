@@ -15,6 +15,7 @@ require 'time'
 
 module InvoicePDFs
   class ApiKeyPatchRequest
+    # The key's new label, up to 128 characters. The key itself is unchanged and keeps working.
     attr_accessor :name
 
     # Attribute mapping from ruby-style variable name to JSON key.

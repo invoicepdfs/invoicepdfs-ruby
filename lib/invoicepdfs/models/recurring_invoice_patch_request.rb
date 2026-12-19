@@ -15,8 +15,10 @@ require 'time'
 
 module InvoicePDFs
   class RecurringInvoicePatchRequest
+    # How often an invoice is issued: `daily`, `weekly`, `monthly`, `quarterly` or `yearly`. The occurrence already scheduled is not moved; the new rhythm counts from it.
     attr_accessor :frequency
 
+    # Issue every N periods of the frequency: 2 with `monthly` is every other month. Counts from the occurrence already scheduled, which is not moved.
     attr_accessor :interval
 
     attr_accessor :end_date
@@ -25,6 +27,7 @@ module InvoicePDFs
 
     attr_accessor :numbering_sequence_id
 
+    # true creates each generated invoice as `finalized` rather than `draft`. Nothing is emailed either way.
     attr_accessor :auto_finalize
 
     attr_accessor :invoice_template

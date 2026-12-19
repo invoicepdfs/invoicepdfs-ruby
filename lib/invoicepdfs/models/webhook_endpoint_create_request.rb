@@ -20,6 +20,7 @@ module InvoicePDFs
 
     attr_accessor :description
 
+    # Event types this endpoint receives, or `*` for all of them. Valid names: `document.created`, `document.finalized`, `document.sent`, `document.paid`, `document.unpaid`, `document.voided`, `document.archived`, `document.restored`, `render.queued`, `render.completed`, `render.failed`, `batch.completed`, `batch.failed`, `delivery.sent`, `delivery.failed`, `recurring_invoice.invoice_generated`. An unknown name is refused with 422. Names from before the current list are accepted and stored as their current form (`invoice.paid` becomes `document.paid`, `document.void` becomes `document.voided`).
     attr_accessor :events
 
     # Attribute mapping from ruby-style variable name to JSON key.

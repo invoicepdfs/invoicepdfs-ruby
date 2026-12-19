@@ -6,7 +6,7 @@
 | ---- | ---- | ----------- | ----- |
 | **url** | **String** | A public https:// URL. Private and local addresses are refused. |  |
 | **description** | **String** |  | [optional] |
-| **events** | **Array&lt;String&gt;** |  |  |
+| **events** | **Array&lt;String&gt;** | Event types this endpoint receives, or &#x60;*&#x60; for all of them. Valid names: &#x60;document.created&#x60;, &#x60;document.finalized&#x60;, &#x60;document.sent&#x60;, &#x60;document.paid&#x60;, &#x60;document.unpaid&#x60;, &#x60;document.voided&#x60;, &#x60;document.archived&#x60;, &#x60;document.restored&#x60;, &#x60;render.queued&#x60;, &#x60;render.completed&#x60;, &#x60;render.failed&#x60;, &#x60;batch.completed&#x60;, &#x60;batch.failed&#x60;, &#x60;delivery.sent&#x60;, &#x60;delivery.failed&#x60;, &#x60;recurring_invoice.invoice_generated&#x60;. An unknown name is refused with 422. Names from before the current list are accepted and stored as their current form (&#x60;invoice.paid&#x60; becomes &#x60;document.paid&#x60;, &#x60;document.void&#x60; becomes &#x60;document.voided&#x60;). |  |
 
 ## Example
 
@@ -16,7 +16,7 @@ require 'invoicepdfs'
 instance = InvoicePDFs::WebhookEndpointCreateRequest.new(
   url: https://example.com/webhooks,
   description: null,
-  events: [&quot;invoice.created&quot;,&quot;invoice.paid&quot;]
+  events: [&quot;document.created&quot;,&quot;document.paid&quot;]
 )
 ```
 

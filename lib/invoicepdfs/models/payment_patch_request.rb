@@ -15,8 +15,10 @@ require 'time'
 
 module InvoicePDFs
   class PaymentPatchRequest
+    # The amount received, as a decimal string in major units such as `53.10`. Its currency is always the invoice's, so none is sent.
     attr_accessor :amount
 
+    # When the payment was received, as an ISO 8601 date-time. Send it in UTC: a UTC offset is dropped rather than converted.
     attr_accessor :paid_at
 
     attr_accessor :method

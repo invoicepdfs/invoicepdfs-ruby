@@ -15,16 +15,22 @@ require 'time'
 
 module InvoicePDFs
   class NumberingSequencePatchRequest
+    # A label for the sequence, shown when sequences are listed; it is not part of the numbers.
     attr_accessor :name
 
+    # Text at the start of every number, before the date part and counter, such as `INV-`.
     attr_accessor :prefix
 
+    # Text between the prefix and the counter, in which `{YYYY}`, `{YY}` and `{MM}` (braces optional) become the UTC year or month the number is issued in; empty for no date part.
     attr_accessor :date_pattern
 
+    # The counter's minimum number of digits, padded with leading zeros: 5 prints 13 as `00013`.
     attr_accessor :padding
 
+    # The counter value the next number is built from. The first number a sequence issues uses it as given, whatever `reset` is, so a sequence can continue another system's numbering (`1001`). Moving it backwards can reissue a number already used.
     attr_accessor :next_number
 
+    # When the counter returns to 1: `never`, `yearly` or `monthly`. A reset happens on the first number of a new year or month after a number was issued in an earlier one; it never overrides the `next_number` a sequence starts from.
     attr_accessor :reset
 
     class EnumAttributeValidator

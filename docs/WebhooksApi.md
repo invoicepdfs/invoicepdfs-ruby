@@ -36,7 +36,7 @@ InvoicePDFs.configure do |config|
 end
 
 api_instance = InvoicePDFs::WebhooksApi.new
-webhook_endpoint_create_request = InvoicePDFs::WebhookEndpointCreateRequest.new({url: 'https://example.com/webhooks', events: ["invoice.created", "invoice.paid"]}) # WebhookEndpointCreateRequest | 
+webhook_endpoint_create_request = InvoicePDFs::WebhookEndpointCreateRequest.new({url: 'https://example.com/webhooks', events: ["document.created", "document.paid"]}) # WebhookEndpointCreateRequest | 
 
 begin
   # Create Webhook Endpoint

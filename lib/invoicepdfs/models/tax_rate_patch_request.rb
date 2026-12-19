@@ -15,14 +15,18 @@ require 'time'
 
 module InvoicePDFs
   class TaxRatePatchRequest
+    # The tax name a document line takes from this rate unless the line gives its own, such as `UK VAT 20%`.
     attr_accessor :name
 
+    # The rate as a percent in a decimal string: `20` is 20% and `8.375` is 8.375%, never `0.2`. A line that states its own rate uses that instead.
     attr_accessor :rate
 
+    # Whether the rate is already inside the unit price (true) or added on top of it (false). A line that states its own rate decides this itself.
     attr_accessor :inclusive
 
     attr_accessor :jurisdiction
 
+    # false retires the rate: a document line that references it is then refused with 409. Documents already stored are unaffected.
     attr_accessor :is_active
 
     attr_accessor :category

@@ -15,6 +15,7 @@ require 'time'
 
 module InvoicePDFs
   class InvoiceAttachmentCreateRequest
+    # The `id` of a file already uploaded to this account (starts `fil_`). The attachment is a record kept with the document; the file is not added to its PDF or to emails.
     attr_accessor :file_id
 
     attr_accessor :label

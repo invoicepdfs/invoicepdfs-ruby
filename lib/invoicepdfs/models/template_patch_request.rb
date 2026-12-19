@@ -15,6 +15,7 @@ require 'time'
 
 module InvoicePDFs
   class TemplatePatchRequest
+    # A name for the template, shown when templates are listed; it is not printed on documents.
     attr_accessor :name
 
     attr_accessor :description
