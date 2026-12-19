@@ -550,6 +550,83 @@ module InvoicePDFs
       return data, status_code, headers
     end
 
+    # Issue Document
+    # Finalize, render and email a document in one call, and mark it sent.  The one-step way to issue an invoice; the separate steps are `finalize_document`, `create_document_render`, `send_document` and `mark_sent`. Takes a `draft` or `finalized` document. `email` is required: pass the recipients (`to`, optional `cc`, `bcc`, `subject`, `message`) to email it, or `null` to finalize and render only. Recipients are not looked up from the customer. Emailing reaches a real person and cannot be recalled.  All of it happens or none of it does: if the render fails (a Factur-X that breaks the e-invoicing rules, say) the document stays as it was. A fresh PDF is rendered every time and counts one render against the monthly quota, and the email attaches exactly that PDF. Document types with no sent state (credit note, quote, receipt, purchase order, delivery note) are emailed but not marked sent; `steps` says what was done and what was skipped.  Refused with 409 for a document already sent (use `send_document` to email it again), already emailed, paid, void or archived, one whose number is a copy's placeholder (`-COPY`), or one another request is issuing right now. Send an `Idempotency-Key` to retry safely: the same key replays the first answer rather than emailing twice.  Returns `data`: the `document` as it now stands, the `render` with its signed `download_url`, the queued `delivery` (or null), `emailed`, the `payee` the PDF tells the customer to pay, and `steps`. Read `payee` and the recipients back to whoever asked for this before relying on it.
+    # @param document_id [String] The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
+    # @param document_issue_request [DocumentIssueRequest] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
+    # @return [DocumentIssueResponse]
+    def issue_document(document_id, document_issue_request, opts = {})
+      data, _status_code, _headers = issue_document_with_http_info(document_id, document_issue_request, opts)
+      data
+    end
+
+    # Issue Document
+    # Finalize, render and email a document in one call, and mark it sent.  The one-step way to issue an invoice; the separate steps are &#x60;finalize_document&#x60;, &#x60;create_document_render&#x60;, &#x60;send_document&#x60; and &#x60;mark_sent&#x60;. Takes a &#x60;draft&#x60; or &#x60;finalized&#x60; document. &#x60;email&#x60; is required: pass the recipients (&#x60;to&#x60;, optional &#x60;cc&#x60;, &#x60;bcc&#x60;, &#x60;subject&#x60;, &#x60;message&#x60;) to email it, or &#x60;null&#x60; to finalize and render only. Recipients are not looked up from the customer. Emailing reaches a real person and cannot be recalled.  All of it happens or none of it does: if the render fails (a Factur-X that breaks the e-invoicing rules, say) the document stays as it was. A fresh PDF is rendered every time and counts one render against the monthly quota, and the email attaches exactly that PDF. Document types with no sent state (credit note, quote, receipt, purchase order, delivery note) are emailed but not marked sent; &#x60;steps&#x60; says what was done and what was skipped.  Refused with 409 for a document already sent (use &#x60;send_document&#x60; to email it again), already emailed, paid, void or archived, one whose number is a copy&#39;s placeholder (&#x60;-COPY&#x60;), or one another request is issuing right now. Send an &#x60;Idempotency-Key&#x60; to retry safely: the same key replays the first answer rather than emailing twice.  Returns &#x60;data&#x60;: the &#x60;document&#x60; as it now stands, the &#x60;render&#x60; with its signed &#x60;download_url&#x60;, the queued &#x60;delivery&#x60; (or null), &#x60;emailed&#x60;, the &#x60;payee&#x60; the PDF tells the customer to pay, and &#x60;steps&#x60;. Read &#x60;payee&#x60; and the recipients back to whoever asked for this before relying on it.
+    # @param document_id [String] The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
+    # @param document_issue_request [DocumentIssueRequest] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
+    # @return [Array<(DocumentIssueResponse, Integer, Hash)>] DocumentIssueResponse data, response status code and response headers
+    def issue_document_with_http_info(document_id, document_issue_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DocumentsApi.issue_document ...'
+      end
+      # verify the required parameter 'document_id' is set
+      if @api_client.config.client_side_validation && document_id.nil?
+        fail ArgumentError, "Missing the required parameter 'document_id' when calling DocumentsApi.issue_document"
+      end
+      # verify the required parameter 'document_issue_request' is set
+      if @api_client.config.client_side_validation && document_issue_request.nil?
+        fail ArgumentError, "Missing the required parameter 'document_issue_request' when calling DocumentsApi.issue_document"
+      end
+      # resource path
+      local_var_path = '/api/v1/documents/{document_id}/issue'.sub('{' + 'document_id' + '}', CGI.escape(document_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(document_issue_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'DocumentIssueResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['HTTPBearer']
+
+      new_options = opts.merge(
+        :operation => :"DocumentsApi.issue_document",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DocumentsApi#issue_document\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # List Document Deliveries
     # Every email delivery attempted for this document.  One row per attempt, newest first, including the ones that failed — which is where to look when a customer says the invoice never arrived.
     # @param document_id [String] The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
@@ -1028,7 +1105,7 @@ module InvoicePDFs
     end
 
     # Send Document
-    # Email a finalized document to its recipients, with its PDF attached.  Use it once a document is finalized and rendered: the sequence is create, finalize (`finalize_document`), render (`create_document_render`), send. A `draft` is refused with 409. With `attach_pdf` true (the default) the most recent render is attached, and with no render yet the call is refused with 409 `No render exists for this document`; send `attach_pdf: false` to email without one. Recipients are the `to` addresses you pass, not looked up from the customer. This emails a real person and cannot be recalled.  Returns 202 with `data`, the delivery in `queued`: the mail goes out in the background and is retried on a transient failure. Check the outcome later with `get_delivery`.
+    # Email a finalized document to its recipients, with its PDF attached.  Use it once a document is finalized and rendered: the sequence is create, finalize (`finalize_document`), render (`create_document_render`), send. To do all of that in one call, use `issue_document`. A `draft`, `void` or `archived` document is refused with 409. With `attach_pdf` true (the default) the most recent render at the time of this call is attached, and with no render yet the call is refused with 409 `No render exists for this document`; send `attach_pdf: false` to email without one. Recipients are the `to` addresses you pass, not looked up from the customer. This emails a real person and cannot be recalled.  Returns 202 with `data`, the delivery in `queued`: the mail goes out in the background and is retried on a transient failure. Check the outcome later with `get_delivery`.
     # @param document_id [String] The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param delivery_send_request [DeliverySendRequest] 
     # @param [Hash] opts the optional parameters
@@ -1039,7 +1116,7 @@ module InvoicePDFs
     end
 
     # Send Document
-    # Email a finalized document to its recipients, with its PDF attached.  Use it once a document is finalized and rendered: the sequence is create, finalize (&#x60;finalize_document&#x60;), render (&#x60;create_document_render&#x60;), send. A &#x60;draft&#x60; is refused with 409. With &#x60;attach_pdf&#x60; true (the default) the most recent render is attached, and with no render yet the call is refused with 409 &#x60;No render exists for this document&#x60;; send &#x60;attach_pdf: false&#x60; to email without one. Recipients are the &#x60;to&#x60; addresses you pass, not looked up from the customer. This emails a real person and cannot be recalled.  Returns 202 with &#x60;data&#x60;, the delivery in &#x60;queued&#x60;: the mail goes out in the background and is retried on a transient failure. Check the outcome later with &#x60;get_delivery&#x60;.
+    # Email a finalized document to its recipients, with its PDF attached.  Use it once a document is finalized and rendered: the sequence is create, finalize (&#x60;finalize_document&#x60;), render (&#x60;create_document_render&#x60;), send. To do all of that in one call, use &#x60;issue_document&#x60;. A &#x60;draft&#x60;, &#x60;void&#x60; or &#x60;archived&#x60; document is refused with 409. With &#x60;attach_pdf&#x60; true (the default) the most recent render at the time of this call is attached, and with no render yet the call is refused with 409 &#x60;No render exists for this document&#x60;; send &#x60;attach_pdf: false&#x60; to email without one. Recipients are the &#x60;to&#x60; addresses you pass, not looked up from the customer. This emails a real person and cannot be recalled.  Returns 202 with &#x60;data&#x60;, the delivery in &#x60;queued&#x60;: the mail goes out in the background and is retried on a transient failure. Check the outcome later with &#x60;get_delivery&#x60;.
     # @param document_id [String] The document&#39;s &#x60;id&#x60;, as returned when it was created or listed.
     # @param delivery_send_request [DeliverySendRequest] 
     # @param [Hash] opts the optional parameters

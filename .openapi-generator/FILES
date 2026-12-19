@@ -98,6 +98,7 @@ docs/CustomersApi.md
 docs/CustomersListResponse.md
 docs/DeliveriesApi.md
 docs/DeliveriesListResponse.md
+docs/DeliveryEmail.md
 docs/DeliveryOut.md
 docs/DeliveryResponse.md
 docs/DeliverySendRequest.md
@@ -112,6 +113,11 @@ docs/DocumentCreateRequest.md
 docs/DocumentCustomFieldInput.md
 docs/DocumentDiscountInput.md
 docs/DocumentInvoiceDataInput.md
+docs/DocumentIssueOut.md
+docs/DocumentIssuePayee.md
+docs/DocumentIssueRequest.md
+docs/DocumentIssueResponse.md
+docs/DocumentIssueStep.md
 docs/DocumentLineItemInput.md
 docs/DocumentLineItemTaxInput.md
 docs/DocumentOut.md
@@ -387,6 +393,7 @@ lib/invoicepdfs/models/customer_patch.rb
 lib/invoicepdfs/models/customer_response.rb
 lib/invoicepdfs/models/customers_list_response.rb
 lib/invoicepdfs/models/deliveries_list_response.rb
+lib/invoicepdfs/models/delivery_email.rb
 lib/invoicepdfs/models/delivery_out.rb
 lib/invoicepdfs/models/delivery_response.rb
 lib/invoicepdfs/models/delivery_send_request.rb
@@ -400,6 +407,11 @@ lib/invoicepdfs/models/document_create_request.rb
 lib/invoicepdfs/models/document_custom_field_input.rb
 lib/invoicepdfs/models/document_discount_input.rb
 lib/invoicepdfs/models/document_invoice_data_input.rb
+lib/invoicepdfs/models/document_issue_out.rb
+lib/invoicepdfs/models/document_issue_payee.rb
+lib/invoicepdfs/models/document_issue_request.rb
+lib/invoicepdfs/models/document_issue_response.rb
+lib/invoicepdfs/models/document_issue_step.rb
 lib/invoicepdfs/models/document_line_item_input.rb
 lib/invoicepdfs/models/document_line_item_tax_input.rb
 lib/invoicepdfs/models/document_out.rb
@@ -652,6 +664,7 @@ spec/models/customer_patch_spec.rb
 spec/models/customer_response_spec.rb
 spec/models/customers_list_response_spec.rb
 spec/models/deliveries_list_response_spec.rb
+spec/models/delivery_email_spec.rb
 spec/models/delivery_out_spec.rb
 spec/models/delivery_response_spec.rb
 spec/models/delivery_send_request_spec.rb
@@ -665,6 +678,11 @@ spec/models/document_create_request_spec.rb
 spec/models/document_custom_field_input_spec.rb
 spec/models/document_discount_input_spec.rb
 spec/models/document_invoice_data_input_spec.rb
+spec/models/document_issue_out_spec.rb
+spec/models/document_issue_payee_spec.rb
+spec/models/document_issue_request_spec.rb
+spec/models/document_issue_response_spec.rb
+spec/models/document_issue_step_spec.rb
 spec/models/document_line_item_input_spec.rb
 spec/models/document_line_item_tax_input_spec.rb
 spec/models/document_out_spec.rb
