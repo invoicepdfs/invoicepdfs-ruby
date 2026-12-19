@@ -250,15 +250,6 @@ require 'invoicepdfs/models/webhook_endpoint_response'
 require 'invoicepdfs/models/webhook_endpoints_list_response'
 require 'invoicepdfs/models/webhook_secret_out'
 require 'invoicepdfs/models/webhook_secret_response'
-require 'invoicepdfs/models/workspace_create_request'
-require 'invoicepdfs/models/workspace_member_create_request'
-require 'invoicepdfs/models/workspace_member_out'
-require 'invoicepdfs/models/workspace_member_patch_request'
-require 'invoicepdfs/models/workspace_members_list_response'
-require 'invoicepdfs/models/workspace_out'
-require 'invoicepdfs/models/workspace_patch_request'
-require 'invoicepdfs/models/workspace_response'
-require 'invoicepdfs/models/workspaces_list_response'
 
 # APIs
 require 'invoicepdfs/api/api_keys_api'
@@ -289,7 +280,6 @@ require 'invoicepdfs/api/template_versions_api'
 require 'invoicepdfs/api/templates_api'
 require 'invoicepdfs/api/usage_api'
 require 'invoicepdfs/api/webhooks_api'
-require 'invoicepdfs/api/workspaces_api'
 
 module InvoicePDFs
   class << self
