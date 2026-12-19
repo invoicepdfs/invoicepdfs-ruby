@@ -143,11 +143,6 @@ docs/FileResponse.md
 docs/FilesApi.md
 docs/HealthApi.md
 docs/HealthResponse.md
-docs/ImportCreateRequest.md
-docs/ImportOut.md
-docs/ImportResponse.md
-docs/ImportStatus.md
-docs/ImportsApi.md
 docs/InvoiceAttachmentCreateRequest.md
 docs/InvoiceAttachmentOut.md
 docs/InvoiceAttachmentResponse.md
@@ -283,7 +278,6 @@ lib/invoicepdfs/api/document_attachments_api.rb
 lib/invoicepdfs/api/documents_api.rb
 lib/invoicepdfs/api/files_api.rb
 lib/invoicepdfs/api/health_api.rb
-lib/invoicepdfs/api/imports_api.rb
 lib/invoicepdfs/api/jobs_api.rb
 lib/invoicepdfs/api/logs_api.rb
 lib/invoicepdfs/api/numbering_sequences_api.rb
@@ -424,10 +418,6 @@ lib/invoicepdfs/models/electronic_address.rb
 lib/invoicepdfs/models/file_out.rb
 lib/invoicepdfs/models/file_response.rb
 lib/invoicepdfs/models/health_response.rb
-lib/invoicepdfs/models/import_create_request.rb
-lib/invoicepdfs/models/import_out.rb
-lib/invoicepdfs/models/import_response.rb
-lib/invoicepdfs/models/import_status.rb
 lib/invoicepdfs/models/invoice_attachment_create_request.rb
 lib/invoicepdfs/models/invoice_attachment_out.rb
 lib/invoicepdfs/models/invoice_attachment_response.rb
@@ -548,7 +538,6 @@ spec/api/document_attachments_api_spec.rb
 spec/api/documents_api_spec.rb
 spec/api/files_api_spec.rb
 spec/api/health_api_spec.rb
-spec/api/imports_api_spec.rb
 spec/api/jobs_api_spec.rb
 spec/api/logs_api_spec.rb
 spec/api/numbering_sequences_api_spec.rb
@@ -686,10 +675,6 @@ spec/models/electronic_address_spec.rb
 spec/models/file_out_spec.rb
 spec/models/file_response_spec.rb
 spec/models/health_response_spec.rb
-spec/models/import_create_request_spec.rb
-spec/models/import_out_spec.rb
-spec/models/import_response_spec.rb
-spec/models/import_status_spec.rb
 spec/models/invoice_attachment_create_request_spec.rb
 spec/models/invoice_attachment_out_spec.rb
 spec/models/invoice_attachment_response_spec.rb
