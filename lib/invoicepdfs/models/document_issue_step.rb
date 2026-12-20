@@ -129,7 +129,7 @@ module InvoicePDFs
       step_validator = EnumAttributeValidator.new('String', ["finalize", "render", "email", "mark_sent"])
       return false unless step_validator.valid?(@step)
       return false if @outcome.nil?
-      outcome_validator = EnumAttributeValidator.new('String', ["done", "skipped"])
+      outcome_validator = EnumAttributeValidator.new('String', ["done", "pending", "skipped"])
       return false unless outcome_validator.valid?(@outcome)
       true
     end
@@ -147,7 +147,7 @@ module InvoicePDFs
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] outcome Object to be assigned
     def outcome=(outcome)
-      validator = EnumAttributeValidator.new('String', ["done", "skipped"])
+      validator = EnumAttributeValidator.new('String', ["done", "pending", "skipped"])
       unless validator.valid?(outcome)
         fail ArgumentError, "invalid value for \"outcome\", must be one of #{validator.allowable_values}."
       end

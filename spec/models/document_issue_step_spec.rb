@@ -40,7 +40,7 @@ describe InvoicePDFs::DocumentIssueStep do
   describe 'test attribute "outcome"' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
-      # validator = Petstore::EnumTest::EnumAttributeValidator.new('String', ["done", "skipped"])
+      # validator = Petstore::EnumTest::EnumAttributeValidator.new('String', ["done", "pending", "skipped"])
       # validator.allowable_values.each do |value|
       #   expect { instance.outcome = value }.not_to raise_error
       # end

@@ -15,6 +15,7 @@
 | **status** | [**DeliveryStatus**](DeliveryStatus.md) |  |  |
 | **created_at** | **String** |  |  |
 | **sent_at** | **String** |  | [optional] |
+| **error_message** | **String** |  | [optional] |
 
 ## Example
 
@@ -32,7 +33,8 @@ instance = InvoicePDFs::DeliveryOut.new(
   attach_pdf: null,
   status: null,
   created_at: null,
-  sent_at: null
+  sent_at: null,
+  error_message: null
 )
 ```
 

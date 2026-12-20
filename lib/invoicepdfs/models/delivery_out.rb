@@ -37,6 +37,8 @@ module InvoicePDFs
 
     attr_accessor :sent_at
 
+    attr_accessor :error_message
+
     class EnumAttributeValidator
       attr_reader :datatype
       attr_reader :allowable_values
@@ -72,7 +74,8 @@ module InvoicePDFs
         :'attach_pdf' => :'attach_pdf',
         :'status' => :'status',
         :'created_at' => :'created_at',
-        :'sent_at' => :'sent_at'
+        :'sent_at' => :'sent_at',
+        :'error_message' => :'error_message'
       }
     end
 
@@ -94,7 +97,8 @@ module InvoicePDFs
         :'attach_pdf' => :'Boolean',
         :'status' => :'DeliveryStatus',
         :'created_at' => :'String',
-        :'sent_at' => :'String'
+        :'sent_at' => :'String',
+        :'error_message' => :'String'
       }
     end
 
@@ -102,7 +106,8 @@ module InvoicePDFs
     def self.openapi_nullable
       Set.new([
         :'message',
-        :'sent_at'
+        :'sent_at',
+        :'error_message'
       ])
     end
 
@@ -188,6 +193,10 @@ module InvoicePDFs
       if attributes.key?(:'sent_at')
         self.sent_at = attributes[:'sent_at']
       end
+
+      if attributes.key?(:'error_message')
+        self.error_message = attributes[:'error_message']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -265,7 +274,8 @@ module InvoicePDFs
           attach_pdf == o.attach_pdf &&
           status == o.status &&
           created_at == o.created_at &&
-          sent_at == o.sent_at
+          sent_at == o.sent_at &&
+          error_message == o.error_message
     end
 
     # @see the `==` method
@@ -277,7 +287,7 @@ module InvoicePDFs
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, invoice_id, to, cc, bcc, subject, message, attach_pdf, status, created_at, sent_at].hash
+      [id, invoice_id, to, cc, bcc, subject, message, attach_pdf, status, created_at, sent_at, error_message].hash
     end
 
     # Builds the object from hash
