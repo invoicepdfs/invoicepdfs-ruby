@@ -33,6 +33,12 @@ module InvoicePDFs
 
     attr_accessor :totals_drift
 
+    attr_accessor :printed_discount_total
+
+    attr_accessor :exclusive_tax_total
+
+    attr_accessor :inclusive_tax_total
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -44,7 +50,10 @@ module InvoicePDFs
         :'shipping_total' => :'shipping_total',
         :'total' => :'total',
         :'recomputed_total' => :'recomputed_total',
-        :'totals_drift' => :'totals_drift'
+        :'totals_drift' => :'totals_drift',
+        :'printed_discount_total' => :'printed_discount_total',
+        :'exclusive_tax_total' => :'exclusive_tax_total',
+        :'inclusive_tax_total' => :'inclusive_tax_total'
       }
     end
 
@@ -64,7 +73,10 @@ module InvoicePDFs
         :'shipping_total' => :'MoneyOut',
         :'total' => :'MoneyOut',
         :'recomputed_total' => :'MoneyOut',
-        :'totals_drift' => :'MoneyOut'
+        :'totals_drift' => :'MoneyOut',
+        :'printed_discount_total' => :'MoneyOut',
+        :'exclusive_tax_total' => :'MoneyOut',
+        :'inclusive_tax_total' => :'MoneyOut'
       }
     end
 
@@ -72,7 +84,10 @@ module InvoicePDFs
     def self.openapi_nullable
       Set.new([
         :'recomputed_total',
-        :'totals_drift'
+        :'totals_drift',
+        :'printed_discount_total',
+        :'exclusive_tax_total',
+        :'inclusive_tax_total'
       ])
     end
 
@@ -136,6 +151,18 @@ module InvoicePDFs
       if attributes.key?(:'totals_drift')
         self.totals_drift = attributes[:'totals_drift']
       end
+
+      if attributes.key?(:'printed_discount_total')
+        self.printed_discount_total = attributes[:'printed_discount_total']
+      end
+
+      if attributes.key?(:'exclusive_tax_total')
+        self.exclusive_tax_total = attributes[:'exclusive_tax_total']
+      end
+
+      if attributes.key?(:'inclusive_tax_total')
+        self.inclusive_tax_total = attributes[:'inclusive_tax_total']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -191,7 +218,10 @@ module InvoicePDFs
           shipping_total == o.shipping_total &&
           total == o.total &&
           recomputed_total == o.recomputed_total &&
-          totals_drift == o.totals_drift
+          totals_drift == o.totals_drift &&
+          printed_discount_total == o.printed_discount_total &&
+          exclusive_tax_total == o.exclusive_tax_total &&
+          inclusive_tax_total == o.inclusive_tax_total
     end
 
     # @see the `==` method
@@ -203,7 +233,7 @@ module InvoicePDFs
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [gross_subtotal, subtotal, discount_total, document_discount_total, tax_total, shipping_total, total, recomputed_total, totals_drift].hash
+      [gross_subtotal, subtotal, discount_total, document_discount_total, tax_total, shipping_total, total, recomputed_total, totals_drift, printed_discount_total, exclusive_tax_total, inclusive_tax_total].hash
     end
 
     # Builds the object from hash

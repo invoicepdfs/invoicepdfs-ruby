@@ -27,6 +27,14 @@ module InvoicePDFs
 
     attr_accessor :total
 
+    attr_accessor :gross_subtotal
+
+    attr_accessor :printed_discount_total
+
+    attr_accessor :exclusive_tax_total
+
+    attr_accessor :inclusive_tax_total
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -35,7 +43,11 @@ module InvoicePDFs
         :'document_discount_total' => :'document_discount_total',
         :'tax_total' => :'tax_total',
         :'shipping_total' => :'shipping_total',
-        :'total' => :'total'
+        :'total' => :'total',
+        :'gross_subtotal' => :'gross_subtotal',
+        :'printed_discount_total' => :'printed_discount_total',
+        :'exclusive_tax_total' => :'exclusive_tax_total',
+        :'inclusive_tax_total' => :'inclusive_tax_total'
       }
     end
 
@@ -52,13 +64,21 @@ module InvoicePDFs
         :'document_discount_total' => :'Money',
         :'tax_total' => :'Money',
         :'shipping_total' => :'Money',
-        :'total' => :'Money'
+        :'total' => :'Money',
+        :'gross_subtotal' => :'Money',
+        :'printed_discount_total' => :'Money',
+        :'exclusive_tax_total' => :'Money',
+        :'inclusive_tax_total' => :'Money'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'gross_subtotal',
+        :'printed_discount_total',
+        :'exclusive_tax_total',
+        :'inclusive_tax_total'
       ])
     end
 
@@ -109,6 +129,22 @@ module InvoicePDFs
         self.total = attributes[:'total']
       else
         self.total = nil
+      end
+
+      if attributes.key?(:'gross_subtotal')
+        self.gross_subtotal = attributes[:'gross_subtotal']
+      end
+
+      if attributes.key?(:'printed_discount_total')
+        self.printed_discount_total = attributes[:'printed_discount_total']
+      end
+
+      if attributes.key?(:'exclusive_tax_total')
+        self.exclusive_tax_total = attributes[:'exclusive_tax_total']
+      end
+
+      if attributes.key?(:'inclusive_tax_total')
+        self.inclusive_tax_total = attributes[:'inclusive_tax_total']
       end
     end
 
@@ -162,7 +198,11 @@ module InvoicePDFs
           document_discount_total == o.document_discount_total &&
           tax_total == o.tax_total &&
           shipping_total == o.shipping_total &&
-          total == o.total
+          total == o.total &&
+          gross_subtotal == o.gross_subtotal &&
+          printed_discount_total == o.printed_discount_total &&
+          exclusive_tax_total == o.exclusive_tax_total &&
+          inclusive_tax_total == o.inclusive_tax_total
     end
 
     # @see the `==` method
@@ -174,7 +214,7 @@ module InvoicePDFs
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [subtotal, discount_total, document_discount_total, tax_total, shipping_total, total].hash
+      [subtotal, discount_total, document_discount_total, tax_total, shipping_total, total, gross_subtotal, printed_discount_total, exclusive_tax_total, inclusive_tax_total].hash
     end
 
     # Builds the object from hash

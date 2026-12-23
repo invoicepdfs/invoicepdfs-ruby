@@ -13,6 +13,9 @@
 | **total** | [**MoneyOut**](MoneyOut.md) |  |  |
 | **recomputed_total** | [**MoneyOut**](MoneyOut.md) |  | [optional] |
 | **totals_drift** | [**MoneyOut**](MoneyOut.md) |  | [optional] |
+| **printed_discount_total** | [**MoneyOut**](MoneyOut.md) |  | [optional] |
+| **exclusive_tax_total** | [**MoneyOut**](MoneyOut.md) |  | [optional] |
+| **inclusive_tax_total** | [**MoneyOut**](MoneyOut.md) |  | [optional] |
 
 ## Example
 
@@ -28,7 +31,10 @@ instance = InvoicePDFs::InvoiceTotalsOut.new(
   shipping_total: null,
   total: null,
   recomputed_total: null,
-  totals_drift: null
+  totals_drift: null,
+  printed_discount_total: null,
+  exclusive_tax_total: null,
+  inclusive_tax_total: null
 )
 ```
 
