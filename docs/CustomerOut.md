@@ -9,8 +9,8 @@
 | **email** | **String** |  | [optional] |
 | **phone** | **String** |  | [optional] |
 | **tax_id** | **String** |  | [optional] |
-| **billing_address** | [**PostalAddress**](PostalAddress.md) |  | [optional] |
-| **shipping_address** | [**PostalAddress**](PostalAddress.md) |  | [optional] |
+| **billing_address** | [**StoredPostalAddress**](StoredPostalAddress.md) |  | [optional] |
+| **shipping_address** | [**StoredPostalAddress**](StoredPostalAddress.md) |  | [optional] |
 | **electronic_address** | [**ElectronicAddress**](ElectronicAddress.md) |  | [optional] |
 | **metadata** | **Hash&lt;String, Object&gt;** |  | [optional] |
 | **id** | **String** |  |  |

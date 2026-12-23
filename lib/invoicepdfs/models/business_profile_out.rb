@@ -88,7 +88,7 @@ module InvoicePDFs
         :'phone' => :'String',
         :'website' => :'String',
         :'tax_id' => :'String',
-        :'address' => :'PostalAddress',
+        :'address' => :'StoredPostalAddress',
         :'bank_account' => :'InvoiceBankAccountInput',
         :'electronic_address' => :'ElectronicAddress',
         :'default_currency' => :'String',
