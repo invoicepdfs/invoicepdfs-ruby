@@ -19,6 +19,13 @@ module InvoicePDFs
 
     attr_accessor :name
 
+    attr_accessor :email
+
+    # Whether a Google or password sign-in has shown this account's email verified.
+    attr_accessor :email_verified
+
+    attr_accessor :created_at
+
     attr_accessor :plan_id
 
     attr_accessor :plan_name
@@ -28,6 +35,9 @@ module InvoicePDFs
       {
         :'id' => :'id',
         :'name' => :'name',
+        :'email' => :'email',
+        :'email_verified' => :'email_verified',
+        :'created_at' => :'created_at',
         :'plan_id' => :'plan_id',
         :'plan_name' => :'plan_name'
       }
@@ -43,6 +53,9 @@ module InvoicePDFs
       {
         :'id' => :'String',
         :'name' => :'String',
+        :'email' => :'String',
+        :'email_verified' => :'Boolean',
+        :'created_at' => :'String',
         :'plan_id' => :'String',
         :'plan_name' => :'String'
       }
@@ -51,6 +64,7 @@ module InvoicePDFs
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'email',
       ])
     end
 
@@ -81,6 +95,22 @@ module InvoicePDFs
         self.name = nil
       end
 
+      if attributes.key?(:'email')
+        self.email = attributes[:'email']
+      end
+
+      if attributes.key?(:'email_verified')
+        self.email_verified = attributes[:'email_verified']
+      else
+        self.email_verified = false
+      end
+
+      if attributes.key?(:'created_at')
+        self.created_at = attributes[:'created_at']
+      else
+        self.created_at = nil
+      end
+
       if attributes.key?(:'plan_id')
         self.plan_id = attributes[:'plan_id']
       else
@@ -107,6 +137,10 @@ module InvoicePDFs
         invalid_properties.push('invalid value for "name", name cannot be nil.')
       end
 
+      if @created_at.nil?
+        invalid_properties.push('invalid value for "created_at", created_at cannot be nil.')
+      end
+
       if @plan_id.nil?
         invalid_properties.push('invalid value for "plan_id", plan_id cannot be nil.')
       end
@@ -124,6 +158,7 @@ module InvoicePDFs
       warn '[DEPRECATED] the `valid?` method is obsolete'
       return false if @id.nil?
       return false if @name.nil?
+      return false if @created_at.nil?
       return false if @plan_id.nil?
       return false if @plan_name.nil?
       true
@@ -136,6 +171,9 @@ module InvoicePDFs
       self.class == o.class &&
           id == o.id &&
           name == o.name &&
+          email == o.email &&
+          email_verified == o.email_verified &&
+          created_at == o.created_at &&
           plan_id == o.plan_id &&
           plan_name == o.plan_name
     end
@@ -149,7 +187,7 @@ module InvoicePDFs
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, name, plan_id, plan_name].hash
+      [id, name, email, email_verified, created_at, plan_id, plan_name].hash
     end
 
     # Builds the object from hash

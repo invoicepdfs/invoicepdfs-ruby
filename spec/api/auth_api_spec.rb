@@ -116,7 +116,7 @@ describe 'AuthApi' do
 
   # unit tests for update_current_user
   # Update Current User
-  # Update the authenticated account&#39;s name or email.
+  # Update the authenticated account&#39;s name.  The email is the sign-in address: a request that carries &#x60;email&#x60; is refused whole with 422, and nothing in it is applied.
   # @param auth_me_patch_request 
   # @param [Hash] opts the optional parameters
   # @return [AuthMeResponse]
