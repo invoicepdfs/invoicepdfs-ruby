@@ -34,7 +34,7 @@ describe 'AuthApi' do
 
   # unit tests for exchange_auth_token
   # Exchange Auth Token
-  # Exchange a Firebase ID token for account info.  Use this on login: the client authenticates with Firebase, sends the ID token here, and receives the InvoicePDFs account details. The Firebase token itself is used as the Bearer token for subsequent API calls.
+  # Exchange a Firebase ID token for account info.  Use this on login: the client authenticates with Firebase, sends the ID token here, and receives the InvoicePDFs account details. The Firebase token itself is used as the Bearer token for subsequent API calls. The token&#39;s email must be verified (403 &#x60;email_not_verified&#x60; otherwise).
   # @param auth_token_request 
   # @param [Hash] opts the optional parameters
   # @return [AuthTokenResponse]
@@ -80,7 +80,7 @@ describe 'AuthApi' do
 
   # unit tests for register
   # Register
-  # Register a new account using a Firebase ID token.  The client authenticates with Firebase (email/password, Google, etc.) and sends the resulting ID token here to create an InvoicePDFs account.
+  # Register a new account using a Firebase ID token.  The client authenticates with Firebase (email/password, Google, etc.) and sends the resulting ID token here to create an InvoicePDFs account. The token&#39;s email must be verified (403 &#x60;email_not_verified&#x60; otherwise), and the account is named from the token; &#x60;name&#x60; is ignored.
   # @param auth_register_request 
   # @param [Hash] opts the optional parameters
   # @return [AuthRegisterResponse]

@@ -20,7 +20,7 @@ module InvoicePDFs
       @api_client = api_client
     end
     # Exchange Auth Token
-    # Exchange a Firebase ID token for account info.  Use this on login: the client authenticates with Firebase, sends the ID token here, and receives the InvoicePDFs account details. The Firebase token itself is used as the Bearer token for subsequent API calls.
+    # Exchange a Firebase ID token for account info.  Use this on login: the client authenticates with Firebase, sends the ID token here, and receives the InvoicePDFs account details. The Firebase token itself is used as the Bearer token for subsequent API calls. The token's email must be verified (403 `email_not_verified` otherwise).
     # @param auth_token_request [AuthTokenRequest] 
     # @param [Hash] opts the optional parameters
     # @return [AuthTokenResponse]
@@ -30,7 +30,7 @@ module InvoicePDFs
     end
 
     # Exchange Auth Token
-    # Exchange a Firebase ID token for account info.  Use this on login: the client authenticates with Firebase, sends the ID token here, and receives the InvoicePDFs account details. The Firebase token itself is used as the Bearer token for subsequent API calls.
+    # Exchange a Firebase ID token for account info.  Use this on login: the client authenticates with Firebase, sends the ID token here, and receives the InvoicePDFs account details. The Firebase token itself is used as the Bearer token for subsequent API calls. The token&#39;s email must be verified (403 &#x60;email_not_verified&#x60; otherwise).
     # @param auth_token_request [AuthTokenRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(AuthTokenResponse, Integer, Hash)>] AuthTokenResponse data, response status code and response headers
@@ -270,7 +270,7 @@ module InvoicePDFs
     end
 
     # Register
-    # Register a new account using a Firebase ID token.  The client authenticates with Firebase (email/password, Google, etc.) and sends the resulting ID token here to create an InvoicePDFs account.
+    # Register a new account using a Firebase ID token.  The client authenticates with Firebase (email/password, Google, etc.) and sends the resulting ID token here to create an InvoicePDFs account. The token's email must be verified (403 `email_not_verified` otherwise), and the account is named from the token; `name` is ignored.
     # @param auth_register_request [AuthRegisterRequest] 
     # @param [Hash] opts the optional parameters
     # @return [AuthRegisterResponse]
@@ -280,7 +280,7 @@ module InvoicePDFs
     end
 
     # Register
-    # Register a new account using a Firebase ID token.  The client authenticates with Firebase (email/password, Google, etc.) and sends the resulting ID token here to create an InvoicePDFs account.
+    # Register a new account using a Firebase ID token.  The client authenticates with Firebase (email/password, Google, etc.) and sends the resulting ID token here to create an InvoicePDFs account. The token&#39;s email must be verified (403 &#x60;email_not_verified&#x60; otherwise), and the account is named from the token; &#x60;name&#x60; is ignored.
     # @param auth_register_request [AuthRegisterRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(AuthRegisterResponse, Integer, Hash)>] AuthRegisterResponse data, response status code and response headers
