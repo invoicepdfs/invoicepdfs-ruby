@@ -14,6 +14,7 @@
 | **header_text** | **String** |  | [optional] |
 | **footer_text** | **String** |  |  |
 | **hide_invoicepdfs_branding** | **Boolean** |  |  |
+| **show_header_total** | **Boolean** |  | [optional][default to true] |
 | **created_at** | **String** |  |  |
 | **updated_at** | **String** |  |  |
 
@@ -33,6 +34,7 @@ instance = InvoicePDFs::BrandingProfileOut.new(
   header_text: null,
   footer_text: null,
   hide_invoicepdfs_branding: null,
+  show_header_total: null,
   created_at: null,
   updated_at: null
 )

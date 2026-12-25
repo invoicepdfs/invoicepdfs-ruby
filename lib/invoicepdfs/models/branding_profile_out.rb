@@ -35,6 +35,8 @@ module InvoicePDFs
 
     attr_accessor :hide_invoicepdfs_branding
 
+    attr_accessor :show_header_total
+
     attr_accessor :created_at
 
     attr_accessor :updated_at
@@ -52,6 +54,7 @@ module InvoicePDFs
         :'header_text' => :'header_text',
         :'footer_text' => :'footer_text',
         :'hide_invoicepdfs_branding' => :'hide_invoicepdfs_branding',
+        :'show_header_total' => :'show_header_total',
         :'created_at' => :'created_at',
         :'updated_at' => :'updated_at'
       }
@@ -75,6 +78,7 @@ module InvoicePDFs
         :'header_text' => :'String',
         :'footer_text' => :'String',
         :'hide_invoicepdfs_branding' => :'Boolean',
+        :'show_header_total' => :'Boolean',
         :'created_at' => :'String',
         :'updated_at' => :'String'
       }
@@ -156,6 +160,12 @@ module InvoicePDFs
         self.hide_invoicepdfs_branding = attributes[:'hide_invoicepdfs_branding']
       else
         self.hide_invoicepdfs_branding = nil
+      end
+
+      if attributes.key?(:'show_header_total')
+        self.show_header_total = attributes[:'show_header_total']
+      else
+        self.show_header_total = true
       end
 
       if attributes.key?(:'created_at')
@@ -246,6 +256,7 @@ module InvoicePDFs
           header_text == o.header_text &&
           footer_text == o.footer_text &&
           hide_invoicepdfs_branding == o.hide_invoicepdfs_branding &&
+          show_header_total == o.show_header_total &&
           created_at == o.created_at &&
           updated_at == o.updated_at
     end
@@ -259,7 +270,7 @@ module InvoicePDFs
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, name, is_default, logo_file_id, primary_color, accent_color, font_family, header_text, footer_text, hide_invoicepdfs_branding, created_at, updated_at].hash
+      [id, name, is_default, logo_file_id, primary_color, accent_color, font_family, header_text, footer_text, hide_invoicepdfs_branding, show_header_total, created_at, updated_at].hash
     end
 
     # Builds the object from hash
