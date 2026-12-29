@@ -16,7 +16,7 @@ require 'time'
 module InvoicePDFs
   # Render options for a document that is already stored.  For ``POST /documents/{id}/renders``. The stateless ``POST /documents/render`` takes the whole document inline instead.
   class DocumentRenderOptions
-    # Which design to print with: a built-in template such as `tpl_modern` or `tpl_classic`, or the `id` of a custom template.
+    # Which design to print with: a built-in template such as `tpl_graphite` or `tpl_orbit`, or the `id` of a custom template. One that does not exist prints with `tpl_graphite`, and `template_id` in the answer says so.
     attr_accessor :template_id
 
     attr_accessor :template_version
@@ -104,7 +104,7 @@ module InvoicePDFs
       if attributes.key?(:'template_id')
         self.template_id = attributes[:'template_id']
       else
-        self.template_id = 'tpl_modern'
+        self.template_id = 'tpl_graphite'
       end
 
       if attributes.key?(:'template_version')

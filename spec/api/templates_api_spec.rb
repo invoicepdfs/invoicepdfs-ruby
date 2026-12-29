@@ -47,7 +47,7 @@ describe 'TemplatesApi' do
   # unit tests for delete_template
   # Delete Template
   # Remove a custom template.  &#x60;409&#x60; if a document or a recurring schedule still names it.
-  # @param template_id The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.
+  # @param template_id The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.
   # @param [Hash] opts the optional parameters
   # @return [nil]
   describe 'delete_template test' do
@@ -59,7 +59,7 @@ describe 'TemplatesApi' do
   # unit tests for duplicate_template
   # Duplicate Template
   # Copy a custom template into a new &#x60;draft&#x60;, to change without affecting the original.
-  # @param template_id The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.
+  # @param template_id The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.
   # @param [Hash] opts the optional parameters
   # @return [CustomTemplateResponse]
   describe 'duplicate_template test' do
@@ -70,8 +70,8 @@ describe 'TemplatesApi' do
 
   # unit tests for get_builtin_template
   # Get Builtin Template
-  # One built-in template: its id, name and the options it accepts.
-  # @param template_id The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.
+  # One built-in template: what it looks like and every setting it uses.
+  # @param template_id The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.
   # @param [Hash] opts the optional parameters
   # @return [TemplateDetailResponse]
   describe 'get_builtin_template test' do
@@ -83,7 +83,7 @@ describe 'TemplatesApi' do
   # unit tests for get_custom_template
   # Get Custom Template
   # One of this account&#39;s templates.
-  # @param template_id The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.
+  # @param template_id The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.
   # @param [Hash] opts the optional parameters
   # @return [CustomTemplateResponse]
   describe 'get_custom_template test' do
@@ -94,11 +94,23 @@ describe 'TemplatesApi' do
 
   # unit tests for get_template
   # Get Template
-  # One built-in template: its id, name and the options it accepts.
-  # @param template_id The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.
+  # One built-in template: what it looks like and every setting it uses.  &#x60;data.config&#x60; holds the settings. To make a design of your own from it, call &#x60;create_template&#x60; with this &#x60;template_id&#x60; as &#x60;base_template_id&#x60; and only the settings to change in &#x60;config&#x60;.
+  # @param template_id The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.
   # @param [Hash] opts the optional parameters
   # @return [TemplateDetailResponse]
   describe 'get_template test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
+  # unit tests for get_template_preview
+  # Get Template Preview
+  # See a built-in template: a picture of a sample invoice printed in it.  The picture is already made, so this is free: it uses no render. To see the design with your own data, use &#x60;preview_template&#x60;, which does.
+  # @param template_id The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.
+  # @param [Hash] opts the optional parameters
+  # @return [File]
+  describe 'get_template_preview test' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
     end
@@ -119,8 +131,12 @@ describe 'TemplatesApi' do
 
   # unit tests for list_templates
   # List Templates
-  # List the built-in designs every account can render with.  Use it to find a valid template id before rendering — the &#x60;template_id&#x60; of &#x60;create_document_render&#x60; or &#x60;template.id&#x60; of &#x60;render_document&#x60;. Your own designs are listed separately by &#x60;list_custom_templates&#x60;.  Returns &#x60;data&#x60;, every built-in template with its &#x60;template_id&#x60; (such as &#x60;tpl_modern&#x60;) and &#x60;name&#x60;. There is no paging; the list is short.
+  # List the built-in designs every account can render with.  Use it to find a valid template id before rendering — the &#x60;template_id&#x60; of &#x60;create_document_render&#x60; or &#x60;template.id&#x60; of &#x60;render_document&#x60;. There are almost 200, so narrow them with &#x60;search&#x60;, &#x60;category&#x60; or &#x60;color&#x60;, and offer the user a few. &#x60;get_template_preview&#x60; shows what one looks like. Your own designs are listed separately by &#x60;list_custom_templates&#x60;.  Returns &#x60;data&#x60;, each design with its &#x60;template_id&#x60; (such as &#x60;tpl_graphite&#x60;), &#x60;name&#x60;, a one-line &#x60;description&#x60;, &#x60;colors&#x60;, &#x60;tags&#x60; and a public &#x60;preview_url&#x60; to show the user. &#x60;pagination.has_more&#x60; says whether &#x60;limit&#x60; left some out.
   # @param [Hash] opts the optional parameters
+  # @option opts [String] :search Words the design must match, all of them, in its name, description, colours or tags, such as &#x60;navy serif&#x60; or &#x60;striped rows&#x60;.
+  # @option opts [String] :category &#x60;basic&#x60; (plain, on white paper) or &#x60;colorful&#x60;.
+  # @option opts [String] :color A colour the design shows.
+  # @option opts [Integer] :limit The most to return. All of them by default.
   # @return [TemplatesListResponse]
   describe 'list_templates test' do
     it 'should work' do
@@ -131,7 +147,7 @@ describe 'TemplatesApi' do
   # unit tests for preview_template
   # Preview Template
   # Render a template against sample data to see how it looks.  **This is a real render**: it counts against the monthly quota and is metered like any other, because it does the same work. Use it to check a design, not as a way to render documents.
-  # @param template_id The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.
+  # @param template_id The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.
   # @param document_render_request 
   # @param [Hash] opts the optional parameters
   # @option opts [Integer] :version Preview the config this version recorded rather than the template&#39;s current config. Only a custom (&#x60;ctpl_&#x60;) template has versions.
@@ -146,7 +162,7 @@ describe 'TemplatesApi' do
   # unit tests for publish_template
   # Publish Template
   # Mark a custom template &#x60;published&#x60;.  &#x60;409&#x60; if it is published already. Publishing is what makes a version pinnable, so a document rendered months from now can still be reproduced.
-  # @param template_id The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.
+  # @param template_id The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.
   # @param [Hash] opts the optional parameters
   # @return [CustomTemplateResponse]
   describe 'publish_template test' do
@@ -158,7 +174,7 @@ describe 'TemplatesApi' do
   # unit tests for update_template
   # Update Template
   # Change a custom template. Only the fields you send are changed.
-  # @param template_id The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.
+  # @param template_id The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.
   # @param template_patch_request 
   # @param [Hash] opts the optional parameters
   # @return [CustomTemplateResponse]

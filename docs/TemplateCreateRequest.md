@@ -6,7 +6,7 @@
 | ---- | ---- | ----------- | ----- |
 | **name** | **String** | A name for the template, shown when templates are listed; it is not printed on documents. |  |
 | **description** | **String** |  | [optional] |
-| **base_template_id** | **String** | The built-in design this template adjusts: &#x60;tpl_modern&#x60; (the default), &#x60;tpl_classic&#x60;, &#x60;tpl_minimal&#x60;, &#x60;tpl_bold&#x60;, &#x60;tpl_compact&#x60; or &#x60;tpl_refined&#x60;. Any other id is refused, and it cannot be changed later. | [optional][default to &#39;tpl_modern&#39;] |
+| **base_template_id** | **String** | The built-in design this template adjusts, &#x60;tpl_graphite&#x60; by default. &#x60;GET /templates&#x60; lists them all. One that does not exist is saved as the default. It cannot be changed later. | [optional][default to &#39;tpl_graphite&#39;] |
 | **config** | [**TemplateConfig**](TemplateConfig.md) |  | [optional] |
 
 ## Example

@@ -27,8 +27,10 @@ module InvoicePDFs
 
     attr_accessor :hide_invoicepdfs_branding
 
-    # Print the total in the header of the first page, beside the document number and dates. false leaves it out; the totals table after the line items always shows the total. Default true. Has no effect on a template without a header total, such as `tpl_refined`, or on a delivery note, which prints no amounts.
+    # Print the total in the header of the first page, beside the document number and dates. false leaves it out; the totals table after the line items always shows the total. Default true. Has no effect on a delivery note, which prints no amounts.
     attr_accessor :show_header_total
+
+    attr_accessor :style
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
@@ -39,7 +41,8 @@ module InvoicePDFs
         :'font_family' => :'font_family',
         :'footer_text' => :'footer_text',
         :'hide_invoicepdfs_branding' => :'hide_invoicepdfs_branding',
-        :'show_header_total' => :'show_header_total'
+        :'show_header_total' => :'show_header_total',
+        :'style' => :'style'
       }
     end
 
@@ -57,7 +60,8 @@ module InvoicePDFs
         :'font_family' => :'String',
         :'footer_text' => :'String',
         :'hide_invoicepdfs_branding' => :'Boolean',
-        :'show_header_total' => :'Boolean'
+        :'show_header_total' => :'Boolean',
+        :'style' => :'TemplateStyle'
       }
     end
 
@@ -66,6 +70,7 @@ module InvoicePDFs
       Set.new([
         :'logo_file_id',
         :'font_family',
+        :'style'
       ])
     end
 
@@ -121,6 +126,10 @@ module InvoicePDFs
       else
         self.show_header_total = true
       end
+
+      if attributes.key?(:'style')
+        self.style = attributes[:'style']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -149,7 +158,8 @@ module InvoicePDFs
           font_family == o.font_family &&
           footer_text == o.footer_text &&
           hide_invoicepdfs_branding == o.hide_invoicepdfs_branding &&
-          show_header_total == o.show_header_total
+          show_header_total == o.show_header_total &&
+          style == o.style
     end
 
     # @see the `==` method
@@ -161,7 +171,7 @@ module InvoicePDFs
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [logo_file_id, primary_color, accent_color, font_family, footer_text, hide_invoicepdfs_branding, show_header_total].hash
+      [logo_file_id, primary_color, accent_color, font_family, footer_text, hide_invoicepdfs_branding, show_header_total, style].hash
     end
 
     # Builds the object from hash

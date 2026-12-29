@@ -19,6 +19,24 @@ module InvoicePDFs
 
     attr_accessor :name
 
+    # What the design looks like, in one line.
+    attr_accessor :description
+
+    # `basic` is plain on white paper; `colorful` has tinted paper or filled areas.
+    attr_accessor :category
+
+    # The colours it shows, the main one first.
+    attr_accessor :colors
+
+    # Its typeface and layout, such as `serif`, `striped rows` or `side column`.
+    attr_accessor :tags
+
+    # A picture of a sample invoice in this design (WebP, 1000 pixels wide). Public.
+    attr_accessor :preview_url
+
+    # The same picture, 400 pixels wide. Public.
+    attr_accessor :thumbnail_url
+
     attr_accessor :document_type
 
     class EnumAttributeValidator
@@ -48,6 +66,12 @@ module InvoicePDFs
       {
         :'template_id' => :'template_id',
         :'name' => :'name',
+        :'description' => :'description',
+        :'category' => :'category',
+        :'colors' => :'colors',
+        :'tags' => :'tags',
+        :'preview_url' => :'preview_url',
+        :'thumbnail_url' => :'thumbnail_url',
         :'document_type' => :'document_type'
       }
     end
@@ -62,6 +86,12 @@ module InvoicePDFs
       {
         :'template_id' => :'String',
         :'name' => :'String',
+        :'description' => :'String',
+        :'category' => :'String',
+        :'colors' => :'Array<String>',
+        :'tags' => :'Array<String>',
+        :'preview_url' => :'String',
+        :'thumbnail_url' => :'String',
         :'document_type' => :'String'
       }
     end
@@ -99,6 +129,46 @@ module InvoicePDFs
         self.name = nil
       end
 
+      if attributes.key?(:'description')
+        self.description = attributes[:'description']
+      else
+        self.description = nil
+      end
+
+      if attributes.key?(:'category')
+        self.category = attributes[:'category']
+      else
+        self.category = nil
+      end
+
+      if attributes.key?(:'colors')
+        if (value = attributes[:'colors']).is_a?(Array)
+          self.colors = value
+        end
+      else
+        self.colors = nil
+      end
+
+      if attributes.key?(:'tags')
+        if (value = attributes[:'tags']).is_a?(Array)
+          self.tags = value
+        end
+      else
+        self.tags = nil
+      end
+
+      if attributes.key?(:'preview_url')
+        self.preview_url = attributes[:'preview_url']
+      else
+        self.preview_url = nil
+      end
+
+      if attributes.key?(:'thumbnail_url')
+        self.thumbnail_url = attributes[:'thumbnail_url']
+      else
+        self.thumbnail_url = nil
+      end
+
       if attributes.key?(:'document_type')
         self.document_type = attributes[:'document_type']
       else
@@ -119,6 +189,30 @@ module InvoicePDFs
         invalid_properties.push('invalid value for "name", name cannot be nil.')
       end
 
+      if @description.nil?
+        invalid_properties.push('invalid value for "description", description cannot be nil.')
+      end
+
+      if @category.nil?
+        invalid_properties.push('invalid value for "category", category cannot be nil.')
+      end
+
+      if @colors.nil?
+        invalid_properties.push('invalid value for "colors", colors cannot be nil.')
+      end
+
+      if @tags.nil?
+        invalid_properties.push('invalid value for "tags", tags cannot be nil.')
+      end
+
+      if @preview_url.nil?
+        invalid_properties.push('invalid value for "preview_url", preview_url cannot be nil.')
+      end
+
+      if @thumbnail_url.nil?
+        invalid_properties.push('invalid value for "thumbnail_url", thumbnail_url cannot be nil.')
+      end
+
       invalid_properties
     end
 
@@ -128,9 +222,27 @@ module InvoicePDFs
       warn '[DEPRECATED] the `valid?` method is obsolete'
       return false if @template_id.nil?
       return false if @name.nil?
+      return false if @description.nil?
+      return false if @category.nil?
+      category_validator = EnumAttributeValidator.new('String', ["basic", "colorful"])
+      return false unless category_validator.valid?(@category)
+      return false if @colors.nil?
+      return false if @tags.nil?
+      return false if @preview_url.nil?
+      return false if @thumbnail_url.nil?
       document_type_validator = EnumAttributeValidator.new('String', ["invoice"])
       return false unless document_type_validator.valid?(@document_type)
       true
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] category Object to be assigned
+    def category=(category)
+      validator = EnumAttributeValidator.new('String', ["basic", "colorful"])
+      unless validator.valid?(category)
+        fail ArgumentError, "invalid value for \"category\", must be one of #{validator.allowable_values}."
+      end
+      @category = category
     end
 
     # Custom attribute writer method checking allowed values (enum).
@@ -150,6 +262,12 @@ module InvoicePDFs
       self.class == o.class &&
           template_id == o.template_id &&
           name == o.name &&
+          description == o.description &&
+          category == o.category &&
+          colors == o.colors &&
+          tags == o.tags &&
+          preview_url == o.preview_url &&
+          thumbnail_url == o.thumbnail_url &&
           document_type == o.document_type
     end
 
@@ -162,7 +280,7 @@ module InvoicePDFs
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [template_id, name, document_type].hash
+      [template_id, name, description, category, colors, tags, preview_url, thumbnail_url, document_type].hash
     end
 
     # Builds the object from hash

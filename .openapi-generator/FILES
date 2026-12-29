@@ -225,6 +225,7 @@ docs/TemplateCreateRequest.md
 docs/TemplateDetail.md
 docs/TemplateDetailResponse.md
 docs/TemplatePatchRequest.md
+docs/TemplateStyle.md
 docs/TemplateSummary.md
 docs/TemplateVersionCreateRequest.md
 docs/TemplateVersionOut.md
@@ -492,6 +493,7 @@ lib/invoicepdfs/models/template_create_request.rb
 lib/invoicepdfs/models/template_detail.rb
 lib/invoicepdfs/models/template_detail_response.rb
 lib/invoicepdfs/models/template_patch_request.rb
+lib/invoicepdfs/models/template_style.rb
 lib/invoicepdfs/models/template_summary.rb
 lib/invoicepdfs/models/template_version_create_request.rb
 lib/invoicepdfs/models/template_version_out.rb
@@ -750,6 +752,7 @@ spec/models/template_create_request_spec.rb
 spec/models/template_detail_response_spec.rb
 spec/models/template_detail_spec.rb
 spec/models/template_patch_request_spec.rb
+spec/models/template_style_spec.rb
 spec/models/template_summary_spec.rb
 spec/models/template_version_create_request_spec.rb
 spec/models/template_version_out_spec.rb

@@ -21,7 +21,7 @@ module InvoicePDFs
     # The documents to render, 1 to 500. Each one that renders becomes one PDF in the batch's ZIP, named after its `external_id`, or its item id when it has none.
     attr_accessor :items
 
-    # The template every item renders with: a built-in id such as `tpl_modern` (the default) or one of your `ctpl_` templates. An unknown id refuses the whole batch.
+    # The template every item renders with: a built-in id such as `tpl_graphite` (the default) or one of your `ctpl_` templates. One that does not exist prints with `tpl_graphite`, and `template_id` in the answer says so.
     attr_accessor :template_id
 
     attr_accessor :template_version
@@ -116,7 +116,7 @@ module InvoicePDFs
       if attributes.key?(:'template_id')
         self.template_id = attributes[:'template_id']
       else
-        self.template_id = 'tpl_modern'
+        self.template_id = 'tpl_graphite'
       end
 
       if attributes.key?(:'template_version')

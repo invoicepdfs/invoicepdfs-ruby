@@ -9,6 +9,7 @@
 | **font_family** | **String** |  | [optional] |
 | **header_text** | **String** |  | [optional] |
 | **footer_text** | **String** |  | [optional] |
+| **style** | [**TemplateStyle**](TemplateStyle.md) |  | [optional] |
 
 ## Example
 
@@ -20,7 +21,8 @@ instance = InvoicePDFs::TemplateConfig.new(
   accent_color: null,
   font_family: null,
   header_text: null,
-  footer_text: null
+  footer_text: null,
+  style: null
 )
 ```
 

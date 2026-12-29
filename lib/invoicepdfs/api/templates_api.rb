@@ -89,7 +89,7 @@ module InvoicePDFs
 
     # Delete Template
     # Remove a custom template.  `409` if a document or a recurring schedule still names it.
-    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.
+    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.
     # @param [Hash] opts the optional parameters
     # @return [nil]
     def delete_template(template_id, opts = {})
@@ -99,7 +99,7 @@ module InvoicePDFs
 
     # Delete Template
     # Remove a custom template.  &#x60;409&#x60; if a document or a recurring schedule still names it.
-    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.
+    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def delete_template_with_http_info(template_id, opts = {})
@@ -152,7 +152,7 @@ module InvoicePDFs
 
     # Duplicate Template
     # Copy a custom template into a new `draft`, to change without affecting the original.
-    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.
+    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.
     # @param [Hash] opts the optional parameters
     # @return [CustomTemplateResponse]
     def duplicate_template(template_id, opts = {})
@@ -162,7 +162,7 @@ module InvoicePDFs
 
     # Duplicate Template
     # Copy a custom template into a new &#x60;draft&#x60;, to change without affecting the original.
-    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.
+    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.
     # @param [Hash] opts the optional parameters
     # @return [Array<(CustomTemplateResponse, Integer, Hash)>] CustomTemplateResponse data, response status code and response headers
     def duplicate_template_with_http_info(template_id, opts = {})
@@ -214,8 +214,8 @@ module InvoicePDFs
     end
 
     # Get Builtin Template
-    # One built-in template: its id, name and the options it accepts.
-    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.
+    # One built-in template: what it looks like and every setting it uses.
+    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.
     # @param [Hash] opts the optional parameters
     # @return [TemplateDetailResponse]
     def get_builtin_template(template_id, opts = {})
@@ -224,8 +224,8 @@ module InvoicePDFs
     end
 
     # Get Builtin Template
-    # One built-in template: its id, name and the options it accepts.
-    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.
+    # One built-in template: what it looks like and every setting it uses.
+    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.
     # @param [Hash] opts the optional parameters
     # @return [Array<(TemplateDetailResponse, Integer, Hash)>] TemplateDetailResponse data, response status code and response headers
     def get_builtin_template_with_http_info(template_id, opts = {})
@@ -278,7 +278,7 @@ module InvoicePDFs
 
     # Get Custom Template
     # One of this account's templates.
-    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.
+    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.
     # @param [Hash] opts the optional parameters
     # @return [CustomTemplateResponse]
     def get_custom_template(template_id, opts = {})
@@ -288,7 +288,7 @@ module InvoicePDFs
 
     # Get Custom Template
     # One of this account&#39;s templates.
-    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.
+    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.
     # @param [Hash] opts the optional parameters
     # @return [Array<(CustomTemplateResponse, Integer, Hash)>] CustomTemplateResponse data, response status code and response headers
     def get_custom_template_with_http_info(template_id, opts = {})
@@ -340,8 +340,8 @@ module InvoicePDFs
     end
 
     # Get Template
-    # One built-in template: its id, name and the options it accepts.
-    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.
+    # One built-in template: what it looks like and every setting it uses.  `data.config` holds the settings. To make a design of your own from it, call `create_template` with this `template_id` as `base_template_id` and only the settings to change in `config`.
+    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.
     # @param [Hash] opts the optional parameters
     # @return [TemplateDetailResponse]
     def get_template(template_id, opts = {})
@@ -350,8 +350,8 @@ module InvoicePDFs
     end
 
     # Get Template
-    # One built-in template: its id, name and the options it accepts.
-    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.
+    # One built-in template: what it looks like and every setting it uses.  &#x60;data.config&#x60; holds the settings. To make a design of your own from it, call &#x60;create_template&#x60; with this &#x60;template_id&#x60; as &#x60;base_template_id&#x60; and only the settings to change in &#x60;config&#x60;.
+    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.
     # @param [Hash] opts the optional parameters
     # @return [Array<(TemplateDetailResponse, Integer, Hash)>] TemplateDetailResponse data, response status code and response headers
     def get_template_with_http_info(template_id, opts = {})
@@ -398,6 +398,69 @@ module InvoicePDFs
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: TemplatesApi#get_template\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Get Template Preview
+    # See a built-in template: a picture of a sample invoice printed in it.  The picture is already made, so this is free: it uses no render. To see the design with your own data, use `preview_template`, which does.
+    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.
+    # @param [Hash] opts the optional parameters
+    # @return [File]
+    def get_template_preview(template_id, opts = {})
+      data, _status_code, _headers = get_template_preview_with_http_info(template_id, opts)
+      data
+    end
+
+    # Get Template Preview
+    # See a built-in template: a picture of a sample invoice printed in it.  The picture is already made, so this is free: it uses no render. To see the design with your own data, use &#x60;preview_template&#x60;, which does.
+    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(File, Integer, Hash)>] File data, response status code and response headers
+    def get_template_preview_with_http_info(template_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: TemplatesApi.get_template_preview ...'
+      end
+      # verify the required parameter 'template_id' is set
+      if @api_client.config.client_side_validation && template_id.nil?
+        fail ArgumentError, "Missing the required parameter 'template_id' when calling TemplatesApi.get_template_preview"
+      end
+      # resource path
+      local_var_path = '/api/v1/templates/{template_id}/preview'.sub('{' + 'template_id' + '}', CGI.escape(template_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['image/webp', 'application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'File'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['HTTPBearer']
+
+      new_options = opts.merge(
+        :operation => :"TemplatesApi.get_template_preview",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: TemplatesApi#get_template_preview\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -474,8 +537,12 @@ module InvoicePDFs
     end
 
     # List Templates
-    # List the built-in designs every account can render with.  Use it to find a valid template id before rendering — the `template_id` of `create_document_render` or `template.id` of `render_document`. Your own designs are listed separately by `list_custom_templates`.  Returns `data`, every built-in template with its `template_id` (such as `tpl_modern`) and `name`. There is no paging; the list is short.
+    # List the built-in designs every account can render with.  Use it to find a valid template id before rendering — the `template_id` of `create_document_render` or `template.id` of `render_document`. There are almost 200, so narrow them with `search`, `category` or `color`, and offer the user a few. `get_template_preview` shows what one looks like. Your own designs are listed separately by `list_custom_templates`.  Returns `data`, each design with its `template_id` (such as `tpl_graphite`), `name`, a one-line `description`, `colors`, `tags` and a public `preview_url` to show the user. `pagination.has_more` says whether `limit` left some out.
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :search Words the design must match, all of them, in its name, description, colours or tags, such as &#x60;navy serif&#x60; or &#x60;striped rows&#x60;.
+    # @option opts [String] :category &#x60;basic&#x60; (plain, on white paper) or &#x60;colorful&#x60;.
+    # @option opts [String] :color A colour the design shows.
+    # @option opts [Integer] :limit The most to return. All of them by default.
     # @return [TemplatesListResponse]
     def list_templates(opts = {})
       data, _status_code, _headers = list_templates_with_http_info(opts)
@@ -483,18 +550,46 @@ module InvoicePDFs
     end
 
     # List Templates
-    # List the built-in designs every account can render with.  Use it to find a valid template id before rendering — the &#x60;template_id&#x60; of &#x60;create_document_render&#x60; or &#x60;template.id&#x60; of &#x60;render_document&#x60;. Your own designs are listed separately by &#x60;list_custom_templates&#x60;.  Returns &#x60;data&#x60;, every built-in template with its &#x60;template_id&#x60; (such as &#x60;tpl_modern&#x60;) and &#x60;name&#x60;. There is no paging; the list is short.
+    # List the built-in designs every account can render with.  Use it to find a valid template id before rendering — the &#x60;template_id&#x60; of &#x60;create_document_render&#x60; or &#x60;template.id&#x60; of &#x60;render_document&#x60;. There are almost 200, so narrow them with &#x60;search&#x60;, &#x60;category&#x60; or &#x60;color&#x60;, and offer the user a few. &#x60;get_template_preview&#x60; shows what one looks like. Your own designs are listed separately by &#x60;list_custom_templates&#x60;.  Returns &#x60;data&#x60;, each design with its &#x60;template_id&#x60; (such as &#x60;tpl_graphite&#x60;), &#x60;name&#x60;, a one-line &#x60;description&#x60;, &#x60;colors&#x60;, &#x60;tags&#x60; and a public &#x60;preview_url&#x60; to show the user. &#x60;pagination.has_more&#x60; says whether &#x60;limit&#x60; left some out.
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :search Words the design must match, all of them, in its name, description, colours or tags, such as &#x60;navy serif&#x60; or &#x60;striped rows&#x60;.
+    # @option opts [String] :category &#x60;basic&#x60; (plain, on white paper) or &#x60;colorful&#x60;.
+    # @option opts [String] :color A colour the design shows.
+    # @option opts [Integer] :limit The most to return. All of them by default.
     # @return [Array<(TemplatesListResponse, Integer, Hash)>] TemplatesListResponse data, response status code and response headers
     def list_templates_with_http_info(opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: TemplatesApi.list_templates ...'
       end
+      if @api_client.config.client_side_validation && !opts[:'search'].nil? && opts[:'search'].to_s.length > 200
+        fail ArgumentError, 'invalid value for "opts[:"search"]" when calling TemplatesApi.list_templates, the character length must be smaller than or equal to 200.'
+      end
+
+      allowable_values = ["basic", "colorful"]
+      if @api_client.config.client_side_validation && opts[:'category'] && !allowable_values.include?(opts[:'category'])
+        fail ArgumentError, "invalid value for \"category\", must be one of #{allowable_values}"
+      end
+      allowable_values = ["black", "grey", "brown", "blue", "teal", "green", "red", "orange", "purple", "yellow", "pink"]
+      if @api_client.config.client_side_validation && opts[:'color'] && !allowable_values.include?(opts[:'color'])
+        fail ArgumentError, "invalid value for \"color\", must be one of #{allowable_values}"
+      end
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] > 500
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling TemplatesApi.list_templates, must be smaller than or equal to 500.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling TemplatesApi.list_templates, must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/api/v1/templates'
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'search'] = opts[:'search'] if !opts[:'search'].nil?
+      query_params[:'category'] = opts[:'category'] if !opts[:'category'].nil?
+      query_params[:'color'] = opts[:'color'] if !opts[:'color'].nil?
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}
@@ -532,7 +627,7 @@ module InvoicePDFs
 
     # Preview Template
     # Render a template against sample data to see how it looks.  **This is a real render**: it counts against the monthly quota and is metered like any other, because it does the same work. Use it to check a design, not as a way to render documents.
-    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.
+    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.
     # @param document_render_request [DocumentRenderRequest] 
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :version Preview the config this version recorded rather than the template&#39;s current config. Only a custom (&#x60;ctpl_&#x60;) template has versions.
@@ -545,7 +640,7 @@ module InvoicePDFs
 
     # Preview Template
     # Render a template against sample data to see how it looks.  **This is a real render**: it counts against the monthly quota and is metered like any other, because it does the same work. Use it to check a design, not as a way to render documents.
-    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.
+    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.
     # @param document_render_request [DocumentRenderRequest] 
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :version Preview the config this version recorded rather than the template&#39;s current config. Only a custom (&#x60;ctpl_&#x60;) template has versions.
@@ -616,7 +711,7 @@ module InvoicePDFs
 
     # Publish Template
     # Mark a custom template `published`.  `409` if it is published already. Publishing is what makes a version pinnable, so a document rendered months from now can still be reproduced.
-    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.
+    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.
     # @param [Hash] opts the optional parameters
     # @return [CustomTemplateResponse]
     def publish_template(template_id, opts = {})
@@ -626,7 +721,7 @@ module InvoicePDFs
 
     # Publish Template
     # Mark a custom template &#x60;published&#x60;.  &#x60;409&#x60; if it is published already. Publishing is what makes a version pinnable, so a document rendered months from now can still be reproduced.
-    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.
+    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.
     # @param [Hash] opts the optional parameters
     # @return [Array<(CustomTemplateResponse, Integer, Hash)>] CustomTemplateResponse data, response status code and response headers
     def publish_template_with_http_info(template_id, opts = {})
@@ -679,7 +774,7 @@ module InvoicePDFs
 
     # Update Template
     # Change a custom template. Only the fields you send are changed.
-    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.
+    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.
     # @param template_patch_request [TemplatePatchRequest] 
     # @param [Hash] opts the optional parameters
     # @return [CustomTemplateResponse]
@@ -690,7 +785,7 @@ module InvoicePDFs
 
     # Update Template
     # Change a custom template. Only the fields you send are changed.
-    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.
+    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.
     # @param template_patch_request [TemplatePatchRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(CustomTemplateResponse, Integer, Hash)>] CustomTemplateResponse data, response status code and response headers

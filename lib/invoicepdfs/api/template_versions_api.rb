@@ -21,7 +21,7 @@ module InvoicePDFs
     end
     # Create Template Version
     # Snapshot a template's current configuration as a new version.  A document can pin a version, so a render months later reproduces the design that was live when it was issued rather than today's.
-    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.
+    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.
     # @param template_version_create_request [TemplateVersionCreateRequest] 
     # @param [Hash] opts the optional parameters
     # @return [TemplateVersionResponse]
@@ -32,7 +32,7 @@ module InvoicePDFs
 
     # Create Template Version
     # Snapshot a template&#39;s current configuration as a new version.  A document can pin a version, so a render months later reproduces the design that was live when it was issued rather than today&#39;s.
-    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.
+    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.
     # @param template_version_create_request [TemplateVersionCreateRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(TemplateVersionResponse, Integer, Hash)>] TemplateVersionResponse data, response status code and response headers
@@ -95,7 +95,7 @@ module InvoicePDFs
 
     # Get Template Version
     # One version's stored configuration.
-    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.
+    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.
     # @param version [Integer] The template version&#39;s number, from the template&#39;s version list.
     # @param [Hash] opts the optional parameters
     # @return [TemplateVersionResponse]
@@ -106,7 +106,7 @@ module InvoicePDFs
 
     # Get Template Version
     # One version&#39;s stored configuration.
-    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.
+    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.
     # @param version [Integer] The template version&#39;s number, from the template&#39;s version list.
     # @param [Hash] opts the optional parameters
     # @return [Array<(TemplateVersionResponse, Integer, Hash)>] TemplateVersionResponse data, response status code and response headers
@@ -164,7 +164,7 @@ module InvoicePDFs
 
     # List Template Versions
     # Every published version of a custom template, newest first.
-    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.
+    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.
     # @param [Hash] opts the optional parameters
     # @return [TemplateVersionsListResponse]
     def list_template_versions(template_id, opts = {})
@@ -174,7 +174,7 @@ module InvoicePDFs
 
     # List Template Versions
     # Every published version of a custom template, newest first.
-    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.
+    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.
     # @param [Hash] opts the optional parameters
     # @return [Array<(TemplateVersionsListResponse, Integer, Hash)>] TemplateVersionsListResponse data, response status code and response headers
     def list_template_versions_with_http_info(template_id, opts = {})
@@ -227,7 +227,7 @@ module InvoicePDFs
 
     # Restore Template Version
     # Put a template back to the config a version recorded.  The template moves; the version does not. Restoring v1 over v3's config does not delete v3 or renumber anything — the next snapshot is v4, and the history stays a record of what happened rather than a record of the last decision. Take a version first if the config being replaced is worth keeping.
-    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.
+    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.
     # @param version [Integer] The template version&#39;s number, from the template&#39;s version list.
     # @param [Hash] opts the optional parameters
     # @return [TemplateVersionResponse]
@@ -238,7 +238,7 @@ module InvoicePDFs
 
     # Restore Template Version
     # Put a template back to the config a version recorded.  The template moves; the version does not. Restoring v1 over v3&#39;s config does not delete v3 or renumber anything — the next snapshot is v4, and the history stays a record of what happened rather than a record of the last decision. Take a version first if the config being replaced is worth keeping.
-    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created.
+    # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.
     # @param version [Integer] The template version&#39;s number, from the template&#39;s version list.
     # @param [Hash] opts the optional parameters
     # @return [Array<(TemplateVersionResponse, Integer, Hash)>] TemplateVersionResponse data, response status code and response headers

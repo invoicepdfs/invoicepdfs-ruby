@@ -26,6 +26,8 @@ module InvoicePDFs
 
     attr_accessor :footer_text
 
+    attr_accessor :style
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -33,7 +35,8 @@ module InvoicePDFs
         :'accent_color' => :'accent_color',
         :'font_family' => :'font_family',
         :'header_text' => :'header_text',
-        :'footer_text' => :'footer_text'
+        :'footer_text' => :'footer_text',
+        :'style' => :'style'
       }
     end
 
@@ -49,7 +52,8 @@ module InvoicePDFs
         :'accent_color' => :'String',
         :'font_family' => :'String',
         :'header_text' => :'String',
-        :'footer_text' => :'String'
+        :'footer_text' => :'String',
+        :'style' => :'TemplateStyle'
       }
     end
 
@@ -60,7 +64,8 @@ module InvoicePDFs
         :'accent_color',
         :'font_family',
         :'header_text',
-        :'footer_text'
+        :'footer_text',
+        :'style'
       ])
     end
 
@@ -97,6 +102,10 @@ module InvoicePDFs
 
       if attributes.key?(:'footer_text')
         self.footer_text = attributes[:'footer_text']
+      end
+
+      if attributes.key?(:'style')
+        self.style = attributes[:'style']
       end
     end
 
@@ -158,7 +167,8 @@ module InvoicePDFs
           accent_color == o.accent_color &&
           font_family == o.font_family &&
           header_text == o.header_text &&
-          footer_text == o.footer_text
+          footer_text == o.footer_text &&
+          style == o.style
     end
 
     # @see the `==` method
@@ -170,7 +180,7 @@ module InvoicePDFs
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [primary_color, accent_color, font_family, header_text, footer_text].hash
+      [primary_color, accent_color, font_family, header_text, footer_text, style].hash
     end
 
     # Builds the object from hash
