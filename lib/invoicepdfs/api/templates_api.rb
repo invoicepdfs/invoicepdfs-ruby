@@ -88,7 +88,7 @@ module InvoicePDFs
     end
 
     # Delete Template
-    # Remove a custom template.  `409` if a document or a recurring schedule still names it.
+    # Remove a custom template.  `409` while a document already issued prints with it, so that document keeps its look. Drafts that use it change to the default template, and so does whatever a recurring schedule or batch that names it creates next.
     # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.
     # @param [Hash] opts the optional parameters
     # @return [nil]
@@ -98,7 +98,7 @@ module InvoicePDFs
     end
 
     # Delete Template
-    # Remove a custom template.  &#x60;409&#x60; if a document or a recurring schedule still names it.
+    # Remove a custom template.  &#x60;409&#x60; while a document already issued prints with it, so that document keeps its look. Drafts that use it change to the default template, and so does whatever a recurring schedule or batch that names it creates next.
     # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
@@ -403,7 +403,7 @@ module InvoicePDFs
     end
 
     # Get Template Preview
-    # See a built-in template: a picture of a sample invoice printed in it.  The picture is already made, so this is free: it uses no render. To see the design with your own data, use `preview_template`, which does.
+    # See a template, built-in or your own: a picture of a sample invoice printed in it.  This is free: it uses no render. Look at a template of your own after creating or changing it, to check the result. To see a design with your own data, use `preview_template`, which does use a render.
     # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.
     # @param [Hash] opts the optional parameters
     # @return [File]
@@ -413,7 +413,7 @@ module InvoicePDFs
     end
 
     # Get Template Preview
-    # See a built-in template: a picture of a sample invoice printed in it.  The picture is already made, so this is free: it uses no render. To see the design with your own data, use &#x60;preview_template&#x60;, which does.
+    # See a template, built-in or your own: a picture of a sample invoice printed in it.  This is free: it uses no render. Look at a template of your own after creating or changing it, to check the result. To see a design with your own data, use &#x60;preview_template&#x60;, which does use a render.
     # @param template_id [String] The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created.
     # @param [Hash] opts the optional parameters
     # @return [Array<(File, Integer, Hash)>] File data, response status code and response headers

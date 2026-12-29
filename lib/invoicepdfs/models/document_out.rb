@@ -39,6 +39,11 @@ module InvoicePDFs
 
     attr_accessor :reason
 
+    # The design it prints with.
+    attr_accessor :template_id
+
+    attr_accessor :template_version
+
     attr_accessor :data
 
     attr_accessor :totals
@@ -86,6 +91,8 @@ module InvoicePDFs
         :'customer_id' => :'customer_id',
         :'source_document_id' => :'source_document_id',
         :'reason' => :'reason',
+        :'template_id' => :'template_id',
+        :'template_version' => :'template_version',
         :'data' => :'data',
         :'totals' => :'totals',
         :'created_at' => :'created_at',
@@ -114,6 +121,8 @@ module InvoicePDFs
         :'customer_id' => :'String',
         :'source_document_id' => :'String',
         :'reason' => :'String',
+        :'template_id' => :'String',
+        :'template_version' => :'Integer',
         :'data' => :'Hash<String, Object>',
         :'totals' => :'InvoiceTotalsOut',
         :'created_at' => :'String',
@@ -129,6 +138,7 @@ module InvoicePDFs
         :'locale',
         :'source_document_id',
         :'reason',
+        :'template_version',
         :'finalized_at'
       ])
     end
@@ -212,6 +222,16 @@ module InvoicePDFs
         self.reason = attributes[:'reason']
       end
 
+      if attributes.key?(:'template_id')
+        self.template_id = attributes[:'template_id']
+      else
+        self.template_id = nil
+      end
+
+      if attributes.key?(:'template_version')
+        self.template_version = attributes[:'template_version']
+      end
+
       if attributes.key?(:'data')
         if (value = attributes[:'data']).is_a?(Hash)
           self.data = value
@@ -280,6 +300,10 @@ module InvoicePDFs
         invalid_properties.push('invalid value for "customer_id", customer_id cannot be nil.')
       end
 
+      if @template_id.nil?
+        invalid_properties.push('invalid value for "template_id", template_id cannot be nil.')
+      end
+
       if @data.nil?
         invalid_properties.push('invalid value for "data", data cannot be nil.')
       end
@@ -313,6 +337,7 @@ module InvoicePDFs
       return false if @currency.nil?
       return false if @business_profile_id.nil?
       return false if @customer_id.nil?
+      return false if @template_id.nil?
       return false if @data.nil?
       return false if @totals.nil?
       return false if @created_at.nil?
@@ -347,6 +372,8 @@ module InvoicePDFs
           customer_id == o.customer_id &&
           source_document_id == o.source_document_id &&
           reason == o.reason &&
+          template_id == o.template_id &&
+          template_version == o.template_version &&
           data == o.data &&
           totals == o.totals &&
           created_at == o.created_at &&
@@ -363,7 +390,7 @@ module InvoicePDFs
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, document_type, number, status, issue_date, due_date, currency, locale, business_profile_id, customer_id, source_document_id, reason, data, totals, created_at, updated_at, finalized_at].hash
+      [id, document_type, number, status, issue_date, due_date, currency, locale, business_profile_id, customer_id, source_document_id, reason, template_id, template_version, data, totals, created_at, updated_at, finalized_at].hash
     end
 
     # Builds the object from hash

@@ -27,6 +27,7 @@
 | **payment** | [**InvoicePaymentInput**](InvoicePaymentInput.md) |  | [optional] |
 | **branding** | [**InvoiceBrandingInput**](InvoiceBrandingInput.md) |  | [optional] |
 | **branding_profile_id** | **String** |  | [optional] |
+| **template_id** | **String** |  | [optional] |
 
 ## Example
 
@@ -56,7 +57,8 @@ instance = InvoicePDFs::DocumentCreateRequest.new(
   custom_fields: null,
   payment: null,
   branding: null,
-  branding_profile_id: null
+  branding_profile_id: null,
+  template_id: null
 )
 ```
 

@@ -25,6 +25,7 @@
 | **custom_fields** | [**Array&lt;InvoiceCustomFieldInput&gt;**](InvoiceCustomFieldInput.md) |  | [optional] |
 | **payment** | [**InvoicePaymentInput**](InvoicePaymentInput.md) |  | [optional] |
 | **branding** | [**InvoiceBrandingInput**](InvoiceBrandingInput.md) |  | [optional] |
+| **template_id** | **String** |  | [optional] |
 
 ## Example
 
@@ -52,7 +53,8 @@ instance = InvoicePDFs::InvoiceDraftRequest.new(
   terms: null,
   custom_fields: null,
   payment: null,
-  branding: null
+  branding: null,
+  template_id: null
 )
 ```
 

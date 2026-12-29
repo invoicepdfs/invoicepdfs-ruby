@@ -59,6 +59,8 @@ module InvoicePDFs
 
     attr_accessor :branding
 
+    attr_accessor :template_id
+
     class EnumAttributeValidator
       attr_reader :datatype
       attr_reader :allowable_values
@@ -105,7 +107,8 @@ module InvoicePDFs
         :'terms' => :'terms',
         :'custom_fields' => :'custom_fields',
         :'payment' => :'payment',
-        :'branding' => :'branding'
+        :'branding' => :'branding',
+        :'template_id' => :'template_id'
       }
     end
 
@@ -138,7 +141,8 @@ module InvoicePDFs
         :'terms' => :'Array<InvoiceTermInput>',
         :'custom_fields' => :'Array<InvoiceCustomFieldInput>',
         :'payment' => :'InvoicePaymentInput',
-        :'branding' => :'InvoiceBrandingInput'
+        :'branding' => :'InvoiceBrandingInput',
+        :'template_id' => :'String'
       }
     end
 
@@ -166,7 +170,8 @@ module InvoicePDFs
         :'terms',
         :'custom_fields',
         :'payment',
-        :'branding'
+        :'branding',
+        :'template_id'
       ])
     end
 
@@ -282,6 +287,10 @@ module InvoicePDFs
       if attributes.key?(:'branding')
         self.branding = attributes[:'branding']
       end
+
+      if attributes.key?(:'template_id')
+        self.template_id = attributes[:'template_id']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -297,6 +306,10 @@ module InvoicePDFs
         invalid_properties.push('invalid value for "currency", the character length must be great than or equal to 3.')
       end
 
+      if !@template_id.nil? && @template_id.to_s.length > 64
+        invalid_properties.push('invalid value for "template_id", the character length must be smaller than or equal to 64.')
+      end
+
       invalid_properties
     end
 
@@ -308,6 +321,7 @@ module InvoicePDFs
       return false unless document_type_validator.valid?(@document_type)
       return false if !@currency.nil? && @currency.to_s.length > 3
       return false if !@currency.nil? && @currency.to_s.length < 3
+      return false if !@template_id.nil? && @template_id.to_s.length > 64
       true
     end
 
@@ -333,6 +347,16 @@ module InvoicePDFs
       end
 
       @currency = currency
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] template_id Value to be assigned
+    def template_id=(template_id)
+      if !template_id.nil? && template_id.to_s.length > 64
+        fail ArgumentError, 'invalid value for "template_id", the character length must be smaller than or equal to 64.'
+      end
+
+      @template_id = template_id
     end
 
     # Checks equality by comparing each attribute.
@@ -361,7 +385,8 @@ module InvoicePDFs
           terms == o.terms &&
           custom_fields == o.custom_fields &&
           payment == o.payment &&
-          branding == o.branding
+          branding == o.branding &&
+          template_id == o.template_id
     end
 
     # @see the `==` method
@@ -373,7 +398,7 @@ module InvoicePDFs
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [number, document_type, issue_date, due_date, currency, locale, business_profile_id, customer_id, source_document_id, reason, ship_to, buyer_reference, tax_scheme, delivery_date, line_items, discounts, shipping, notes, terms, custom_fields, payment, branding].hash
+      [number, document_type, issue_date, due_date, currency, locale, business_profile_id, customer_id, source_document_id, reason, ship_to, buyer_reference, tax_scheme, delivery_date, line_items, discounts, shipping, notes, terms, custom_fields, payment, branding, template_id].hash
     end
 
     # Builds the object from hash

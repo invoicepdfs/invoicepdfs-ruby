@@ -16,6 +16,8 @@
 | **customer_id** | **String** |  |  |
 | **source_document_id** | **String** |  | [optional] |
 | **reason** | **String** |  | [optional] |
+| **template_id** | **String** | The design it prints with. |  |
+| **template_version** | **Integer** |  | [optional] |
 | **data** | **Hash&lt;String, Object&gt;** |  |  |
 | **totals** | [**InvoiceTotalsOut**](InvoiceTotalsOut.md) |  |  |
 | **created_at** | **String** |  |  |
@@ -40,6 +42,8 @@ instance = InvoicePDFs::DocumentOut.new(
   customer_id: null,
   source_document_id: null,
   reason: null,
+  template_id: null,
+  template_version: null,
   data: null,
   totals: null,
   created_at: null,
