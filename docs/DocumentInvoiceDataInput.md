@@ -19,6 +19,8 @@
 | **discounts** | [**Array&lt;DocumentDiscountInput&gt;**](DocumentDiscountInput.md) |  | [optional] |
 | **shipping** | [**DocumentShippingInput**](DocumentShippingInput.md) |  | [optional] |
 | **custom_fields** | [**Array&lt;DocumentCustomFieldInput&gt;**](DocumentCustomFieldInput.md) |  | [optional] |
+| **notes** | [**Array&lt;InvoiceNoteInput&gt;**](InvoiceNoteInput.md) | Printed under Notes. | [optional] |
+| **terms** | [**Array&lt;InvoiceTermInput&gt;**](InvoiceTermInput.md) | Printed under Terms. | [optional] |
 | **payment** | [**DocumentPaymentInput**](DocumentPaymentInput.md) |  | [optional] |
 | **branding** | [**DocumentBrandingInput**](DocumentBrandingInput.md) |  | [optional] |
 
@@ -43,6 +45,8 @@ instance = InvoicePDFs::DocumentInvoiceDataInput.new(
   discounts: null,
   shipping: null,
   custom_fields: null,
+  notes: null,
+  terms: null,
   payment: null,
   branding: null
 )

@@ -44,6 +44,7 @@ module InvoicePDFs
 
     attr_accessor :template_version
 
+    # The document's content, in the shape `data` takes on the stateless endpoints such as `POST /documents/calculate` and `POST /documents/validate-compliance`, so it can be sent to them as is. Its state is on the document itself: `status`, `locale`, `source_document_id`.
     attr_accessor :data
 
     attr_accessor :totals

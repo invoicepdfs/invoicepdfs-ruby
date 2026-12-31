@@ -45,6 +45,12 @@ module InvoicePDFs
 
     attr_accessor :custom_fields
 
+    # Printed under Notes.
+    attr_accessor :notes
+
+    # Printed under Terms.
+    attr_accessor :terms
+
     attr_accessor :payment
 
     attr_accessor :branding
@@ -67,6 +73,8 @@ module InvoicePDFs
         :'discounts' => :'discounts',
         :'shipping' => :'shipping',
         :'custom_fields' => :'custom_fields',
+        :'notes' => :'notes',
+        :'terms' => :'terms',
         :'payment' => :'payment',
         :'branding' => :'branding'
       }
@@ -95,6 +103,8 @@ module InvoicePDFs
         :'discounts' => :'Array<DocumentDiscountInput>',
         :'shipping' => :'DocumentShippingInput',
         :'custom_fields' => :'Array<DocumentCustomFieldInput>',
+        :'notes' => :'Array<InvoiceNoteInput>',
+        :'terms' => :'Array<InvoiceTermInput>',
         :'payment' => :'DocumentPaymentInput',
         :'branding' => :'DocumentBrandingInput'
       }
@@ -208,6 +218,18 @@ module InvoicePDFs
         end
       end
 
+      if attributes.key?(:'notes')
+        if (value = attributes[:'notes']).is_a?(Array)
+          self.notes = value
+        end
+      end
+
+      if attributes.key?(:'terms')
+        if (value = attributes[:'terms']).is_a?(Array)
+          self.terms = value
+        end
+      end
+
       if attributes.key?(:'payment')
         self.payment = attributes[:'payment']
       end
@@ -282,6 +304,8 @@ module InvoicePDFs
           discounts == o.discounts &&
           shipping == o.shipping &&
           custom_fields == o.custom_fields &&
+          notes == o.notes &&
+          terms == o.terms &&
           payment == o.payment &&
           branding == o.branding
     end
@@ -295,7 +319,7 @@ module InvoicePDFs
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [invoice_number, issue_date, due_date, currency, seller, buyer, ship_to, tax_scheme, delivery_date, buyer_reference, preceding_invoice_number, line_items, discounts, shipping, custom_fields, payment, branding].hash
+      [invoice_number, issue_date, due_date, currency, seller, buyer, ship_to, tax_scheme, delivery_date, buyer_reference, preceding_invoice_number, line_items, discounts, shipping, custom_fields, notes, terms, payment, branding].hash
     end
 
     # Builds the object from hash

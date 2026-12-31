@@ -23,6 +23,8 @@ module InvoicePDFs
 
     attr_accessor :font_family
 
+    attr_accessor :header_text
+
     attr_accessor :footer_text
 
     attr_accessor :hide_invoicepdfs_branding
@@ -39,6 +41,7 @@ module InvoicePDFs
         :'primary_color' => :'primary_color',
         :'accent_color' => :'accent_color',
         :'font_family' => :'font_family',
+        :'header_text' => :'header_text',
         :'footer_text' => :'footer_text',
         :'hide_invoicepdfs_branding' => :'hide_invoicepdfs_branding',
         :'show_header_total' => :'show_header_total',
@@ -58,6 +61,7 @@ module InvoicePDFs
         :'primary_color' => :'String',
         :'accent_color' => :'String',
         :'font_family' => :'String',
+        :'header_text' => :'String',
         :'footer_text' => :'String',
         :'hide_invoicepdfs_branding' => :'Boolean',
         :'show_header_total' => :'Boolean',
@@ -70,6 +74,7 @@ module InvoicePDFs
       Set.new([
         :'logo_file_id',
         :'font_family',
+        :'header_text',
         :'style'
       ])
     end
@@ -107,6 +112,10 @@ module InvoicePDFs
 
       if attributes.key?(:'font_family')
         self.font_family = attributes[:'font_family']
+      end
+
+      if attributes.key?(:'header_text')
+        self.header_text = attributes[:'header_text']
       end
 
       if attributes.key?(:'footer_text')
@@ -156,6 +165,7 @@ module InvoicePDFs
           primary_color == o.primary_color &&
           accent_color == o.accent_color &&
           font_family == o.font_family &&
+          header_text == o.header_text &&
           footer_text == o.footer_text &&
           hide_invoicepdfs_branding == o.hide_invoicepdfs_branding &&
           show_header_total == o.show_header_total &&
@@ -171,7 +181,7 @@ module InvoicePDFs
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [logo_file_id, primary_color, accent_color, font_family, footer_text, hide_invoicepdfs_branding, show_header_total, style].hash
+      [logo_file_id, primary_color, accent_color, font_family, header_text, footer_text, hide_invoicepdfs_branding, show_header_total, style].hash
     end
 
     # Builds the object from hash

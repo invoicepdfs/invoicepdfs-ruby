@@ -51,6 +51,12 @@ describe InvoicePDFs::DocumentBrandingInput do
     end
   end
 
+  describe 'test attribute "header_text"' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
   describe 'test attribute "footer_text"' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
