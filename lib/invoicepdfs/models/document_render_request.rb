@@ -18,6 +18,9 @@ module InvoicePDFs
     # Which kind of document: `invoice`, `credit_note`, `debit_note`, `quote`, `receipt`, `proforma`, `purchase_order` or `delivery_note`. Types differ in title and labels, not in the shape of `data`.
     attr_accessor :document_type
 
+    # Accepted for compatibility and changes nothing: `1.0` is the only version.
+    attr_accessor :schema_version
+
     attr_accessor :data
 
     attr_accessor :template
@@ -50,6 +53,7 @@ module InvoicePDFs
     def self.attribute_map
       {
         :'document_type' => :'document_type',
+        :'schema_version' => :'schema_version',
         :'data' => :'data',
         :'template' => :'template',
         :'output' => :'output'
@@ -65,6 +69,7 @@ module InvoicePDFs
     def self.openapi_types
       {
         :'document_type' => :'String',
+        :'schema_version' => :'String',
         :'data' => :'DocumentInvoiceDataInput',
         :'template' => :'DocumentTemplateRef',
         :'output' => :'DocumentOutputOptions'
@@ -96,6 +101,12 @@ module InvoicePDFs
         self.document_type = attributes[:'document_type']
       else
         self.document_type = 'invoice'
+      end
+
+      if attributes.key?(:'schema_version')
+        self.schema_version = attributes[:'schema_version']
+      else
+        self.schema_version = '1.0'
       end
 
       if attributes.key?(:'data')
@@ -137,6 +148,8 @@ module InvoicePDFs
       warn '[DEPRECATED] the `valid?` method is obsolete'
       document_type_validator = EnumAttributeValidator.new('String', ["invoice", "credit_note", "debit_note", "quote", "receipt", "proforma", "purchase_order", "delivery_note"])
       return false unless document_type_validator.valid?(@document_type)
+      schema_version_validator = EnumAttributeValidator.new('String', ["1.0"])
+      return false unless schema_version_validator.valid?(@schema_version)
       return false if @data.nil?
       return false if @template.nil?
       true
@@ -152,12 +165,23 @@ module InvoicePDFs
       @document_type = document_type
     end
 
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] schema_version Object to be assigned
+    def schema_version=(schema_version)
+      validator = EnumAttributeValidator.new('String', ["1.0"])
+      unless validator.valid?(schema_version)
+        fail ArgumentError, "invalid value for \"schema_version\", must be one of #{validator.allowable_values}."
+      end
+      @schema_version = schema_version
+    end
+
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
           document_type == o.document_type &&
+          schema_version == o.schema_version &&
           data == o.data &&
           template == o.template &&
           output == o.output
@@ -172,7 +196,7 @@ module InvoicePDFs
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [document_type, data, template, output].hash
+      [document_type, schema_version, data, template, output].hash
     end
 
     # Builds the object from hash
